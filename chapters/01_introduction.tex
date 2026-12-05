@@ -1,0 +1,124 @@
+
+\chapter{Introduction}
+\label{chap:introduction}
+
+\section{Contexte général}
+
+Les infrastructures aéroportuaires modernes reposent sur la coordination simultanée de nombreuses opérations : gestion des vols, affectation des portes d'embarquement, circulation des passagers et mobilisation des ressources au sol. Ces opérations évoluent continuellement et dépendent les unes des autres. Un retard de vol, une indisponibilité technique ou une modification de dernière minute peut ainsi perturber plusieurs activités et nécessiter une réorganisation rapide.
+
+Dans ce contexte, les systèmes informatiques doivent être capables de traiter des événements concurrents, de maintenir un état cohérent des ressources et de produire des décisions dans des délais maîtrisés. Ces caractéristiques correspondent aux problématiques des systèmes temps réel, pour lesquels la correction d'un traitement dépend non seulement du résultat obtenu, mais également du moment auquel ce résultat est produit.
+
+L'intégration de techniques d'intelligence artificielle permet d'enrichir ces systèmes en leur apportant des capacités de prédiction et d'estimation. Les informations prédictives peuvent notamment aider à anticiper l'évolution de l'occupation des ressources et à améliorer les décisions opérationnelles. Toutefois, ces prédictions doivent être intégrées dans une architecture capable de préserver la cohérence des données et de respecter les contraintes temporelles.
+
+\section{Contexte du projet}
+
+Le présent projet, intitulé \textit{AI Smart Airport}, s'inscrit dans le cadre du module Systèmes Temps Réel. Il consiste à concevoir et à développer un système intelligent destiné à assister la gestion des opérations d'un aéroport simulé.
+
+Le sujet général propose plusieurs problématiques possibles portant notamment sur la gestion des vols, des passagers, des ressources au sol et des portes d'embarquement. Dans le cadre de ce projet, nous avons choisi de nous concentrer sur la \textbf{gestion intelligente des portes d'embarquement}, appelée \textit{Smart Gate Management}.
+
+Le système étudié doit être capable de recevoir des événements aéroportuaires, d'actualiser l'état des vols et des portes, d'exploiter des prédictions produites par un modèle d'intelligence artificielle et de proposer une nouvelle affectation lorsqu'une perturbation survient.
+
+La solution repose sur une architecture distribuée composée de trois nœuds logiques. Le noyau de gestion et de coordination est développé en langage C en s'appuyant sur les mécanismes POSIX, tandis que le service d'intelligence artificielle est développé en Python. Cette séparation permet de distinguer les traitements opérationnels, les prédictions et la prise de décision.
+
+\section{Problématique}
+
+L'affectation des portes d'embarquement constitue une opération qui doit tenir compte de plusieurs contraintes simultanées. Chaque vol doit disposer d'une porte compatible et disponible pendant toute la durée nécessaire à son occupation. Une modification de l'état d'une porte peut rendre une affectation initiale impossible et obliger le système à rechercher une solution alternative.
+
+Une gestion purement statique de ces affectations présente plusieurs limites. Elle ne permet pas nécessairement de réagir efficacement aux perturbations, d'anticiper les conflits d'occupation ou de prendre en considération les évolutions prévisibles de la disponibilité des ressources.
+
+Le problème devient plus complexe lorsque plusieurs événements sont reçus presque simultanément. Plusieurs traitements peuvent alors tenter de consulter ou de modifier les mêmes informations. Sans mécanisme de synchronisation approprié, des accès concurrents peuvent provoquer des incohérences, notamment l'attribution d'une même porte à plusieurs vols dont les périodes d'occupation se chevauchent.
+
+La problématique principale de ce projet peut donc être formulée comme suit :
+
+\begin{quote}
+Comment concevoir un système intelligent temps réel, distribué et concurrent, capable de réagir aux perturbations aéroportuaires et de réaffecter les portes d'embarquement tout en garantissant la cohérence des ressources et le respect des contraintes temporelles ?
+\end{quote}
+
+Cette problématique implique de combiner plusieurs dimensions : la gestion événementielle, la prédiction par intelligence artificielle, la prise de décision, la synchronisation des ressources partagées, l'ordonnancement temps réel et la communication entre les différents nœuds du système.
+
+\section{Objectifs du projet}
+
+L'objectif principal est de concevoir et de réaliser un prototype fonctionnel de gestion intelligente des portes d'embarquement, capable de réagir à des événements simulés et de proposer des affectations cohérentes.
+
+Pour atteindre cet objectif, plusieurs objectifs spécifiques sont définis :
+
+\begin{itemize}
+    \item \textbf{Modélisation de l'environnement aéroportuaire :} définir les entités principales du système, notamment les vols, les portes d'embarquement, les périodes d'occupation et les événements.
+    
+    \item \textbf{Gestion des événements :} mettre en place un mécanisme de réception, de validation, d'horodatage et de distribution des événements aéroportuaires.
+    
+    \item \textbf{Intégration de l'intelligence artificielle :} développer et intégrer un modèle de Machine Learning ou de Deep Learning permettant de produire des estimations utiles à la prise de décision.
+    
+    \item \textbf{Gestion de la concurrence :} représenter les traitements concurrents à l'aide des threads POSIX et protéger les ressources partagées au moyen de mécanismes de synchronisation.
+    
+    \item \textbf{Ordonnancement temps réel :} étudier et comparer les politiques Rate Monotonic (RM), Deadline Monotonic (DM) et Earliest Deadline First (EDF), en tenant compte des contraintes temporelles des tâches.
+    
+    \item \textbf{Prise de décision :} exploiter l'état courant de l'aéroport et les prédictions de l'intelligence artificielle afin de proposer des affectations alternatives.
+    
+    \item \textbf{Architecture distribuée :} répartir les traitements sur plusieurs nœuds et assurer l'échange des informations nécessaires à la coordination du système.
+    
+    \item \textbf{Validation expérimentale :} évaluer le comportement du prototype à travers des scénarios simulés, des mesures de temps de réponse et des tests de concurrence.
+\end{itemize}
+
+\section{Scénario applicatif retenu}
+
+Le système est initialement étudié dans un environnement aéroportuaire simplifié comportant trois portes d'embarquement : G12, G15 et G18. Plusieurs vols au départ doivent être affectés à ces portes en fonction de leurs contraintes opérationnelles et des disponibilités des ressources.
+
+Considérons le scénario suivant : le vol TU701 est initialement affecté à la porte G12. Alors que cette affectation est active, le système reçoit un événement signalant que la porte G12 devient indisponible.
+
+Cet événement déclenche une séquence de traitements :
+
+\begin{enumerate}
+    \item Le système reçoit et valide l'événement signalant l'indisponibilité de G12.
+    
+    \item L'état de la porte concernée est actualisé afin de refléter sa nouvelle indisponibilité.
+    
+    \item Le système identifie le vol TU701 comme étant concerné par cette perturbation.
+    
+    \item Le service d'intelligence artificielle fournit une estimation de l'occupation future des ressources à partir des informations disponibles.
+    
+    \item Le moteur de décision examine les portes alternatives en tenant compte de leur disponibilité, de leur compatibilité et des contraintes d'occupation.
+    
+    \item Le gestionnaire des ressources vérifie la validité de la demande et effectue la réservation de manière synchronisée.
+    
+    \item La nouvelle affectation est communiquée aux composants concernés et enregistrée dans l'état du système.
+\end{enumerate}
+
+Ce scénario illustre le fonctionnement général attendu du système. Il pourra être étendu à plusieurs vols et à plusieurs événements simultanés afin d'évaluer le comportement de l'architecture dans des situations plus complexes.
+
+Une contrainte fondamentale doit être respectée : deux vols distincts ne peuvent pas occuper simultanément la même porte d'embarquement. En notant $O(f,g)$ l'intervalle d'occupation du vol $f$ sur la porte $g$, cette contrainte s'exprime par :
+
+\[
+\forall f_i \neq f_j,\quad
+O(f_i,g) \cap O(f_j,g) = \varnothing
+\]
+
+Cette règle constitue un invariant essentiel de la gestion des ressources.
+
+\section{Périmètre et choix techniques}
+
+Le projet porte sur la simulation et la gestion intelligente des portes d'embarquement. Il ne vise pas à remplacer un système opérationnel réel de gestion aéroportuaire, mais à étudier et à mettre en œuvre les mécanismes informatiques nécessaires à la coordination de traitements concurrents et distribués soumis à des contraintes temporelles.
+
+L'architecture retenue repose sur les choix techniques suivants :
+
+\begin{itemize}
+    \item \textbf{Langage C et POSIX :} pour le développement du noyau opérationnel, la gestion des événements, les traitements concurrents et les mécanismes de synchronisation.
+    
+    \item \textbf{Python :} pour le développement du service d'intelligence artificielle et l'intégration du modèle prédictif.
+    
+    \item \textbf{Architecture distribuée à trois nœuds logiques :} pour séparer la gestion centrale de l'aéroport, le service d'intelligence artificielle et les traitements décisionnels et d'ordonnancement.
+    
+    \item \textbf{Modèle d'intelligence artificielle :} un modèle de Machine Learning ou de Deep Learning sera entraîné et évalué à partir de données adaptées au scénario retenu.
+\end{itemize}
+
+Un principe architectural important consiste à distinguer les prédictions probabilistes de l'intelligence artificielle des garanties déterministes du système temps réel. Le modèle prédictif fournit des informations destinées à améliorer la décision, mais ne réalise pas directement les réservations. La validation des contraintes et la réservation effective restent sous le contrôle du noyau de gestion des ressources.
+
+Par ailleurs, le système doit prévoir un comportement de repli lorsque le service d'intelligence artificielle ne répond pas dans le délai qui lui est alloué. L'indisponibilité de ce service ne doit pas entraîner le blocage indéfini des traitements opérationnels.
+
+\section{Organisation du rapport}
+
+Le présent rapport expose progressivement les différentes étapes de conception, de réalisation et d'évaluation du système AI Smart Airport.
+
+Il présente tout d'abord le contexte du projet, sa problématique, ses objectifs et le scénario applicatif retenu. Il aborde ensuite l'analyse des besoins et la conception de l'architecture générale, avant de détailler les différents aspects techniques liés à l'intelligence artificielle, à la programmation concurrente, à la synchronisation, à l'ordonnancement temps réel et à la communication distribuée.
+
+Enfin, les parties consacrées à l'intégration et aux expérimentations présentent les résultats obtenus, les mesures réalisées et l'analyse du comportement du système dans les différents scénarios de test. Le rapport se termine par une conclusion générale présentant le bilan du travail et les perspectives d'amélioration.
