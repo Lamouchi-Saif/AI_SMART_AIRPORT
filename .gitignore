@@ -1,0 +1,23 @@
+# C compilation
+*.o
+*.a
+*.so
+*.out
+test_decision_engine
+
+# Executables
+a.out
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# IDE
+.vscode/
+.idea/
+
+# Temporary files
+*.tmp
+*.log
