@@ -134,7 +134,67 @@ The project will evaluate:
 - Event messages containing identifiers, types, origins and timestamps.
 - Communication latency and consistency evaluation.
 
-## 4. Project Milestones
+## 4. Validated Software Architecture
+
+The project architecture v1.0 has been validated by the project
+architecture lead. Team-wide approval remains pending.
+
+### 4.1 Functional Components
+
+The system is organized into seven functional components:
+
+1. Airport Event Sources
+2. Event Manager
+3. Airport State Manager
+4. AI Predictor
+5. Decision Engine
+6. Resource Manager
+7. Notification & Monitoring
+
+### 4.2 Distributed Deployment Architecture
+
+The seven functional components are organized across three logical nodes:
+
+| Node                  | Technology | Responsibilities                                       |
+| --------------------- | ---------- | ------------------------------------------------------ |
+| Airport Core          | C          | Event Manager, Airport State Manager, Resource Manager |
+| AI Service            | Python     | AI Predictor and ML model                              |
+| Decision & Scheduling | C          | Decision Engine and Real-Time Task Scheduler           |
+
+Airport Event Sources and Notification & Monitoring are
+functional components connected to the relevant nodes.
+
+### 4.3 AI Responsibility
+
+The AI model estimates gate occupancy duration and future gate
+availability.
+
+AI predictions support operational decisions but do not perform
+gate reservations.
+
+The Resource Manager remains responsible for deterministic
+resource validation and synchronized reservation.
+
+### 4.4 Architectural Constraints
+
+- No overlapping occupancy intervals on the same gate.
+- No reservation without resource validation.
+- AI inference must not block the system indefinitely.
+- A deterministic fallback must be available when AI inference
+  is unavailable or exceeds its response-time budget.
+
+### 4.5 Decisions Still Pending
+
+The following implementation details remain open:
+
+- Inter-node communication protocol.
+- Message serialization format.
+- POSIX thread allocation.
+- Synchronization primitives.
+- Real-time task parameters.
+- AI model and dataset selection.
+
+## 5. Project Milestones
 
 | Milestone | Description                                              |
 | --------- | -------------------------------------------------------- |
@@ -148,7 +208,7 @@ The project will evaluate:
 | M8        | Complete integration and load testing                    |
 | Final     | Validation, performance measurements and demonstration   |
 
-## 5. Repository Structure
+## 6. Repository Structure
 
 This repository is organized into three branches:
 
@@ -166,9 +226,9 @@ This repository is organized into three branches:
 - Each member must work on the appropriate branch and follow the agreed interfaces.
 - Integration changes must be reviewed before merging.
 
-## 6. Team Organization
+## 7. Team Organization
 
-**Team size: 7 members (subject to professor approval).**
+**Team size: 7 members .**
 
 | Member                                  | Responsibility                                         | Technical workload |
 | --------------------------------------- | ------------------------------------------------------ | -----------------: |
@@ -233,7 +293,7 @@ This repository is organized into three branches:
 - Define message formats and timestamps.
 - Measure communication latency and consistency.
 
-## 7. Report Distribution
+## 8. Report Distribution
 
 Every member is responsible for writing the report section corresponding to their technical contribution.
 
@@ -251,7 +311,7 @@ All members must provide technical explanations, implementation evidence, diagra
 
 The final report integration and review are shared responsibilities, with Member 1 coordinating the compilation.
 
-## 8. Expected Deliverables
+## 9. Expected Deliverables
 
 - Complete documented source code.
 - AI model and associated dataset or data generator.
@@ -265,7 +325,7 @@ The final report integration and review are shared responsibilities, with Member
 - Complete technical report in PDF and LaTeX source.
 - Final end-to-end demonstration.
 
-## 9. Quality and Collaboration Rules
+## 10. Quality and Collaboration Rules
 
 1. Every module must have a clearly defined interface.
 2. Avoid modifying another member's module without coordination.
@@ -276,7 +336,7 @@ The final report integration and review are shared responsibilities, with Member
 7. AI predictions must not bypass gate availability and reservation validation.
 8. Each member must understand the overall architecture, not only their own module.
 
-## 10. Academic Context
+## 11. Academic Context
 
 **Institution:** Institut National des Sciences Appliquées et de Technologie (INSAT)  
 **Course:** Systèmes Temps-Réel  
