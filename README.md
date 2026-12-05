@@ -91,15 +91,15 @@ _This is a logical proposal, not a requirement to use a particular programming l
 
 ## 4. Module Ownership
 
-| Module                    | Responsible | Main deliverables                                        |
-| ------------------------- | ----------- | -------------------------------------------------------- |
-| Core and event management | Member 1    | Architecture, event manager, scenario simulator          |
-| AI                        | Member 2    | Dataset, trained model, inference interface              |
-| Real-time execution       | Member 3    | POSIX threads, task definitions, timing measurements     |
-| Synchronization           | Member 4    | Semaphores, monitors, resource protection                |
-| Scheduling                | Member 5    | RM, DM, EDF, execution timelines                         |
-| Intelligent decisions     | Member 6    | AI-based prioritization and decision engine              |
-| Distributed communication | Member 7    | Nodes, message protocol, communication and latency tests |
+| Module                    | Responsible              | Main deliverables                                        |
+| ------------------------- | ------------------------ | -------------------------------------------------------- |
+| Core and event management | Member 1 - Lamouchi Seif | Architecture, event manager, scenario simulator          |
+| AI                        | Member 2                 | Dataset, trained model, inference interface              |
+| Real-time execution       | Member 3                 | POSIX threads, task definitions, timing measurements     |
+| Synchronization           | Member 4                 | Semaphores, monitors, resource protection                |
+| Scheduling                | Member 5                 | RM, DM, EDF, execution timelines                         |
+| Intelligent decisions     | Member 6                 | AI-based prioritization and decision engine              |
+| Distributed communication | Member 7                 | Nodes, message protocol, communication and latency tests |
 
 ## 5. Module Interfaces and Integration
 
