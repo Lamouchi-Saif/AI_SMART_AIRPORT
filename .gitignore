@@ -7,6 +7,7 @@ test_decision_engine
 
 # Executables
 a.out
+*.exe
 
 # Python
 __pycache__/
