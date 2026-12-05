@@ -1,39 +1,69 @@
 # AI Smart Airport
 
-### Intelligent Real-Time Airport Traffic and Passenger Flow Management
+### Smart Gate Management — Intelligent Real-Time Airport Gate Allocation
 
 ## 1. Project Overview
 
-**AI Smart Airport** is an intelligent real-time system designed to simulate and assist the management of an international airport.
+**AI Smart Airport** is an intelligent real-time system designed to simulate and optimize the management of boarding gates in an international airport.
 
-The system processes events related to flights, aircraft, boarding gates, ground resources and passenger flows. It combines Artificial Intelligence with real-time computing, concurrent programming, synchronization, scheduling algorithms and distributed communication.
+The project focuses on **Smart Gate Management**: monitoring boarding gate availability, assigning gates to incoming flights, detecting resource conflicts and automatically finding alternative gates when disruptions occur.
 
-Its objective is to transform incoming airport events into timely, intelligent and executable decisions while respecting real-time constraints.
+The system combines Artificial Intelligence with real-time computing, concurrent programming, synchronization mechanisms, scheduling algorithms and distributed communication.
+
+Its main objective is to transform incoming airport events into intelligent and timely gate-allocation decisions while respecting real-time constraints and ensuring consistent resource management.
 
 ### Main capabilities
 
-- Flight and passenger-flow monitoring.
-- AI-based prediction and risk estimation.
-- Concurrent processing using POSIX threads.
+- Real-time monitoring of boarding gate availability.
+- Flight-to-gate assignment and reassignment.
+- Detection of unavailable or occupied gates.
+- AI-based prediction of gate occupancy duration and future availability.
+- Concurrent event processing using POSIX threads.
 - Resource protection using semaphores and/or monitors.
 - Real-time scheduling using RM, DM and EDF.
 - AI-assisted operational prioritization.
 - Distributed communication between system nodes.
-- Performance evaluation and complete system validation.
+- Performance evaluation under normal and overloaded conditions.
 
-## 2. Reference Scenario
+## 2. Selected Scenario: Smart Gate Management
 
-The project uses the following illustrative scenario:
+The selected problem is the intelligent allocation and management of boarding gates.
 
-- Flight TU701 is scheduled to arrive at 10:20 at gate G12.
-- At 10:05, a delay of 20 minutes is reported.
-- The flight carries 240 passengers, including 35 passengers with connections at 11:15.
-- At 10:10, gate G12 becomes unavailable.
-- The security queue reaches 120 passengers.
+The simulated airport initially contains three boarding gates:
 
-The system must process these events concurrently, estimate the risk of missed connections, identify available resources and execute an appropriate decision within defined deadlines.
+- G12
+- G15
+- G18
 
-The scenario can be extended to simulate normal operations and overloaded situations.
+Several flights require gate assignments. The system receives events describing flight requests, gate status changes and operational updates.
+
+### Reference scenario
+
+Flight TU701 is initially assigned to gate G12.
+
+An unexpected event indicates that G12 has become unavailable. The system must:
+
+1. Receive and timestamp the gate-unavailability event.
+2. Update the airport's operational state.
+3. Identify the flights affected by the event.
+4. Retrieve the available gates.
+5. Use the AI model to estimate relevant future gate occupancy information.
+6. Evaluate alternative gates according to availability and compatibility constraints.
+7. Reserve a suitable gate while protecting shared resources.
+8. Publish the new assignment and notify the relevant components.
+
+For example, if G12 becomes unavailable, the system may reassign TU701 to G18, provided that G18 is available and compatible with the flight.
+
+### Core rules
+
+- A gate cannot be assigned to two overlapping flights.
+- An unavailable gate cannot receive a new assignment.
+- A reassignment must preserve the consistency of the airport state.
+- AI predictions assist the decision process but do not replace resource validation.
+- Resource allocation must be protected against concurrent access.
+- Decisions must be produced within defined real-time deadlines.
+
+The initial simulation will use three gates and approximately three to five flights. The scenario can subsequently be extended to evaluate larger workloads.
 
 ## 3. Technical Scope
 
@@ -41,26 +71,44 @@ The scenario can be extended to simulate normal operations and overloaded situat
 
 - Identification of periodic, sporadic and aperiodic tasks.
 - Definition of execution times, periods, deadlines and task criticality.
+- Real-time monitoring of gate and flight events.
 - Measurement of response times and deadline compliance.
 
 ### 3.2 Artificial Intelligence
 
-- Dataset generation or preparation.
-- Machine Learning or Deep Learning model development.
-- Prediction of relevant airport situations.
-- Measurement of model performance and inference time.
-- Integration of predictions into operational decisions.
+The AI component will focus on predicting gate occupancy duration or estimating future gate availability.
+
+Potential input features include:
+
+- Flight identifier and operational characteristics.
+- Current gate status.
+- Estimated arrival time.
+- Scheduled departure time.
+- Historical or simulated gate occupancy duration.
+- Relevant operational events.
+
+The model will produce an occupancy-duration estimate or an availability-related prediction.
+
+The project will evaluate:
+
+- Dataset preparation or generation.
+- Model training and evaluation.
+- Prediction accuracy.
+- Inference time.
+- Integration of predictions into gate-allocation decisions.
 
 ### 3.3 Concurrent Programming
 
 - POSIX thread creation and management.
-- Concurrent execution of airport monitoring and processing tasks.
-- Communication and synchronization between tasks.
+- Concurrent processing of flight and gate events.
+- Parallel monitoring and decision-making tasks.
+- Coordination between concurrent components.
 
 ### 3.4 Synchronization
 
 - Semaphores and/or monitors.
-- Protection of shared airport resources.
+- Protection of shared gate states.
+- Atomic gate reservation and release operations.
 - Prevention of race conditions.
 - Experimental comparison with and without synchronization.
 
@@ -75,6 +123,7 @@ The scenario can be extended to simulate normal operations and overloaded situat
 ### 3.6 Intelligent Scheduling
 
 - Use of AI predictions to influence operational priorities.
+- Prioritization of urgent gate reassignment requests.
 - Comparison between fixed-priority and AI-assisted decisions.
 - Preservation of deterministic real-time constraints.
 
@@ -87,60 +136,59 @@ The scenario can be extended to simulate normal operations and overloaded situat
 
 ## 4. Project Milestones
 
-| Milestone | Description                                            |
-| --------- | ------------------------------------------------------ |
-| M1        | Problem definition, scenario and architecture          |
-| M2        | Dataset and AI model                                   |
-| M3        | Real-time modeling and POSIX threads                   |
-| M4        | Semaphores, monitors and synchronization               |
-| M5        | RM, DM and EDF scheduling                              |
-| M6        | AI-based intelligent scheduling                        |
-| M7        | Distributed communication                              |
-| M8        | Complete integration and load testing                  |
-| Final     | Validation, performance measurements and demonstration |
+| Milestone | Description                                              |
+| --------- | -------------------------------------------------------- |
+| M1        | Problem definition, Smart Gate scenario and architecture |
+| M2        | Dataset and AI model                                     |
+| M3        | Real-time modeling and POSIX threads                     |
+| M4        | Semaphores, monitors and synchronization                 |
+| M5        | RM, DM and EDF scheduling                                |
+| M6        | AI-based intelligent scheduling                          |
+| M7        | Distributed communication                                |
+| M8        | Complete integration and load testing                    |
+| Final     | Validation, performance measurements and demonstration   |
 
 ## 5. Repository Structure
 
 This repository is organized into three branches:
 
-| Branch    | Contents                                                             |
-| --------- | -------------------------------------------------------------------- |
-| `main`    | Project description, architecture, team allocation and documentation |
-| `dev`     | Application source code, AI model, data and tests                    |
-| `rapport` | Complete technical report written in LaTeX                           |
+| Branch    | Contents                                                                             |
+| --------- | ------------------------------------------------------------------------------------ |
+| `main`    | Project overview, selected scenario, architecture, team allocation and documentation |
+| `dev`     | Application source code, AI model, data and tests                                    |
+| `rapport` | Complete technical report written in LaTeX                                           |
 
 ### Branch workflow
 
 - `main` is the reference branch for project documentation.
 - `dev` is the development branch.
 - `rapport` contains the report sources and compiled deliverables.
-- Changes must be committed to the appropriate branch.
+- Each member must work on the appropriate branch and follow the agreed interfaces.
 - Integration changes must be reviewed before merging.
-- All members must follow the agreed interfaces and coding conventions.
 
 ## 6. Team Organization
 
 **Team size: 7 members (subject to professor approval).**
 
-| Member                                 | Responsibility                                         | Technical workload |
-| -------------------------------------- | ------------------------------------------------------ | -----------------: |
-| Member 1 - Lamouchi Seif— Project Lead | Architecture, event management and integration         |                15% |
-| Member 2                               | Artificial Intelligence and dataset                    |                15% |
-| Member 3                               | POSIX threads and real-time task modeling              |                14% |
-| Member 4                               | Synchronization and resource management                |                14% |
-| Member 5                               | RM, DM and EDF scheduling                              |                15% |
-| Member 6                               | AI-assisted decision-making and intelligent scheduling |                14% |
-| Member 7                               | Distributed architecture and communication             |                13% |
+| Member                                  | Responsibility                                         | Technical workload |
+| --------------------------------------- | ------------------------------------------------------ | -----------------: |
+| Member 1 - Lamouchi Seif — Project Lead | Architecture, event management and integration         |                15% |
+| Member 2                                | Artificial Intelligence and dataset                    |                15% |
+| Member 3                                | POSIX threads and real-time task modeling              |                14% |
+| Member 4                                | Synchronization and resource management                |                14% |
+| Member 5                                | RM, DM and EDF scheduling                              |                15% |
+| Member 6 - ElJenzri Yassine             | AI-assisted decision-making and intelligent scheduling |                14% |
+| Member 7                                | Distributed architecture and communication             |                13% |
 
 ### Individual responsibilities
 
-**Member 1 - Lamouchi Seif— Architecture and Integration**
+**Member 1 - Lamouchi Seif — Architecture and Integration**
 
-- Define the global architecture and interfaces.
-- Design airport entities and event structures.
+- Define the global architecture and module interfaces.
+- Define airport entities, gate resources and event structures.
+- Design and implement the event-management component.
 - Implement event acquisition and scenario simulation.
-- Coordinate integration and maintain the main application entry point.
-- Coordinate final validation.
+- Coordinate system integration and final validation.
 
 **Member 2 — Artificial Intelligence**
 
@@ -148,7 +196,7 @@ This repository is organized into three branches:
 - Define model inputs and outputs.
 - Train and evaluate the AI model.
 - Implement the inference interface.
-- Measure accuracy and inference time.
+- Measure prediction performance and inference time.
 
 **Member 3 — Real-Time Tasks and POSIX**
 
@@ -159,9 +207,9 @@ This repository is organized into three branches:
 
 **Member 4 — Synchronization**
 
-- Identify shared resources.
+- Identify shared resources, especially boarding gates.
 - Implement semaphores and/or monitors.
-- Protect critical sections.
+- Protect critical sections and gate reservation operations.
 - Demonstrate race conditions and their prevention.
 
 **Member 5 — Scheduling Algorithms**
@@ -171,10 +219,10 @@ This repository is organized into three branches:
 - Analyze deadline violations.
 - Compare scheduling behavior under different workloads.
 
-**Member 6 — Intelligent Decision-Making**
+**Member 6 - ElJenzri Yassine — Intelligent Decision-Making**
 
-- Integrate AI predictions into operational decisions.
-- Implement intelligent prioritization.
+- Integrate AI predictions into gate-allocation decisions.
+- Implement intelligent operational prioritization.
 - Compare fixed and AI-assisted priorities.
 - Preserve real-time guarantees.
 
@@ -187,26 +235,27 @@ This repository is organized into three branches:
 
 ## 7. Report Distribution
 
-Every member is responsible for writing the report section associated with their technical contribution.
+Every member is responsible for writing the report section corresponding to their technical contribution.
 
-| Member                   | Report contribution                                      |
-| ------------------------ | -------------------------------------------------------- |
-| Member 1 - Lamouchi Seif | Introduction, requirements, architecture and integration |
-| Member 2                 | AI methodology, dataset and evaluation                   |
-| Member 3                 | Real-time task modeling and POSIX threads                |
-| Member 4                 | Synchronization and resource management                  |
-| Member 5                 | RM, DM, EDF and performance comparison                   |
-| Member 6                 | AI-based decision-making and intelligent scheduling      |
-| Member 7                 | Distributed architecture and communication               |
+| Member                      | Report contribution                                      |
+| --------------------------- | -------------------------------------------------------- |
+| Member 1 - Lamouchi Seif    | Introduction, requirements, architecture and integration |
+| Member 2                    | AI methodology, dataset and evaluation                   |
+| Member 3                    | Real-time task modeling and POSIX threads                |
+| Member 4                    | Synchronization and resource management                  |
+| Member 5                    | RM, DM, EDF and performance comparison                   |
+| Member 6 - ElJenzri Yassine | AI-based decision-making and intelligent scheduling      |
+| Member 7                    | Distributed architecture and communication               |
 
 All members must provide technical explanations, implementation evidence, diagrams where relevant and experimental results.
 
-The final report integration and review are shared responsibilities, with Member 1 - Lamouchi Seifcoordinating the compilation.
+The final report integration and review are shared responsibilities, with Member 1 coordinating the compilation.
 
 ## 8. Expected Deliverables
 
 - Complete documented source code.
 - AI model and associated dataset or data generator.
+- Smart Gate Management scenario simulator.
 - Real-time task model.
 - Synchronization mechanisms and concurrency experiments.
 - RM, DM and EDF implementation or simulation.
@@ -224,16 +273,17 @@ The final report integration and review are shared responsibilities, with Member
 4. Each module must include appropriate tests.
 5. Measured results must be reproducible.
 6. No module is considered complete until it is integrated and validated.
-7. Each member must understand the overall architecture, not only their own module.
+7. AI predictions must not bypass gate availability and reservation validation.
+8. Each member must understand the overall architecture, not only their own module.
 
 ## 10. Academic Context
 
 **Institution:** Institut National des Sciences Appliquées et de Technologie (INSAT)  
 **Course:** Systèmes Temps-Réel  
 **Academic level:** RT4  
-**Project:** AI Smart Airport  
+**Project:** AI Smart Airport — Smart Gate Management  
 **Academic year:** 2026–2027
 
 ---
 
-_AI Smart Airport — Intelligent decisions, real-time execution._
+_AI Smart Airport — Intelligent decisions, real-time gate management._

@@ -1,0 +1,14 @@
+{
+    "files.exclude": {
+        "**/.git": true,
+        "**/.svn": true,
+        "**/.hg": true,
+        "**/.jj": true,
+        "**/.DS_Store": true,
+        "**/Thumbs.db": true,
+        "**/c:\\Users\\seif\\Desktop\\RT4\\STR\\projet\\AI_SMART_AIRPORT\\main.aux": true,
+        "**/c:\\Users\\seif\\Desktop\\RT4\\STR\\projet\\AI_SMART_AIRPORT\\main.log": true,
+        "**/c:\\Users\\seif\\Desktop\\RT4\\STR\\projet\\AI_SMART_AIRPORT\\main.gz": true,
+        "**/c:\\Users\\seif\\Desktop\\RT4\\STR\\projet\\AI_SMART_AIRPORT\\main.out": true
+    }
+}
