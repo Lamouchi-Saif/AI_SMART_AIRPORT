@@ -4,26 +4,81 @@
 
 The `dev` branch contains the complete implementation of the AI Smart Airport project.
 
-It includes the real-time application, concurrent processing modules, AI model, synchronization mechanisms, scheduling algorithms, distributed communication and tests.
+The selected application scenario is **Smart Gate Management**, an intelligent real-time boarding gate allocation system.
+
+The application simulates airport events, monitors flight and gate states, predicts gate occupancy information, handles concurrent requests and produces gate-allocation or reassignment decisions.
+
+This branch includes:
+
+- Core application and event management.
+- Smart Gate scenario simulation.
+- AI model and inference interface.
+- POSIX threads and real-time task execution.
+- Synchronization and resource management.
+- RM, DM and EDF scheduling.
+- AI-assisted decision-making.
+- Distributed communication.
+- Unit, integration, concurrency and performance tests.
 
 All application development must take place in this branch.
 
-## 2. Development Objectives
+## 2. Selected Scenario and Functional Requirements
 
-The application must demonstrate:
+### 2.1 Airport Simulation
 
-- Airport event acquisition and processing.
-- AI-based prediction and estimation.
-- Concurrent execution using POSIX threads.
-- Synchronization of shared resources.
-- RM, DM and EDF scheduling.
-- AI-assisted intelligent prioritization.
-- Distributed communication.
-- End-to-end operation under normal and overloaded conditions.
+The initial simulation contains:
+
+**Boarding gates**
+
+- G12
+- G15
+- G18
+
+**Flights**
+
+- Three to five simulated flights initially.
+- Each flight has an identifier, scheduled times, estimated arrival time and assigned gate.
+
+The simulation must support the following events:
+
+| Event                       | Description                           |
+| --------------------------- | ------------------------------------- |
+| `FLIGHT_GATE_REQUEST`       | A flight requests a gate assignment   |
+| `GATE_UNAVAILABLE`          | A gate becomes unavailable            |
+| `GATE_AVAILABLE`            | A gate becomes available              |
+| `GATE_OCCUPIED`             | A gate becomes occupied               |
+| `GATE_RELEASED`             | A flight releases its assigned gate   |
+| `FLIGHT_DELAY`              | A flight's estimated schedule changes |
+| `GATE_REASSIGNMENT_REQUEST` | A flight requires another gate        |
+| `GATE_ASSIGNMENT_COMPLETED` | A gate assignment is confirmed        |
+
+These event names are proposed identifiers. Their final representation must be agreed upon by the team.
+
+### 2.2 Core Functional Requirements
+
+The system must:
+
+1. Receive and validate airport events.
+2. Maintain a consistent representation of flights and gates.
+3. Detect unavailable or occupied gates.
+4. Identify flights affected by gate disruptions.
+5. Find alternative gates satisfying assignment constraints.
+6. Use AI predictions to support gate-allocation decisions.
+7. Prevent conflicting gate reservations.
+8. Publish assignment and reassignment decisions.
+9. Record event timestamps and decision response times.
+
+### 2.3 Core Resource Constraint
+
+A gate must never be assigned to two flights during overlapping occupancy intervals.
+
+Gate allocation and reassignment operations must therefore be synchronized.
+
+AI predictions can assist the decision process, but the final assignment must always pass deterministic availability and compatibility checks.
 
 ## 3. Proposed Module Organization
 
-The following is the proposed logical structure. The final directory names and technology choices should be agreed upon during architecture design.
+The following is the proposed logical structure. Final directory names and technology choices should be agreed upon during architecture design.
 
 ```text
 dev/
@@ -32,10 +87,10 @@ dev/
 │
 ├── src/
 │   ├── core/
-│   │   ├── main
-│   │   ├── airport_state
-│   │   ├── event_manager
-│   │   └── scenario_simulator
+│   │   ├── main.c
+│   │   ├── airport_state.c
+│   │   ├── event_manager.c
+│   │   └── scenario_simulator.c
 │   │
 │   ├── ai/
 │   │   ├── dataset/
@@ -44,29 +99,29 @@ dev/
 │   │   └── inference/
 │   │
 │   ├── realtime/
-│   │   ├── task_model
-│   │   ├── flight_monitor
-│   │   ├── passenger_monitor
-│   │   └── task_execution
+│   │   ├── task_model.c
+│   │   ├── gate_monitor.c
+│   │   ├── flight_monitor.c
+│   │   └── task_execution.c
 │   │
 │   ├── synchronization/
-│   │   ├── resource_manager
-│   │   ├── semaphores
-│   │   └── monitors
+│   │   ├── resource_manager.c
+│   │   ├── semaphores.c
+│   │   └── monitors.c
 │   │
 │   ├── scheduler/
-│   │   ├── rm
-│   │   ├── dm
-│   │   ├── edf
-│   │   └── intelligent_scheduler
+│   │   ├── rm.c
+│   │   ├── dm.c
+│   │   ├── edf.c
+│   │   └── intelligent_scheduler.c
 │   │
 │   ├── decision/
-│   │   └── decision_engine
+│   │   └── decision_engine.c
 │   │
 │   └── distributed/
-│       ├── node_manager
-│       ├── message_protocol
-│       └── communication
+│       ├── node_manager.c
+│       ├── message_protocol.c
+│       └── communication.c
 │
 ├── data/
 │   ├── raw/
@@ -91,15 +146,15 @@ _This is a logical proposal, not a requirement to use a particular programming l
 
 ## 4. Module Ownership
 
-| Module                    | Responsible              | Main deliverables                                        |
-| ------------------------- | ------------------------ | -------------------------------------------------------- |
-| Core and event management | Member 1 - Lamouchi Seif | Architecture, event manager, scenario simulator          |
-| AI                        | Member 2                 | Dataset, trained model, inference interface              |
-| Real-time execution       | Member 3                 | POSIX threads, task definitions, timing measurements     |
-| Synchronization           | Member 4                 | Semaphores, monitors, resource protection                |
-| Scheduling                | Member 5                 | RM, DM, EDF, execution timelines                         |
-| Intelligent decisions     | Member 6                 | AI-based prioritization and decision engine              |
-| Distributed communication | Member 7                 | Nodes, message protocol, communication and latency tests |
+| Module                    | Responsible              | Main deliverables                                                 |
+| ------------------------- | ------------------------ | ----------------------------------------------------------------- |
+| Core and event management | Member 1 - Lamouchi Seif | Architecture, event manager, airport state and scenario simulator |
+| AI                        | Member 2                 | Dataset, trained model, inference interface                       |
+| Real-time execution       | Member 3                 | POSIX threads, task definitions and timing measurements           |
+| Synchronization           | Member 4                 | Semaphores, monitors and resource protection                      |
+| Scheduling                | Member 5                 | RM, DM, EDF and execution timelines                               |
+| Intelligent decisions     | Member 6                 | AI-based prioritization and decision engine                       |
+| Distributed communication | Member 7                 | Nodes, message protocol, communication and latency tests          |
 
 ## 5. Module Interfaces and Integration
 
@@ -107,23 +162,57 @@ Modules must communicate through agreed interfaces instead of directly manipulat
 
 The following contracts must be defined before integration.
 
-### Core and Event Manager
+### 5.1 Core and Event Manager
 
 Responsible for:
 
-- Creating and dispatching airport events.
-- Maintaining the scenario state.
-- Providing event data to the relevant modules.
+- Receiving or generating airport events.
+- Validating event structure and content.
+- Assigning event identifiers and timestamps.
+- Dispatching events to relevant modules.
+- Maintaining or updating the scenario state.
+- Recording event-processing information.
 
-### AI Interface
+The Event Manager must not directly implement the internal AI model or scheduling algorithms.
 
-Must accept the required input features and return:
+### 5.2 Airport State and Gate Model
 
-- Prediction result.
-- Risk or confidence score, where applicable.
+The airport state must represent at least:
+
+**Gate information**
+
+- Gate identifier.
+- Availability status.
+- Current assigned flight, if any.
+- Estimated occupancy interval.
+- Compatibility constraints, if modeled.
+
+**Flight information**
+
+- Flight identifier.
+- Scheduled arrival and departure times.
+- Estimated arrival time.
+- Current gate assignment.
+- Assignment status.
+
+All updates must preserve the consistency of shared state.
+
+### 5.3 AI Interface
+
+The selected AI problem is the prediction of gate occupancy duration or estimation of future gate availability.
+
+The AI module must define:
+
+- Input features.
+- Model output.
+- Prediction confidence or relevant evaluation information.
 - Inference execution time.
 
-### Real-Time Task Interface
+The interface must allow the decision module to retrieve predictions without depending on the internal implementation of the model.
+
+The AI module provides estimates; it does not directly reserve or release gates.
+
+### 5.4 Real-Time Task Interface
 
 Must define:
 
@@ -135,25 +224,55 @@ Must define:
 - Criticality.
 - Activation conditions.
 
-### Synchronization Interface
+The task model must distinguish periodic, sporadic and aperiodic tasks.
 
-Must provide controlled access to shared airport resources and prevent conflicting allocations.
+### 5.5 Synchronization Interface
 
-### Scheduling Interface
+Must provide controlled access to shared airport resources.
+
+In particular:
+
+- Gate reservation must be protected.
+- Gate release must be protected.
+- Concurrent allocation requests must not produce duplicate assignments.
+- Shared airport state must remain consistent.
+
+The implementation must include an experiment demonstrating the allocation conflict without synchronization and its prevention with synchronization.
+
+### 5.6 Scheduling Interface
 
 Must support:
 
 - Task registration.
 - Scheduling policy selection.
+- RM, DM and EDF scheduling.
 - Execution-order decisions.
 - Deadline monitoring.
 - Scheduling statistics.
 
-### Decision Interface
+AI-assisted prioritization must remain distinguishable from the underlying real-time scheduling guarantees.
 
-Must combine operational state and AI predictions to generate decisions without violating established real-time constraints.
+### 5.7 Decision Interface
 
-### Distributed Interface
+The Decision Engine combines:
+
+- Current airport state.
+- Flight assignment requests.
+- Gate availability.
+- AI predictions.
+- Operational constraints.
+- Scheduling and priority information.
+
+It produces a decision such as:
+
+- Assign a gate.
+- Reassign a flight.
+- Reject an invalid assignment.
+- Wait for a resource to become available.
+
+The final decision must pass the resource validation and synchronization mechanisms.
+
+### 5.8 Distributed Interface
 
 Messages must contain at least:
 
@@ -163,58 +282,133 @@ Messages must contain at least:
 - Timestamp.
 - Relevant payload.
 
-## 6. Development Milestones
+The message format must be documented and shared by all communicating nodes.
 
-| Stage | Expected implementation                           |
-| ----- | ------------------------------------------------- |
-| M1    | Basic scenario, airport entities and architecture |
-| M2    | Dataset and working AI model                      |
-| M3    | Concurrent tasks and POSIX threads                |
-| M4    | Synchronization and resource protection           |
-| M5    | RM, DM and EDF                                    |
-| M6    | AI-assisted intelligent scheduling                |
-| M7    | Distributed nodes and communication               |
-| M8    | Complete integration and load testing             |
+## 6. Expected Event-Processing Workflow
 
-## 7. Testing Requirements
+The expected logical workflow is:
 
-### Unit testing
+```text
+Airport Event Source
+        |
+        v
+    Event Manager
+        |
+        v
+    Airport State
+        |
+        +----------------------+
+        |                      |
+        v                      v
+   AI Predictor          Real-Time Tasks
+        |                      |
+        v                      v
+   AI Prediction        Task Scheduling
+        |                      |
+        +----------+-----------+
+                   |
+                   v
+             Decision Engine
+                   |
+                   v
+          Resource Synchronization
+                   |
+                   v
+           Gate Assignment
+                   |
+                   v
+          Distributed Notification
+                   |
+                   v
+             System Output
+```
+
+This represents the logical processing flow. The final implementation may distribute components across threads or processes.
+
+## 7. Development Milestones
+
+| Stage | Expected implementation                                |
+| ----- | ------------------------------------------------------ |
+| M1    | Smart Gate scenario, airport entities and architecture |
+| M2    | Dataset and working AI model                           |
+| M3    | Concurrent tasks and POSIX threads                     |
+| M4    | Synchronization and resource protection                |
+| M5    | RM, DM and EDF                                         |
+| M6    | AI-assisted intelligent scheduling                     |
+| M7    | Distributed nodes and communication                    |
+| M8    | Complete integration and load testing                  |
+
+## 8. Testing Requirements
+
+### Unit Testing
 
 Each member must validate their module independently.
 
-### Concurrency testing
+Examples:
 
-Demonstrate simultaneous events and verify that shared resources are protected.
+- Event validation.
+- Gate-state updates.
+- AI prediction interface.
+- Gate availability checks.
+- Scheduling policy behavior.
 
-### Scheduling testing
+### Concurrency Testing
 
-Evaluate execution timelines, deadlines and behavior under increased workloads.
+Simulate multiple flights requesting gates simultaneously.
 
-### AI testing
+Verify that:
 
-Evaluate model performance, inference time and prediction reliability.
+- Two flights cannot reserve the same gate concurrently.
+- Gate status is updated consistently.
+- Synchronization prevents race conditions.
 
-### Distributed testing
+### Scheduling Testing
 
-Measure communication latency and test message exchange between nodes.
+Evaluate:
 
-### Integration testing
+- Task execution timelines.
+- Deadline compliance.
+- Response times.
+- Behavior under increased workloads.
+
+### AI Testing
+
+Evaluate:
+
+- Dataset quality.
+- Model performance.
+- Prediction accuracy.
+- Inference time.
+- Usefulness of predictions in gate-allocation decisions.
+
+### Distributed Testing
+
+Measure:
+
+- Message transmission time.
+- Communication latency.
+- Event delivery behavior.
+- State consistency between nodes.
+
+### Integration Testing
 
 Execute a complete scenario involving:
 
-1. Flight delay notification.
-2. Gate unavailability.
-3. Passenger congestion.
-4. AI prediction.
-5. Concurrent processing.
-6. Resource allocation with synchronization.
+1. Flight gate request.
+2. Gate-unavailability notification.
+3. Event processing.
+4. AI occupancy prediction.
+5. Alternative gate evaluation.
+6. Concurrent resource reservation.
 7. Scheduling and intelligent prioritization.
-8. Final operational decision.
+8. Final gate reassignment.
+9. Distributed notification.
 
-## 8. Performance Measurements
+## 9. Performance Measurements
 
 The application should collect measurable results, including:
 
+- Event-processing time.
 - Task execution time.
 - Response time.
 - Deadline misses.
@@ -222,41 +416,46 @@ The application should collect measurable results, including:
 - Model evaluation metrics.
 - Communication latency.
 - Number of processed events.
-- Resource allocation conflicts.
+- Gate allocation conflicts.
+- Number of successful reassignments.
 - System behavior under increased load.
 
 Measurements must be based on actual experiments and clearly distinguish estimated values from observed values.
 
-## 9. Git Workflow
+## 10. Git Workflow
 
-### Branch policy
+### Branch Policy
 
 - `main`: project documentation and official project overview.
 - `dev`: source code and technical implementation.
 - `rapport`: LaTeX report.
 
-### Recommended commit convention
+### Recommended Commit Convention
 
 ```text
-feat: add flight monitoring module
-feat: implement AI prediction interface
+feat: add airport event manager
+feat: implement gate monitoring
+feat: add gate assignment logic
+feat: implement AI occupancy prediction interface
 fix: prevent concurrent gate allocation
 test: add synchronization tests
+test: add gate reassignment scenarios
 perf: measure EDF scheduling response time
 docs: update module interface documentation
 refactor: improve event processing
 ```
 
-### Integration rules
+### Integration Rules
 
 1. Each member develops their assigned module.
-2. Changes must be committed to `dev`.
-3. Coordinate modifications to shared interfaces.
-4. Test changes before integrating them.
-5. Avoid committing generated binaries and temporary files.
-6. Keep the development branch buildable whenever possible.
+2. Each member should work on a dedicated feature branch created from `dev`.
+3. Changes must be pushed and submitted through a pull request targeting `dev`.
+4. Coordinate modifications to shared interfaces.
+5. Test changes before integrating them.
+6. Avoid committing generated binaries and temporary files.
+7. Keep the development branch buildable whenever possible.
 
-## 10. Definition of Done
+## 11. Definition of Done
 
 A module is considered complete when:
 
@@ -268,8 +467,8 @@ A module is considered complete when:
 - Its report section is prepared.
 - It works with the integrated application.
 
-**Important:** Every member remains responsible for integrating and validating their own contribution. Integration must not become the sole responsibility of the project lead.
+Every member remains responsible for integrating and validating their own contribution. Integration must not become the sole responsibility of the project lead.
 
 ---
 
-_Development branch — AI Smart Airport, INSAT Real-Time Systems Project._
+_Development branch — AI Smart Airport, Smart Gate Management._
