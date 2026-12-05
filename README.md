@@ -249,7 +249,7 @@ Every member is responsible for writing the report section corresponding to thei
 
 All members must provide technical explanations, implementation evidence, diagrams where relevant and experimental results.
 
-The final report integration and review are shared responsibilities, with Member 1 coordinating the compilation.
+The final report integration and review are shared responsibilities, with Member 1 - Lamouchi Seif coordinating the compilation.
 
 ## 8. Expected Deliverables
 
