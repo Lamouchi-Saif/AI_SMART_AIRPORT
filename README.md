@@ -4,11 +4,48 @@
 
 The `rapport` branch contains the complete LaTeX source code and compiled PDF of the AI Smart Airport technical report.
 
-The report documents the project's objectives, architecture, technical implementation, experiments, performance evaluation and conclusions.
+The report documents the design, implementation and evaluation of the selected scenario: **Smart Gate Management**.
+
+The project focuses on intelligent real-time boarding gate allocation, including gate monitoring, flight assignment, disruption handling, AI-based occupancy prediction, synchronization and scheduling.
 
 Every member is responsible for writing the chapter corresponding to their assigned technical contribution.
 
-## 2. Proposed LaTeX Structure
+The report must describe the actual implemented system and its experimentally validated results.
+
+## 2. Selected Scenario: Smart Gate Management
+
+The project simulates an airport with multiple boarding gates and flights requiring gate assignments.
+
+The initial simulation contains three gates:
+
+- G12
+- G15
+- G18
+
+The system receives flight requests and gate-status events, maintains the airport state and determines suitable gate assignments.
+
+### Reference scenario
+
+Flight TU701 is initially assigned to G12.
+
+An event indicates that G12 has become unavailable.
+
+The system must:
+
+1. Receive and timestamp the event.
+2. Update the airport state.
+3. Identify the affected flight.
+4. Evaluate available alternative gates.
+5. Use the AI model to estimate occupancy duration or future gate availability.
+6. Select a suitable alternative.
+7. Protect the reservation operation using synchronization.
+8. Publish the final assignment.
+
+The central resource constraint is that a gate cannot be assigned to two flights during overlapping occupancy intervals.
+
+AI predictions assist the decision process, while deterministic validation and synchronization mechanisms ensure that resource allocation remains consistent.
+
+## 3. Proposed LaTeX Structure
 
 ```text
 rapport/
@@ -46,7 +83,7 @@ rapport/
     └── report.pdf
 ```
 
-## 3. Report Organization and Responsibilities
+## 4. Report Organization and Responsibilities
 
 ### Chapter 1 — Introduction
 
@@ -56,6 +93,7 @@ Content:
 
 - Project context.
 - Problem statement.
+- Motivation for intelligent gate management.
 - Project objectives.
 - Scope and limitations.
 - General presentation of AI Smart Airport.
@@ -67,11 +105,14 @@ Content:
 Content:
 
 - Functional and non-functional requirements.
+- Smart Gate Management scenario.
 - Airport entities and resources.
-- Reference scenario.
+- Flight and gate data models.
+- Event types and event-processing workflow.
 - System architecture.
-- Module responsibilities.
-- Event-processing workflow.
+- Module responsibilities and interfaces.
+- Gate assignment and reassignment process.
+- Resource allocation constraints.
 
 ### Chapter 3 — Artificial Intelligence
 
@@ -80,13 +121,17 @@ Content:
 Content:
 
 - AI problem definition.
+- Gate occupancy prediction or future availability estimation.
 - Dataset description.
 - Input and output variables.
 - Data preparation and preprocessing.
 - Model selection and training.
 - Evaluation metrics.
-- Prediction results and inference time.
+- Prediction results.
+- Inference time.
 - Limitations of the model.
+
+The chapter must explain how the AI output contributes to the gate-allocation decision.
 
 ### Chapter 4 — Real-Time Modeling and POSIX Threads
 
@@ -99,7 +144,9 @@ Content:
 - Task parameters.
 - Execution times and deadlines.
 - Criticality levels.
+- Gate and flight monitoring tasks.
 - POSIX thread implementation.
+- Concurrent event processing.
 - Timing measurements.
 
 ### Chapter 5 — Synchronization and Resource Management
@@ -109,12 +156,15 @@ Content:
 Content:
 
 - Shared resources.
+- Gate reservation and release operations.
 - Concurrency problems.
 - Critical sections.
 - Semaphores and/or monitors.
 - Resource allocation mechanisms.
 - Race-condition demonstration.
 - Experimental results with and without synchronization.
+
+The chapter must demonstrate why two concurrent requests cannot be allowed to reserve the same gate.
 
 ### Chapter 6 — Real-Time Scheduling Algorithms
 
@@ -131,6 +181,8 @@ Content:
 - Comparison of scheduling algorithms.
 - Evaluation under increased workloads.
 
+The selected scenario should be used to illustrate representative monitoring, event-processing and gate-assignment tasks.
+
 ### Chapter 7 — AI-Based Intelligent Decision-Making
 
 **Responsible: Member 6**
@@ -139,10 +191,13 @@ Content:
 
 - Decision-making architecture.
 - AI prediction integration.
-- Priority assignment based on predicted risk.
-- Fixed-priority versus AI-assisted execution.
+- Gate reassignment decisions.
+- Operational priority assignment.
+- Comparison between fixed and AI-assisted priorities.
 - Response-time comparison.
 - Preservation of real-time constraints.
+
+The chapter must clearly distinguish AI-based estimates from deterministic resource validation and real-time scheduling guarantees.
 
 ### Chapter 8 — Distributed Architecture
 
@@ -156,6 +211,7 @@ Content:
 - Message structure.
 - TCP/UDP communication implementation.
 - Timestamp and event management.
+- Gate-state and assignment information exchange.
 - Communication latency measurements.
 - Distributed-system limitations.
 
@@ -168,14 +224,19 @@ Each member provides the experimental results for their module.
 Content:
 
 - Complete system integration.
-- End-to-end scenario.
+- End-to-end Smart Gate scenario.
 - Normal operating conditions.
+- Gate-unavailability scenarios.
+- Simultaneous gate-allocation requests.
 - Overload scenarios.
-- Performance measurements.
-- Results analysis.
+- AI prediction evaluation.
+- Synchronization experiments.
+- Scheduling comparison.
+- Distributed communication measurements.
+- Performance analysis.
 - Identified limitations.
 
-Member 1 - Lamouchi Seif coordinates the integration of this chapter.
+Member 1 coordinates the integration of this chapter.
 
 ### Chapter 10 — Conclusion and Future Improvements
 
@@ -189,7 +250,7 @@ Content:
 - System limitations.
 - Potential future improvements.
 
-## 4. Writing Workload Distribution
+## 5. Writing Workload Distribution
 
 | Member                   | Chapters | Writing responsibility                      |
 | ------------------------ | -------- | ------------------------------------------- |
@@ -212,9 +273,9 @@ Each member must submit:
 - Explanations of implementation decisions.
 - A short list of technical limitations.
 
-## 5. LaTeX Integration Rules
+## 6. LaTeX Integration Rules
 
-### Main document
+### Main Document
 
 `main.tex` must include all chapters using `\input{}` or `\include{}`.
 
@@ -256,7 +317,7 @@ Example:
 
 This is a starting template. The final document configuration, cover page and bibliography style must be agreed upon by the team.
 
-### Formatting conventions
+### Formatting Conventions
 
 1. Use consistent section and subsection numbering.
 2. Use descriptive figure and table captions.
@@ -266,8 +327,10 @@ This is a starting template. The final document configuration, cover page and bi
 6. Include references for external technical information.
 7. Use actual experimental results.
 8. Avoid duplicating explanations between chapters.
+9. Clearly distinguish design proposals from implemented features.
+10. Clearly distinguish estimated parameters from measured results.
 
-## 6. Report Quality Control
+## 7. Report Quality Control
 
 Before integrating a chapter, verify:
 
@@ -278,30 +341,32 @@ Before integrating a chapter, verify:
 - Proper references.
 - Consistent terminology.
 - No compilation errors.
+- Experimental results are traceable to actual tests.
 
 Each member reviews their own chapter, and another member reviews its technical accuracy.
 
-## 7. Final Report Requirements
+## 8. Final Report Requirements
 
 The final document should include:
 
 - Official cover page.
 - Table of contents.
 - Introduction and problem statement.
+- Smart Gate Management scenario.
 - System requirements and architecture.
 - AI model and evaluation.
 - Real-time task modeling.
 - POSIX implementation.
 - Synchronization mechanisms.
 - RM, DM and EDF analysis.
-- Intelligent scheduling.
+- Intelligent decision-making.
 - Distributed architecture.
 - Experimental evaluation.
 - Conclusion and future improvements.
 - Bibliography.
 - Relevant appendices.
 
-## 8. Git Workflow
+## 9. Git Workflow
 
 - All LaTeX modifications must be committed to `rapport`.
 - Each member should work on their assigned chapter.
@@ -310,11 +375,12 @@ The final document should include:
 - Compile the complete report before considering integration finished.
 - Keep source files synchronized with the final implementation.
 
-### Suggested commit messages
+### Suggested Commit Messages
 
 ```text
 docs: add introduction chapter
-docs: add AI methodology chapter
+docs: add Smart Gate architecture chapter
+docs: add AI occupancy prediction chapter
 docs: add POSIX implementation chapter
 docs: add synchronization experiments
 docs: add scheduling analysis
@@ -325,7 +391,7 @@ refactor: improve report formatting
 build: update final report
 ```
 
-## 9. Final Validation
+## 10. Final Validation
 
 The final report must accurately reflect the implemented system.
 
@@ -333,6 +399,17 @@ No feature should be described as implemented unless it exists and has been vali
 
 Experimental results must be traceable to the actual application, and estimated parameters must be clearly distinguished from measured values.
 
+The final demonstration should show the complete processing chain:
+
+1. A flight requests a boarding gate.
+2. A gate becomes unavailable.
+3. The system processes the event.
+4. The AI estimates gate occupancy information.
+5. The decision module evaluates alternative gates.
+6. Synchronization protects the reservation.
+7. The scheduler manages task execution.
+8. The system publishes the final gate assignment.
+
 ---
 
-_Rapport branch — AI Smart Airport, INSAT Real-Time Systems Project._
+_Rapport branch — AI Smart Airport, Smart Gate Management._
