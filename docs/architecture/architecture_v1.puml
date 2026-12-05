@@ -1,0 +1,170 @@
+@startuml
+title AI Smart Airport\nValidated Logical and Distributed Architecture v1.0
+
+top to bottom direction
+
+' ==========================================
+' GLOBAL STYLING
+' ==========================================
+
+skinparam componentStyle rectangle
+skinparam shadowing false
+skinparam packageStyle rectangle
+skinparam defaultFontName Arial
+skinparam ArrowColor #455A64
+skinparam linetype ortho
+skinparam nodesep 35
+skinparam ranksep 50
+
+skinparam component {
+    BackgroundColor #EAF2F8
+    BorderColor #2874A6
+    FontColor #17202A
+}
+
+skinparam package {
+    BackgroundColor #F8F9F9
+    BorderColor #566573
+    FontColor #17202A
+}
+
+' ==========================================
+' NODE 1 - AIRPORT CORE (C)
+' ==========================================
+
+package "NODE 1\nAirport Core (C)" as CORE {
+
+    component "Airport Event Sources\n\nFlight / Gate Simulator" as SOURCES
+
+    component "Event Manager" as EM
+
+    component "Airport State Manager" as STATE
+
+    component "Resource Manager" as RM
+
+    ' Force vertical component ordering
+    SOURCES -[hidden]down-> EM
+    EM -[hidden]down-> STATE
+    STATE -[hidden]down-> RM
+}
+
+' ==========================================
+' NODE 2 - AI SERVICE (PYTHON)
+' ==========================================
+
+package "NODE 2\nAI Service (Python)" as AI_NODE {
+
+    component "AI Predictor" as AI
+
+    artifact "Trained ML/DL Model" as MODEL
+
+    ' Model used by the predictor
+    AI -- MODEL : inference
+
+    ' Force vertical component ordering
+    AI -[hidden]down-> MODEL
+}
+
+' ==========================================
+' NODE 3 - DECISION & SCHEDULING (C)
+' ==========================================
+
+package "NODE 3\nDecision & Scheduling (C)" as DECISION_NODE {
+
+    component "Decision Engine" as DE
+
+    component "Real-Time Task Scheduler" as SCHED
+
+    ' Force vertical component ordering
+    DE -[hidden]down-> SCHED
+}
+
+' ==========================================
+' CROSS-CUTTING FUNCTIONAL COMPONENT
+' ==========================================
+
+component "Notification & Monitoring" as MON
+
+' ==========================================
+' FORCE VERTICAL NODE ORDERING
+' ==========================================
+
+CORE -[hidden]down-> AI_NODE
+AI_NODE -[hidden]down-> DECISION_NODE
+
+' Keep monitoring outside the three nodes
+DECISION_NODE -[hidden]down-> MON
+
+' ==========================================
+' INTERNAL AND INTER-NODE COMMUNICATION
+' ==========================================
+
+' Airport event acquisition
+SOURCES --> EM : Airport events
+
+' Event validation and state update
+EM --> STATE : Validated events
+
+' AI prediction
+STATE --> AI : Prediction input
+AI --> DE : Occupancy prediction
+
+' Decision processing
+STATE --> DE : Current airport state
+
+' Resource reservation
+DE --> RM : Gate reservation request
+RM --> STATE : Confirmed state update
+
+' Monitoring and notifications
+EM --> MON : Event logs
+DE --> MON : Decision logs
+RM --> MON : Reservation results
+
+' Scheduler control
+SCHED --> DE : Task execution control
+
+' ==========================================
+' ARCHITECTURAL NOTES
+' ==========================================
+
+note left of AI
+  Predicts:
+  - Occupancy duration
+  - Estimated release time
+  - Confidence level
+
+  Does not reserve gates.
+end note
+
+note left of RM
+  Final deterministic validation.
+  Synchronized gate reservation.
+  No overlapping occupancy intervals.
+end note
+
+note right of SCHED
+  RM / DM / EDF evaluation.
+  Deadline and execution monitoring.
+end note
+
+note right of MON
+  Cross-cutting component:
+  - Event logging
+  - Decision monitoring
+  - Reservation results
+  - System metrics
+end note
+
+' ==========================================
+' ARCHITECTURAL PRINCIPLES
+' ==========================================
+
+legend bottom
+  |= Architecture principle |
+  | AI supports decisions; it does not control resources. |
+  | Resource Manager guarantees reservation consistency. |
+  | Communication protocols remain to be selected. |
+  | Hidden links define visual layout only. |
+endlegend
+@enduml

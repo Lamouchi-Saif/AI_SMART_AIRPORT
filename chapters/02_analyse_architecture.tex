@@ -1,0 +1,458 @@
+
+\chapter{Analyse des besoins et conception de l'architecture}
+\label{chap:architecture}
+
+% =========================================================
+\section{Introduction}
+% =========================================================
+
+La conception d'un système temps réel nécessite une définition précise des fonctionnalités attendues, des données manipulées et des contraintes auxquelles les différents traitements doivent répondre.
+
+Dans le cadre du projet \textit{AI Smart Airport}, cette étape consiste à formaliser le problème de gestion intelligente des portes d'embarquement et à définir une architecture capable de traiter les événements aéroportuaires, d'exploiter les prédictions de l'intelligence artificielle et de garantir une gestion cohérente des ressources partagées.
+
+Ce chapitre présente les besoins fonctionnels et non fonctionnels du système, les principales entités manipulées, les événements pris en charge, les contraintes de gestion des ressources ainsi que l'architecture fonctionnelle et distribuée retenue.
+
+% =========================================================
+\section{Analyse des besoins}
+% =========================================================
+
+\subsection{Besoins fonctionnels}
+
+Les besoins fonctionnels décrivent les services que le système doit fournir afin d'assurer la gestion intelligente des portes d'embarquement.
+
+Les principales fonctionnalités attendues sont les suivantes :
+
+\begin{itemize}
+    \item \textbf{Gestion des événements :}
+    recevoir les événements provenant de l'environnement aéroportuaire simulé, vérifier leur validité, les horodater et les transmettre aux composants concernés.
+
+    \item \textbf{Gestion de l'état de l'aéroport :}
+    maintenir une représentation actualisée des vols, des portes d'embarquement et de leurs périodes d'occupation.
+
+    \item \textbf{Prédiction par intelligence artificielle :}
+    exploiter les données disponibles afin d'estimer l'évolution de l'occupation des portes et leur disponibilité future.
+
+    \item \textbf{Prise de décision :}
+    analyser les affectations existantes et rechercher des portes alternatives lorsqu'une perturbation survient.
+
+    \item \textbf{Gestion des ressources :}
+    vérifier les contraintes d'affectation et garantir qu'une porte ne soit pas attribuée simultanément à plusieurs vols dont les périodes d'occupation se chevauchent.
+
+    \item \textbf{Communication distribuée :}
+    transmettre les événements, les informations prédictives et les décisions entre les différents nœuds du système.
+
+    \item \textbf{Supervision :}
+    enregistrer les événements, les décisions, les erreurs et les informations temporelles nécessaires à l'évaluation du système.
+\end{itemize}
+
+\subsection{Besoins non fonctionnels}
+
+En complément des fonctionnalités précédentes, le système doit respecter plusieurs exigences liées à son fonctionnement temps réel et distribué.
+
+\begin{itemize}
+    \item \textbf{Réactivité :}
+    les événements critiques doivent être traités dans des délais définis.
+
+    \item \textbf{Cohérence :}
+    l'état des vols et des portes doit rester cohérent malgré les accès concurrents.
+
+    \item \textbf{Synchronisation :}
+    les accès aux ressources partagées doivent être protégés afin d'éviter les conflits et les réservations incohérentes.
+
+    \item \textbf{Fiabilité :}
+    une indisponibilité du service d'intelligence artificielle ne doit pas bloquer indéfiniment le fonctionnement du noyau opérationnel.
+
+    \item \textbf{Modularité :}
+    les responsabilités doivent être réparties entre des composants clairement identifiés.
+
+    \item \textbf{Extensibilité :}
+    l'architecture doit permettre d'augmenter le nombre de vols, de portes et d'événements simulés.
+
+    \item \textbf{Observabilité :}
+    les traitements doivent produire des informations permettant de mesurer les temps de réponse, les retards et le respect des contraintes temporelles.
+\end{itemize}
+
+% =========================================================
+\section{Modélisation de l'environnement aéroportuaire}
+% =========================================================
+
+\subsection{Entités principales}
+
+Le système repose sur plusieurs entités représentant les éléments essentiels de l'environnement simulé.
+
+\begin{itemize}
+    \item \textbf{Vol (Flight) :}
+    représente un vol identifié de manière unique. Il possède notamment un identifiant, un horaire prévu, un horaire estimé, une porte affectée et une durée d'occupation estimée.
+
+    \item \textbf{Porte d'embarquement (Gate) :}
+    représente une ressource aéroportuaire pouvant être affectée à un vol. Elle possède un identifiant, un état opérationnel et des périodes de disponibilité.
+
+    \item \textbf{Occupation (Occupancy) :}
+    représente l'intervalle temporel pendant lequel une porte est réservée pour un vol.
+
+    \item \textbf{Événement (Event) :}
+    représente une modification ou une information nouvelle concernant l'environnement aéroportuaire. Il possède un identifiant, un type, une origine, un horodatage et des données associées.
+
+    \item \textbf{Prédiction (Prediction) :}
+    représente le résultat fourni par le service d'intelligence artificielle. Elle contient une estimation relative à l'occupation future d'une ressource ainsi qu'un niveau de confiance lorsque le modèle le permet.
+
+    \item \textbf{Décision (Decision) :}
+    représente une proposition d'affectation ou de réaffectation produite par le moteur de décision après analyse des contraintes et des informations disponibles.
+\end{itemize}
+
+\subsection{États des portes d'embarquement}
+
+Chaque porte possède un état opérationnel permettant de déterminer si elle peut être utilisée par le système.
+
+Les états principaux retenus sont :
+
+\begin{itemize}
+    \item \textbf{Disponible :} la porte peut recevoir une nouvelle réservation.
+    \item \textbf{Occupée :} la porte est actuellement réservée pour un vol.
+    \item \textbf{Indisponible :} la porte ne peut pas être utilisée en raison d'une panne ou d'une contrainte opérationnelle.
+\end{itemize}
+
+La disponibilité d'une porte ne dépend pas uniquement de son état opérationnel. Le système doit également vérifier que la période demandée ne chevauche aucune réservation existante.
+
+\subsection{Modélisation des événements}
+
+Les événements constituent le mécanisme principal de déclenchement des traitements.
+
+Dans le scénario retenu, les événements suivants sont considérés :
+
+\begin{itemize}
+    \item \texttt{FLIGHT\_DELAYED} : signalement d'un retard de vol.
+    \item \texttt{GATE\_UNAVAILABLE} : signalement de l'indisponibilité d'une porte.
+    \item \texttt{GATE\_AVAILABLE} : signalement du rétablissement d'une porte.
+    \item \texttt{GATE\_ASSIGNMENT\_REQUEST} : demande d'affectation d'une porte à un vol.
+    \item \texttt{FLIGHT\_STATUS\_UPDATED} : modification de l'état opérationnel d'un vol.
+\end{itemize}
+
+Chaque événement doit contenir au minimum les informations suivantes :
+
+\begin{itemize}
+    \item un identifiant unique ;
+    \item un type d'événement ;
+    \item l'identifiant de sa source ;
+    \item un horodatage ;
+    \item les données nécessaires à son traitement.
+\end{itemize}
+
+Cette structure facilite la traçabilité des événements et leur transmission entre les différents composants du système.
+
+% =========================================================
+\section{Contraintes de gestion des ressources}
+% =========================================================
+
+\subsection{Contrainte d'exclusivité}
+
+Une porte d'embarquement constitue une ressource partagée. Le système doit garantir qu'elle ne soit pas affectée simultanément à plusieurs vols dont les périodes d'occupation se chevauchent.
+
+En notant $O(f,g)$ l'intervalle d'occupation du vol $f$ sur la porte $g$, la contrainte d'exclusivité est définie par :
+
+\[
+\forall f_i \neq f_j,\quad
+O(f_i,g) \cap O(f_j,g) = \varnothing
+\]
+
+Cette propriété constitue un invariant fondamental du système.
+
+\subsection{Compatibilité et disponibilité}
+
+Une porte candidate doit satisfaire les conditions nécessaires à l'affectation du vol concerné.
+
+La sélection doit notamment prendre en considération :
+
+\begin{itemize}
+    \item l'état opérationnel de la porte ;
+    \item la période d'occupation demandée ;
+    \item les réservations déjà présentes ;
+    \item les contraintes de compatibilité définies dans le modèle du projet.
+\end{itemize}
+
+Une porte indisponible ou dont la période d'occupation entre en conflit avec une réservation existante doit être écartée.
+
+\subsection{Réservation synchronisée}
+
+La sélection d'une porte et sa réservation effective constituent deux opérations distinctes.
+
+Le moteur de décision propose une affectation candidate, mais le gestionnaire des ressources reste responsable de la validation finale et de la réservation.
+
+Cette séparation est importante dans un environnement concurrent : deux traitements peuvent identifier la même porte comme disponible avant qu'une réservation soit effectuée.
+
+Le gestionnaire des ressources doit donc protéger l'opération de réservation par un mécanisme de synchronisation approprié. La vérification de disponibilité et la mise à jour de l'état doivent être réalisées de manière atomique du point de vue des autres traitements.
+
+% =========================================================
+\section{Architecture fonctionnelle}
+% =========================================================
+
+\subsection{Présentation générale}
+
+L'architecture fonctionnelle est organisée autour de sept composants principaux. Chacun possède une responsabilité spécifique afin de limiter le couplage entre les traitements et de faciliter l'intégration des différents modules.
+
+Les sept composants fonctionnels retenus sont :
+
+\begin{enumerate}
+    \item Airport Event Sources ;
+    \item Event Manager ;
+    \item Airport State Manager ;
+    \item AI Predictor ;
+    \item Decision Engine ;
+    \item Resource Manager ;
+    \item Notification \& Monitoring.
+\end{enumerate}
+
+La figure~\ref{fig:architecture-v1} présente l'architecture logique et distribuée retenue pour le système. Elle met en évidence les sept composants fonctionnels, leur répartition sur trois nœuds logiques ainsi que les principaux flux de communication.
+
+\begin{landscape}
+\begin{figure}[p]
+    \centering
+    \includegraphics[
+        width=0.95\linewidth,
+        height=0.80\textheight,
+        keepaspectratio,
+        trim=20 20 20 20,
+        clip
+    ]{figures/architecture/architecture_v1.png}
+    \caption{Architecture logique et distribuée du système AI Smart Airport}
+    \label{fig:architecture-v1}
+\end{figure}
+\end{landscape}
+
+\subsection{Description des composants}
+
+\subsubsection{Airport Event Sources}
+
+Ce composant représente les sources d'événements de l'aéroport simulé. Il génère les situations susceptibles de modifier l'état du système, telles que les retards de vols, les indisponibilités de portes ou les demandes d'affectation.
+
+Dans l'architecture retenue, ces sources sont représentées par un simulateur de l'environnement aéroportuaire. Elles constituent l'origine des événements transmis au gestionnaire d'événements.
+
+\subsubsection{Event Manager}
+
+Le gestionnaire d'événements assure la réception et le traitement initial des événements.
+
+Ses responsabilités principales sont :
+
+\begin{itemize}
+    \item recevoir les événements provenant des sources ;
+    \item vérifier leur structure et leur validité ;
+    \item attribuer ou vérifier leur identifiant ;
+    \item enregistrer leur horodatage ;
+    \item transmettre les événements validés aux composants concernés.
+\end{itemize}
+
+Il joue ainsi un rôle central dans la coordination des traitements déclenchés par les événements.
+
+\subsubsection{Airport State Manager}
+
+Le gestionnaire de l'état de l'aéroport maintient la représentation courante de l'environnement simulé.
+
+Il gère notamment :
+
+\begin{itemize}
+    \item les informations relatives aux vols ;
+    \item l'état opérationnel des portes ;
+    \item les affectations existantes ;
+    \item les intervalles d'occupation des ressources.
+\end{itemize}
+
+Il reçoit les événements validés et actualise les informations concernées. Il fournit également l'état courant aux composants qui en ont besoin pour effectuer leurs traitements.
+
+\subsubsection{AI Predictor}
+
+Le composant AI Predictor est responsable de l'exploitation du modèle d'intelligence artificielle.
+
+À partir des données disponibles, il doit produire des estimations utiles à la gestion des portes, notamment concernant la durée d'occupation ou l'heure prévisionnelle de libération d'une ressource.
+
+Les résultats du modèle peuvent également être accompagnés d'un niveau de confiance lorsque celui-ci est disponible.
+
+Le modèle sera développé en Python et devra être évalué à partir de données adaptées au scénario. Son temps d'inférence devra être mesuré afin de déterminer sa compatibilité avec les contraintes temporelles du système.
+
+L'AI Predictor fournit des informations prédictives au moteur de décision, mais ne réalise aucune réservation de ressource.
+
+\subsubsection{Decision Engine}
+
+Le moteur de décision analyse les informations provenant du gestionnaire d'état et du service d'intelligence artificielle.
+
+Il est chargé de rechercher des solutions d'affectation alternatives en prenant en compte les contraintes opérationnelles et les prédictions disponibles.
+
+Il produit une proposition de décision destinée au gestionnaire des ressources. Il ne réalise pas directement la réservation d'une porte.
+
+\subsubsection{Resource Manager}
+
+Le gestionnaire des ressources assure la validation finale des demandes d'affectation.
+
+Ses responsabilités sont :
+
+\begin{itemize}
+    \item vérifier l'état et la disponibilité de la porte candidate ;
+    \item contrôler les conflits entre périodes d'occupation ;
+    \item protéger les opérations de réservation par synchronisation ;
+    \item confirmer ou rejeter la demande ;
+    \item contribuer à la mise à jour cohérente de l'état du système.
+\end{itemize}
+
+Il constitue le point de contrôle des opérations de réservation afin de préserver l'invariant d'exclusivité des portes.
+
+\subsubsection{Notification \& Monitoring}
+
+Ce composant assure la supervision et la traçabilité du fonctionnement global.
+
+Il collecte notamment :
+
+\begin{itemize}
+    \item les événements reçus et traités ;
+    \item les décisions proposées et confirmées ;
+    \item les erreurs et les situations exceptionnelles ;
+    \item les temps de réponse des traitements ;
+    \item les informations relatives aux échéances temporelles (deadlines).
+\end{itemize}
+
+Il s'agit d'un composant transversal qui observe plusieurs composants du système. Il n'est pas associé à un quatrième nœud logique.
+
+Il permet ainsi d'analyser le comportement du système et de préparer les expérimentations.
+
+\subsection{Relations entre les composants}
+
+Les interactions fonctionnelles sont organisées selon le flux général suivant :
+
+\begin{enumerate}
+    \item Airport Event Sources génère un événement.
+    \item Event Manager reçoit, valide et distribue cet événement.
+    \item Airport State Manager actualise l'état de l'aéroport.
+    \item AI Predictor reçoit les données nécessaires et produit une prédiction.
+    \item Decision Engine exploite l'état courant et les résultats prédictifs pour proposer une solution.
+    \item Resource Manager valide la demande et réalise la réservation de manière synchronisée.
+    \item L'état actualisé est communiqué aux composants concernés.
+    \item Notification \& Monitoring enregistre les informations nécessaires à la supervision.
+\end{enumerate}
+
+L'ordonnanceur temps réel intervient comme mécanisme technique de support pour contrôler l'exécution des tâches associées aux traitements décisionnels.
+
+Cette organisation permet de séparer la gestion des événements, la représentation de l'état, la prédiction, la décision et la réservation effective.
+
+% =========================================================
+\section{Architecture distribuée}
+% =========================================================
+
+\subsection{Organisation en trois nœuds logiques}
+
+Afin de répartir les traitements et d'étudier les mécanismes de communication distribuée, le système est organisé autour de trois nœuds logiques.
+
+\subsubsection{Node 1 -- Airport Core (C)}
+
+Ce nœud constitue le noyau opérationnel de l'aéroport. Il est développé en langage C et prend en charge les composants suivants :
+
+\begin{itemize}
+    \item Event Manager ;
+    \item Airport State Manager ;
+    \item Resource Manager.
+\end{itemize}
+
+Les sources d'événements sont représentées par le simulateur de l'aéroport, qui génère les événements transmis au noyau opérationnel.
+
+Ce nœud est notamment responsable de la gestion de l'état courant et de la validation finale des réservations.
+
+\subsubsection{Node 2 -- AI Service (Python)}
+
+Ce nœud héberge le service d'intelligence artificielle développé en Python.
+
+Il prend en charge le composant AI Predictor et exécute le modèle prédictif à partir des données qui lui sont transmises.
+
+Le modèle ML/DL entraîné est exploité par le service afin de produire les estimations nécessaires au moteur de décision.
+
+La séparation de ce service permet d'isoler les traitements liés à l'intelligence artificielle du noyau opérationnel.
+
+\subsubsection{Node 3 -- Decision \& Scheduling (C)}
+
+Ce nœud héberge le Decision Engine et le mécanisme d'ordonnancement des tâches temps réel.
+
+Le Decision Engine exploite les informations relatives à l'état de l'aéroport et les résultats du modèle IA pour proposer une décision.
+
+Le Real-Time Task Scheduler constitue un mécanisme technique de support. Il contrôle l'exécution des tâches selon les politiques d'ordonnancement étudiées.
+
+Il ne constitue pas un huitième composant fonctionnel, mais un élément technique nécessaire à l'étude des contraintes temps réel.
+
+\subsection{Composant transversal : Notification \& Monitoring}
+
+Le composant Notification \& Monitoring intervient de manière transversale sur les trois nœuds logiques.
+
+Il collecte les informations relatives aux événements, aux décisions, aux réservations et aux performances temporelles.
+
+Son rôle est de fournir une visibilité sur le fonctionnement global du système et de faciliter l'analyse des résultats expérimentaux.
+
+Son emplacement physique et son mécanisme de collecte seront précisés lors de la conception technique de l'architecture distribuée.
+
+\subsection{Communication entre les nœuds}
+
+Les trois nœuds doivent échanger les informations nécessaires à l'exécution du scénario.
+
+Les messages échangés devront contenir au minimum :
+
+\begin{itemize}
+    \item un identifiant de message ;
+    \item un type de message ou d'événement ;
+    \item l'identifiant du nœud émetteur ;
+    \item un horodatage ;
+    \item les données nécessaires au traitement.
+\end{itemize}
+
+Les échanges permettront notamment :
+
+\begin{itemize}
+    \item de transmettre les données d'état nécessaires au service d'intelligence artificielle ;
+    \item de récupérer les prédictions produites par le service IA ;
+    \item de transmettre les informations nécessaires au moteur de décision ;
+    \item de communiquer les demandes de réservation au gestionnaire des ressources ;
+    \item de diffuser les résultats et les informations de supervision.
+\end{itemize}
+
+Le protocole de communication et le format détaillé des messages seront définis dans la phase de conception technique. Ils ne sont donc pas figés dans cette version de l'architecture.
+
+\subsection{Gestion des indisponibilités du service IA}
+
+Le service d'intelligence artificielle constitue un service externe au noyau opérationnel. Son temps de réponse peut varier et son indisponibilité ne doit pas compromettre le fonctionnement général du système.
+
+Une limite de temps d'attente devra donc être définie pour les requêtes adressées au service IA.
+
+Si aucune réponse exploitable n'est reçue dans le délai prévu, le système devra pouvoir utiliser une stratégie de repli déterministe fondée sur l'état courant et les contraintes connues.
+
+Cette stratégie permet de distinguer l'aide prédictive fournie par l'intelligence artificielle des mécanismes déterministes responsables de la validation et de la réservation des ressources.
+
+% =========================================================
+\section{Principes de conception retenus}
+% =========================================================
+
+L'architecture repose sur plusieurs principes structurants :
+
+\begin{itemize}
+    \item \textbf{Séparation des responsabilités :}
+    chaque composant possède un rôle clairement défini.
+
+    \item \textbf{Séparation prédiction-décision-réservation :}
+    le modèle IA fournit des estimations, le moteur de décision propose une solution et le gestionnaire des ressources valide la réservation.
+
+    \item \textbf{Protection des ressources partagées :}
+    les opérations critiques sur les portes sont protégées contre les accès concurrents.
+
+    \item \textbf{Tolérance aux retards du service IA :}
+    un mécanisme de repli évite qu'une requête prédictive bloque indéfiniment le traitement opérationnel.
+
+    \item \textbf{Traçabilité :}
+    les événements et les décisions sont enregistrés afin de permettre leur analyse.
+
+    \item \textbf{Modularité distribuée :}
+    les composants sont organisés en nœuds logiques afin de faciliter leur développement et leur intégration.
+\end{itemize}
+
+% =========================================================
+\section{Conclusion}
+% =========================================================
+
+Ce chapitre a présenté les besoins fonctionnels et non fonctionnels du système AI Smart Airport, ainsi que les principales entités, les événements et les contraintes liés à la gestion des portes d'embarquement.
+
+L'architecture retenue repose sur sept composants fonctionnels répartis sur trois nœuds logiques. Elle distingue clairement la gestion des événements, la mise à jour de l'état, la prédiction par intelligence artificielle, la prise de décision et la réservation synchronisée des ressources.
+
+Le Real-Time Task Scheduler intervient comme mécanisme technique de support à l'exécution des traitements temps réel, tandis que Notification \& Monitoring assure une fonction transversale de supervision.
+
+Cette conception constitue la base des développements techniques. Les chapitres suivants détailleront les mécanismes de programmation concurrente, de synchronisation, d'intelligence artificielle, d'ordonnancement temps réel et de communication distribuée nécessaires à la réalisation du système.
