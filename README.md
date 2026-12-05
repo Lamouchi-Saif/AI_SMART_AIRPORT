@@ -1,239 +1,338 @@
-# AI Smart Airport
+# AI Smart Airport — Technical Report
 
-### Intelligent Real-Time Airport Traffic and Passenger Flow Management
+## 1. Purpose
 
-## 1. Project Overview
+The `rapport` branch contains the complete LaTeX source code and compiled PDF of the AI Smart Airport technical report.
 
-**AI Smart Airport** is an intelligent real-time system designed to simulate and assist the management of an international airport.
+The report documents the project's objectives, architecture, technical implementation, experiments, performance evaluation and conclusions.
 
-The system processes events related to flights, aircraft, boarding gates, ground resources and passenger flows. It combines Artificial Intelligence with real-time computing, concurrent programming, synchronization, scheduling algorithms and distributed communication.
+Every member is responsible for writing the chapter corresponding to their assigned technical contribution.
 
-Its objective is to transform incoming airport events into timely, intelligent and executable decisions while respecting real-time constraints.
+## 2. Proposed LaTeX Structure
 
-### Main capabilities
+```text
+rapport/
+│
+├── README.md
+├── main.tex
+│
+├── chapters/
+│   ├── 01_introduction.tex
+│   ├── 02_requirements_architecture.tex
+│   ├── 03_artificial_intelligence.tex
+│   ├── 04_realtime_tasks_posix.tex
+│   ├── 05_synchronization.tex
+│   ├── 06_scheduling_algorithms.tex
+│   ├── 07_intelligent_decision.tex
+│   ├── 08_distributed_architecture.tex
+│   ├── 09_integration_experiments.tex
+│   └── 10_conclusion.tex
+│
+├── figures/
+│   ├── architecture/
+│   ├── ai/
+│   ├── synchronization/
+│   ├── scheduling/
+│   └── distributed/
+│
+├── tables/
+│
+├── bibliography/
+│   └── references.bib
+│
+├── assets/
+│
+└── output/
+    └── report.pdf
+```
 
-- Flight and passenger-flow monitoring.
-- AI-based prediction and risk estimation.
-- Concurrent processing using POSIX threads.
-- Resource protection using semaphores and/or monitors.
-- Real-time scheduling using RM, DM and EDF.
-- AI-assisted operational prioritization.
-- Distributed communication between system nodes.
-- Performance evaluation and complete system validation.
+## 3. Report Organization and Responsibilities
 
-## 2. Reference Scenario
+### Chapter 1 — Introduction
 
-The project uses the following illustrative scenario:
+**Responsible: Member 1**
 
-- Flight TU701 is scheduled to arrive at 10:20 at gate G12.
-- At 10:05, a delay of 20 minutes is reported.
-- The flight carries 240 passengers, including 35 passengers with connections at 11:15.
-- At 10:10, gate G12 becomes unavailable.
-- The security queue reaches 120 passengers.
+Content:
 
-The system must process these events concurrently, estimate the risk of missed connections, identify available resources and execute an appropriate decision within defined deadlines.
+- Project context.
+- Problem statement.
+- Project objectives.
+- Scope and limitations.
+- General presentation of AI Smart Airport.
 
-The scenario can be extended to simulate normal operations and overloaded situations.
+### Chapter 2 — Requirements and System Architecture
 
-## 3. Technical Scope
+**Responsible: Member 1**
 
-### 3.1 Real-Time Systems
+Content:
 
-- Identification of periodic, sporadic and aperiodic tasks.
-- Definition of execution times, periods, deadlines and task criticality.
-- Measurement of response times and deadline compliance.
+- Functional and non-functional requirements.
+- Airport entities and resources.
+- Reference scenario.
+- System architecture.
+- Module responsibilities.
+- Event-processing workflow.
 
-### 3.2 Artificial Intelligence
+### Chapter 3 — Artificial Intelligence
 
-- Dataset generation or preparation.
-- Machine Learning or Deep Learning model development.
-- Prediction of relevant airport situations.
-- Measurement of model performance and inference time.
-- Integration of predictions into operational decisions.
+**Responsible: Member 2**
 
-### 3.3 Concurrent Programming
+Content:
 
-- POSIX thread creation and management.
-- Concurrent execution of airport monitoring and processing tasks.
-- Communication and synchronization between tasks.
+- AI problem definition.
+- Dataset description.
+- Input and output variables.
+- Data preparation and preprocessing.
+- Model selection and training.
+- Evaluation metrics.
+- Prediction results and inference time.
+- Limitations of the model.
 
-### 3.4 Synchronization
+### Chapter 4 — Real-Time Modeling and POSIX Threads
 
+**Responsible: Member 3**
+
+Content:
+
+- Real-time system modeling.
+- Periodic, sporadic and aperiodic tasks.
+- Task parameters.
+- Execution times and deadlines.
+- Criticality levels.
+- POSIX thread implementation.
+- Timing measurements.
+
+### Chapter 5 — Synchronization and Resource Management
+
+**Responsible: Member 4**
+
+Content:
+
+- Shared resources.
+- Concurrency problems.
+- Critical sections.
 - Semaphores and/or monitors.
-- Protection of shared airport resources.
-- Prevention of race conditions.
-- Experimental comparison with and without synchronization.
+- Resource allocation mechanisms.
+- Race-condition demonstration.
+- Experimental results with and without synchronization.
 
-### 3.5 Real-Time Scheduling
+### Chapter 6 — Real-Time Scheduling Algorithms
 
+**Responsible: Member 5**
+
+Content:
+
+- Scheduling problem definition.
 - Rate Monotonic (RM).
 - Deadline Monotonic (DM).
 - Earliest Deadline First (EDF).
-- Execution timeline analysis.
-- Deadline verification under different workloads.
+- Task execution diagrams.
+- Deadline verification.
+- Comparison of scheduling algorithms.
+- Evaluation under increased workloads.
 
-### 3.6 Intelligent Scheduling
+### Chapter 7 — AI-Based Intelligent Decision-Making
 
-- Use of AI predictions to influence operational priorities.
-- Comparison between fixed-priority and AI-assisted decisions.
-- Preservation of deterministic real-time constraints.
+**Responsible: Member 6**
 
-### 3.7 Distributed Architecture
+Content:
 
-- Distribution of processing between multiple nodes.
-- TCP/UDP sockets or an equivalent communication mechanism.
-- Event messages containing identifiers, types, origins and timestamps.
-- Communication latency and consistency evaluation.
+- Decision-making architecture.
+- AI prediction integration.
+- Priority assignment based on predicted risk.
+- Fixed-priority versus AI-assisted execution.
+- Response-time comparison.
+- Preservation of real-time constraints.
 
-## 4. Project Milestones
+### Chapter 8 — Distributed Architecture
 
-| Milestone | Description                                            |
-| --------- | ------------------------------------------------------ |
-| M1        | Problem definition, scenario and architecture          |
-| M2        | Dataset and AI model                                   |
-| M3        | Real-time modeling and POSIX threads                   |
-| M4        | Semaphores, monitors and synchronization               |
-| M5        | RM, DM and EDF scheduling                              |
-| M6        | AI-based intelligent scheduling                        |
-| M7        | Distributed communication                              |
-| M8        | Complete integration and load testing                  |
-| Final     | Validation, performance measurements and demonstration |
+**Responsible: Member 7**
 
-## 5. Repository Structure
+Content:
 
-This repository is organized into three branches:
+- Distributed system architecture.
+- Node responsibilities.
+- Communication protocol.
+- Message structure.
+- TCP/UDP communication implementation.
+- Timestamp and event management.
+- Communication latency measurements.
+- Distributed-system limitations.
 
-| Branch    | Contents                                                             |
-| --------- | -------------------------------------------------------------------- |
-| `main`    | Project description, architecture, team allocation and documentation |
-| `dev`     | Application source code, AI model, data and tests                    |
-| `rapport` | Complete technical report written in LaTeX                           |
+### Chapter 9 — Integration and Experimental Evaluation
 
-### Branch workflow
+**Shared responsibility: All members**
 
-- `main` is the reference branch for project documentation.
-- `dev` is the development branch.
-- `rapport` contains the report sources and compiled deliverables.
-- Changes must be committed to the appropriate branch.
-- Integration changes must be reviewed before merging.
-- All members must follow the agreed interfaces and coding conventions.
+Each member provides the experimental results for their module.
 
-## 6. Team Organization
+Content:
 
-**Team size: 7 members (subject to professor approval).**
+- Complete system integration.
+- End-to-end scenario.
+- Normal operating conditions.
+- Overload scenarios.
+- Performance measurements.
+- Results analysis.
+- Identified limitations.
 
-| Member                  | Responsibility                                         | Technical workload |
-| ----------------------- | ------------------------------------------------------ | -----------------: |
-| Member 1 — Project Lead | Architecture, event management and integration         |                15% |
-| Member 2                | Artificial Intelligence and dataset                    |                15% |
-| Member 3                | POSIX threads and real-time task modeling              |                14% |
-| Member 4                | Synchronization and resource management                |                14% |
-| Member 5                | RM, DM and EDF scheduling                              |                15% |
-| Member 6                | AI-assisted decision-making and intelligent scheduling |                14% |
-| Member 7                | Distributed architecture and communication             |                13% |
+Member 1 coordinates the integration of this chapter.
 
-### Individual responsibilities
+### Chapter 10 — Conclusion and Future Improvements
 
-**Member 1 — Architecture and Integration**
+**Shared responsibility: All members**
 
-- Define the global architecture and interfaces.
-- Design airport entities and event structures.
-- Implement event acquisition and scenario simulation.
-- Coordinate integration and maintain the main application entry point.
-- Coordinate final validation.
+Content:
 
-**Member 2 — Artificial Intelligence**
+- Project achievements.
+- Main technical contributions.
+- Challenges encountered.
+- System limitations.
+- Potential future improvements.
 
-- Prepare or generate the dataset.
-- Define model inputs and outputs.
-- Train and evaluate the AI model.
-- Implement the inference interface.
-- Measure accuracy and inference time.
+## 4. Writing Workload Distribution
 
-**Member 3 — Real-Time Tasks and POSIX**
+| Member   | Chapters | Writing responsibility                      |
+| -------- | -------- | ------------------------------------------- |
+| Member 1 | 1, 2     | Introduction, requirements and architecture |
+| Member 2 | 3        | AI methodology and evaluation               |
+| Member 3 | 4        | Real-time modeling and POSIX                |
+| Member 4 | 5        | Synchronization                             |
+| Member 5 | 6        | Scheduling algorithms                       |
+| Member 6 | 7        | Intelligent decision-making                 |
+| Member 7 | 8        | Distributed architecture                    |
 
-- Define the real-time task model.
-- Implement monitoring and event-processing threads.
-- Define periods, execution times and deadlines.
-- Measure execution times and deadline compliance.
+Chapters 9 and 10 are shared contributions.
 
-**Member 4 — Synchronization**
+Each member must submit:
 
-- Identify shared resources.
-- Implement semaphores and/or monitors.
-- Protect critical sections.
-- Demonstrate race conditions and their prevention.
+- Complete LaTeX source for their chapter.
+- Relevant figures and diagrams.
+- Tables containing actual experimental results.
+- References for external sources.
+- Explanations of implementation decisions.
+- A short list of technical limitations.
 
-**Member 5 — Scheduling Algorithms**
+## 5. LaTeX Integration Rules
 
-- Implement RM, DM and EDF.
-- Generate execution timelines.
-- Analyze deadline violations.
-- Compare scheduling behavior under different workloads.
+### Main document
 
-**Member 6 — Intelligent Decision-Making**
+`main.tex` must include all chapters using `\input{}` or `\include{}`.
 
-- Integrate AI predictions into operational decisions.
-- Implement intelligent prioritization.
-- Compare fixed and AI-assisted priorities.
-- Preserve real-time guarantees.
+Example:
 
-**Member 7 — Distributed Communication**
+```latex
+\documentclass[12pt,a4paper]{report}
 
-- Design the distributed architecture.
-- Implement inter-node communication.
-- Define message formats and timestamps.
-- Measure communication latency and consistency.
+% Packages and common configuration
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{listings}
 
-## 7. Report Distribution
+\begin{document}
 
-Every member is responsible for writing the report section associated with their technical contribution.
+\tableofcontents
 
-| Member   | Report contribution                                      |
-| -------- | -------------------------------------------------------- |
-| Member 1 | Introduction, requirements, architecture and integration |
-| Member 2 | AI methodology, dataset and evaluation                   |
-| Member 3 | Real-time task modeling and POSIX threads                |
-| Member 4 | Synchronization and resource management                  |
-| Member 5 | RM, DM, EDF and performance comparison                   |
-| Member 6 | AI-based decision-making and intelligent scheduling      |
-| Member 7 | Distributed architecture and communication               |
+\input{chapters/01_introduction}
+\input{chapters/02_requirements_architecture}
+\input{chapters/03_artificial_intelligence}
+\input{chapters/04_realtime_tasks_posix}
+\input{chapters/05_synchronization}
+\input{chapters/06_scheduling_algorithms}
+\input{chapters/07_intelligent_decision}
+\input{chapters/08_distributed_architecture}
+\input{chapters/09_integration_experiments}
+\input{chapters/10_conclusion}
 
-All members must provide technical explanations, implementation evidence, diagrams where relevant and experimental results.
+\bibliographystyle{plain}
+\bibliography{bibliography/references}
 
-The final report integration and review are shared responsibilities, with Member 1 coordinating the compilation.
+\end{document}
+```
 
-## 8. Expected Deliverables
+This is a starting template. The final document configuration, cover page and bibliography style must be agreed upon by the team.
 
-- Complete documented source code.
-- AI model and associated dataset or data generator.
-- Real-time task model.
-- Synchronization mechanisms and concurrency experiments.
-- RM, DM and EDF implementation or simulation.
-- Intelligent scheduling and decision-making module.
-- Distributed communication implementation.
-- Experimental results and performance measurements.
-- Complete technical report in PDF and LaTeX source.
-- Final end-to-end demonstration.
+### Formatting conventions
 
-## 9. Quality and Collaboration Rules
+1. Use consistent section and subsection numbering.
+2. Use descriptive figure and table captions.
+3. Reference figures and tables in the text.
+4. Use consistent terminology throughout the report.
+5. Avoid unexplained abbreviations.
+6. Include references for external technical information.
+7. Use actual experimental results.
+8. Avoid duplicating explanations between chapters.
 
-1. Every module must have a clearly defined interface.
-2. Avoid modifying another member's module without coordination.
-3. Commit messages must describe the actual changes.
-4. Each module must include appropriate tests.
-5. Measured results must be reproducible.
-6. No module is considered complete until it is integrated and validated.
-7. Each member must understand the overall architecture, not only their own module.
+## 6. Report Quality Control
 
-## 10. Academic Context
+Before integrating a chapter, verify:
 
-**Institution:** Institut National des Sciences Appliquées et de Technologie (INSAT)  
-**Course:** Systèmes Temps-Réel  
-**Academic level:** RT4  
-**Project:** AI Smart Airport  
-**Academic year:** 2026–2027
+- Technical correctness.
+- Clear explanations.
+- Consistency with the source code.
+- Correct figures and tables.
+- Proper references.
+- Consistent terminology.
+- No compilation errors.
+
+Each member reviews their own chapter, and another member reviews its technical accuracy.
+
+## 7. Final Report Requirements
+
+The final document should include:
+
+- Official cover page.
+- Table of contents.
+- Introduction and problem statement.
+- System requirements and architecture.
+- AI model and evaluation.
+- Real-time task modeling.
+- POSIX implementation.
+- Synchronization mechanisms.
+- RM, DM and EDF analysis.
+- Intelligent scheduling.
+- Distributed architecture.
+- Experimental evaluation.
+- Conclusion and future improvements.
+- Bibliography.
+- Relevant appendices.
+
+## 8. Git Workflow
+
+- All LaTeX modifications must be committed to `rapport`.
+- Each member should work on their assigned chapter.
+- Coordinate changes to `main.tex` and common configuration files.
+- Avoid modifying shared formatting settings without agreement.
+- Compile the complete report before considering integration finished.
+- Keep source files synchronized with the final implementation.
+
+### Suggested commit messages
+
+```text
+docs: add introduction chapter
+docs: add AI methodology chapter
+docs: add POSIX implementation chapter
+docs: add synchronization experiments
+docs: add scheduling analysis
+docs: add intelligent scheduling chapter
+docs: add distributed architecture chapter
+fix: correct LaTeX references
+refactor: improve report formatting
+build: update final report
+```
+
+## 9. Final Validation
+
+The final report must accurately reflect the implemented system.
+
+No feature should be described as implemented unless it exists and has been validated.
+
+Experimental results must be traceable to the actual application, and estimated parameters must be clearly distinguished from measured values.
 
 ---
 
-_AI Smart Airport — Intelligent decisions, real-time execution._
+_Rapport branch — AI Smart Airport, INSAT Real-Time Systems Project._
