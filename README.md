@@ -129,7 +129,7 @@ This repository is organized into three branches:
 | Member 3                               | POSIX threads and real-time task modeling              |                14% |
 | Member 4                               | Synchronization and resource management                |                14% |
 | Member 5                               | RM, DM and EDF scheduling                              |                15% |
-| Member 6                               | AI-assisted decision-making and intelligent scheduling |                14% |
+| Member 6 - ElJenzri Yassine            | AI-assisted decision-making and intelligent scheduling |                14% |
 | Member 7                               | Distributed architecture and communication             |                13% |
 
 ### Individual responsibilities
@@ -171,7 +171,7 @@ This repository is organized into three branches:
 - Analyze deadline violations.
 - Compare scheduling behavior under different workloads.
 
-**Member 6 — Intelligent Decision-Making**
+**Member 6 - ElJenzri Yassine — Intelligent Decision-Making**
 
 - Integrate AI predictions into operational decisions.
 - Implement intelligent prioritization.
@@ -196,7 +196,7 @@ Every member is responsible for writing the report section associated with their
 | Member 3                 | Real-time task modeling and POSIX threads                |
 | Member 4                 | Synchronization and resource management                  |
 | Member 5                 | RM, DM, EDF and performance comparison                   |
-| Member 6                 | AI-based decision-making and intelligent scheduling      |
+| Member 6 - ElJenzri Yassine | AI-based decision-making and intelligent scheduling      |
 | Member 7                 | Distributed architecture and communication               |
 
 All members must provide technical explanations, implementation evidence, diagrams where relevant and experimental results.
