@@ -124,7 +124,7 @@ This repository is organized into three branches:
 
 | Member                                 | Responsibility                                         | Technical workload |
 | -------------------------------------- | ------------------------------------------------------ | -----------------: |
-| Member 1 - Lamouchi Seif— Project Lead | Architecture, event management and integration         |                15% |
+| Member 1 - Lamouchi Seif — Project Lead | Architecture, event management and integration         |                15% |
 | Member 2                               | Artificial Intelligence and dataset                    |                15% |
 | Member 3                               | POSIX threads and real-time task modeling              |                14% |
 | Member 4                               | Synchronization and resource management                |                14% |
@@ -134,7 +134,7 @@ This repository is organized into three branches:
 
 ### Individual responsibilities
 
-**Member 1 - Lamouchi Seif— Architecture and Integration**
+**Member 1 - Lamouchi Seif — Architecture and Integration**
 
 - Define the global architecture and interfaces.
 - Design airport entities and event structures.
@@ -201,7 +201,7 @@ Every member is responsible for writing the report section associated with their
 
 All members must provide technical explanations, implementation evidence, diagrams where relevant and experimental results.
 
-The final report integration and review are shared responsibilities, with Member 1 - Lamouchi Seifcoordinating the compilation.
+The final report integration and review are shared responsibilities, with Member 1 - Lamouchi Seif coordinating the compilation.
 
 ## 8. Expected Deliverables
 
