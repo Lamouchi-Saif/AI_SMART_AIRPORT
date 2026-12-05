@@ -1,239 +1,275 @@
-# AI Smart Airport
+# AI Smart Airport — Development Branch
 
-### Intelligent Real-Time Airport Traffic and Passenger Flow Management
+## 1. Purpose
 
-## 1. Project Overview
+The `dev` branch contains the complete implementation of the AI Smart Airport project.
 
-**AI Smart Airport** is an intelligent real-time system designed to simulate and assist the management of an international airport.
+It includes the real-time application, concurrent processing modules, AI model, synchronization mechanisms, scheduling algorithms, distributed communication and tests.
 
-The system processes events related to flights, aircraft, boarding gates, ground resources and passenger flows. It combines Artificial Intelligence with real-time computing, concurrent programming, synchronization, scheduling algorithms and distributed communication.
+All application development must take place in this branch.
 
-Its objective is to transform incoming airport events into timely, intelligent and executable decisions while respecting real-time constraints.
+## 2. Development Objectives
 
-### Main capabilities
+The application must demonstrate:
 
-- Flight and passenger-flow monitoring.
-- AI-based prediction and risk estimation.
-- Concurrent processing using POSIX threads.
-- Resource protection using semaphores and/or monitors.
-- Real-time scheduling using RM, DM and EDF.
-- AI-assisted operational prioritization.
-- Distributed communication between system nodes.
-- Performance evaluation and complete system validation.
+- Airport event acquisition and processing.
+- AI-based prediction and estimation.
+- Concurrent execution using POSIX threads.
+- Synchronization of shared resources.
+- RM, DM and EDF scheduling.
+- AI-assisted intelligent prioritization.
+- Distributed communication.
+- End-to-end operation under normal and overloaded conditions.
 
-## 2. Reference Scenario
+## 3. Proposed Module Organization
 
-The project uses the following illustrative scenario:
+The following is the proposed logical structure. The final directory names and technology choices should be agreed upon during architecture design.
 
-- Flight TU701 is scheduled to arrive at 10:20 at gate G12.
-- At 10:05, a delay of 20 minutes is reported.
-- The flight carries 240 passengers, including 35 passengers with connections at 11:15.
-- At 10:10, gate G12 becomes unavailable.
-- The security queue reaches 120 passengers.
+```text
+dev/
+│
+├── README.md
+│
+├── src/
+│   ├── core/
+│   │   ├── main
+│   │   ├── airport_state
+│   │   ├── event_manager
+│   │   └── scenario_simulator
+│   │
+│   ├── ai/
+│   │   ├── dataset/
+│   │   ├── models/
+│   │   ├── training/
+│   │   └── inference/
+│   │
+│   ├── realtime/
+│   │   ├── task_model
+│   │   ├── flight_monitor
+│   │   ├── passenger_monitor
+│   │   └── task_execution
+│   │
+│   ├── synchronization/
+│   │   ├── resource_manager
+│   │   ├── semaphores
+│   │   └── monitors
+│   │
+│   ├── scheduler/
+│   │   ├── rm
+│   │   ├── dm
+│   │   ├── edf
+│   │   └── intelligent_scheduler
+│   │
+│   ├── decision/
+│   │   └── decision_engine
+│   │
+│   └── distributed/
+│       ├── node_manager
+│       ├── message_protocol
+│       └── communication
+│
+├── data/
+│   ├── raw/
+│   ├── processed/
+│   └── generated/
+│
+├── tests/
+│   ├── unit/
+│   ├── integration/
+│   ├── concurrency/
+│   ├── scheduling/
+│   └── performance/
+│
+├── docs/
+│   ├── architecture/
+│   └── interfaces/
+│
+└── scripts/
+```
 
-The system must process these events concurrently, estimate the risk of missed connections, identify available resources and execute an appropriate decision within defined deadlines.
+_This is a logical proposal, not a requirement to use a particular programming language or framework._
 
-The scenario can be extended to simulate normal operations and overloaded situations.
+## 4. Module Ownership
 
-## 3. Technical Scope
+| Module                    | Responsible | Main deliverables                                        |
+| ------------------------- | ----------- | -------------------------------------------------------- |
+| Core and event management | Member 1    | Architecture, event manager, scenario simulator          |
+| AI                        | Member 2    | Dataset, trained model, inference interface              |
+| Real-time execution       | Member 3    | POSIX threads, task definitions, timing measurements     |
+| Synchronization           | Member 4    | Semaphores, monitors, resource protection                |
+| Scheduling                | Member 5    | RM, DM, EDF, execution timelines                         |
+| Intelligent decisions     | Member 6    | AI-based prioritization and decision engine              |
+| Distributed communication | Member 7    | Nodes, message protocol, communication and latency tests |
 
-### 3.1 Real-Time Systems
+## 5. Module Interfaces and Integration
 
-- Identification of periodic, sporadic and aperiodic tasks.
-- Definition of execution times, periods, deadlines and task criticality.
-- Measurement of response times and deadline compliance.
+Modules must communicate through agreed interfaces instead of directly manipulating one another's internal implementation.
 
-### 3.2 Artificial Intelligence
+The following contracts must be defined before integration.
 
-- Dataset generation or preparation.
-- Machine Learning or Deep Learning model development.
-- Prediction of relevant airport situations.
-- Measurement of model performance and inference time.
-- Integration of predictions into operational decisions.
+### Core and Event Manager
 
-### 3.3 Concurrent Programming
+Responsible for:
 
-- POSIX thread creation and management.
-- Concurrent execution of airport monitoring and processing tasks.
-- Communication and synchronization between tasks.
+- Creating and dispatching airport events.
+- Maintaining the scenario state.
+- Providing event data to the relevant modules.
 
-### 3.4 Synchronization
+### AI Interface
 
-- Semaphores and/or monitors.
-- Protection of shared airport resources.
-- Prevention of race conditions.
-- Experimental comparison with and without synchronization.
+Must accept the required input features and return:
 
-### 3.5 Real-Time Scheduling
+- Prediction result.
+- Risk or confidence score, where applicable.
+- Inference execution time.
 
-- Rate Monotonic (RM).
-- Deadline Monotonic (DM).
-- Earliest Deadline First (EDF).
-- Execution timeline analysis.
-- Deadline verification under different workloads.
+### Real-Time Task Interface
 
-### 3.6 Intelligent Scheduling
+Must define:
 
-- Use of AI predictions to influence operational priorities.
-- Comparison between fixed-priority and AI-assisted decisions.
-- Preservation of deterministic real-time constraints.
+- Task identifier.
+- Task type.
+- Execution-time estimate.
+- Period, when applicable.
+- Deadline.
+- Criticality.
+- Activation conditions.
 
-### 3.7 Distributed Architecture
+### Synchronization Interface
 
-- Distribution of processing between multiple nodes.
-- TCP/UDP sockets or an equivalent communication mechanism.
-- Event messages containing identifiers, types, origins and timestamps.
-- Communication latency and consistency evaluation.
+Must provide controlled access to shared airport resources and prevent conflicting allocations.
 
-## 4. Project Milestones
+### Scheduling Interface
 
-| Milestone | Description                                            |
-| --------- | ------------------------------------------------------ |
-| M1        | Problem definition, scenario and architecture          |
-| M2        | Dataset and AI model                                   |
-| M3        | Real-time modeling and POSIX threads                   |
-| M4        | Semaphores, monitors and synchronization               |
-| M5        | RM, DM and EDF scheduling                              |
-| M6        | AI-based intelligent scheduling                        |
-| M7        | Distributed communication                              |
-| M8        | Complete integration and load testing                  |
-| Final     | Validation, performance measurements and demonstration |
+Must support:
 
-## 5. Repository Structure
+- Task registration.
+- Scheduling policy selection.
+- Execution-order decisions.
+- Deadline monitoring.
+- Scheduling statistics.
 
-This repository is organized into three branches:
+### Decision Interface
 
-| Branch    | Contents                                                             |
-| --------- | -------------------------------------------------------------------- |
-| `main`    | Project description, architecture, team allocation and documentation |
-| `dev`     | Application source code, AI model, data and tests                    |
-| `rapport` | Complete technical report written in LaTeX                           |
+Must combine operational state and AI predictions to generate decisions without violating established real-time constraints.
 
-### Branch workflow
+### Distributed Interface
 
-- `main` is the reference branch for project documentation.
-- `dev` is the development branch.
-- `rapport` contains the report sources and compiled deliverables.
-- Changes must be committed to the appropriate branch.
-- Integration changes must be reviewed before merging.
-- All members must follow the agreed interfaces and coding conventions.
+Messages must contain at least:
 
-## 6. Team Organization
+- Message identifier.
+- Event type.
+- Origin.
+- Timestamp.
+- Relevant payload.
 
-**Team size: 7 members (subject to professor approval).**
+## 6. Development Milestones
 
-| Member                  | Responsibility                                         | Technical workload |
-| ----------------------- | ------------------------------------------------------ | -----------------: |
-| Member 1 — Project Lead | Architecture, event management and integration         |                15% |
-| Member 2                | Artificial Intelligence and dataset                    |                15% |
-| Member 3                | POSIX threads and real-time task modeling              |                14% |
-| Member 4                | Synchronization and resource management                |                14% |
-| Member 5                | RM, DM and EDF scheduling                              |                15% |
-| Member 6                | AI-assisted decision-making and intelligent scheduling |                14% |
-| Member 7                | Distributed architecture and communication             |                13% |
+| Stage | Expected implementation                           |
+| ----- | ------------------------------------------------- |
+| M1    | Basic scenario, airport entities and architecture |
+| M2    | Dataset and working AI model                      |
+| M3    | Concurrent tasks and POSIX threads                |
+| M4    | Synchronization and resource protection           |
+| M5    | RM, DM and EDF                                    |
+| M6    | AI-assisted intelligent scheduling                |
+| M7    | Distributed nodes and communication               |
+| M8    | Complete integration and load testing             |
 
-### Individual responsibilities
+## 7. Testing Requirements
 
-**Member 1 — Architecture and Integration**
+### Unit testing
 
-- Define the global architecture and interfaces.
-- Design airport entities and event structures.
-- Implement event acquisition and scenario simulation.
-- Coordinate integration and maintain the main application entry point.
-- Coordinate final validation.
+Each member must validate their module independently.
 
-**Member 2 — Artificial Intelligence**
+### Concurrency testing
 
-- Prepare or generate the dataset.
-- Define model inputs and outputs.
-- Train and evaluate the AI model.
-- Implement the inference interface.
-- Measure accuracy and inference time.
+Demonstrate simultaneous events and verify that shared resources are protected.
 
-**Member 3 — Real-Time Tasks and POSIX**
+### Scheduling testing
 
-- Define the real-time task model.
-- Implement monitoring and event-processing threads.
-- Define periods, execution times and deadlines.
-- Measure execution times and deadline compliance.
+Evaluate execution timelines, deadlines and behavior under increased workloads.
 
-**Member 4 — Synchronization**
+### AI testing
 
-- Identify shared resources.
-- Implement semaphores and/or monitors.
-- Protect critical sections.
-- Demonstrate race conditions and their prevention.
+Evaluate model performance, inference time and prediction reliability.
 
-**Member 5 — Scheduling Algorithms**
+### Distributed testing
 
-- Implement RM, DM and EDF.
-- Generate execution timelines.
-- Analyze deadline violations.
-- Compare scheduling behavior under different workloads.
+Measure communication latency and test message exchange between nodes.
 
-**Member 6 — Intelligent Decision-Making**
+### Integration testing
 
-- Integrate AI predictions into operational decisions.
-- Implement intelligent prioritization.
-- Compare fixed and AI-assisted priorities.
-- Preserve real-time guarantees.
+Execute a complete scenario involving:
 
-**Member 7 — Distributed Communication**
+1. Flight delay notification.
+2. Gate unavailability.
+3. Passenger congestion.
+4. AI prediction.
+5. Concurrent processing.
+6. Resource allocation with synchronization.
+7. Scheduling and intelligent prioritization.
+8. Final operational decision.
 
-- Design the distributed architecture.
-- Implement inter-node communication.
-- Define message formats and timestamps.
-- Measure communication latency and consistency.
+## 8. Performance Measurements
 
-## 7. Report Distribution
+The application should collect measurable results, including:
 
-Every member is responsible for writing the report section associated with their technical contribution.
+- Task execution time.
+- Response time.
+- Deadline misses.
+- AI inference time.
+- Model evaluation metrics.
+- Communication latency.
+- Number of processed events.
+- Resource allocation conflicts.
+- System behavior under increased load.
 
-| Member   | Report contribution                                      |
-| -------- | -------------------------------------------------------- |
-| Member 1 | Introduction, requirements, architecture and integration |
-| Member 2 | AI methodology, dataset and evaluation                   |
-| Member 3 | Real-time task modeling and POSIX threads                |
-| Member 4 | Synchronization and resource management                  |
-| Member 5 | RM, DM, EDF and performance comparison                   |
-| Member 6 | AI-based decision-making and intelligent scheduling      |
-| Member 7 | Distributed architecture and communication               |
+Measurements must be based on actual experiments and clearly distinguish estimated values from observed values.
 
-All members must provide technical explanations, implementation evidence, diagrams where relevant and experimental results.
+## 9. Git Workflow
 
-The final report integration and review are shared responsibilities, with Member 1 coordinating the compilation.
+### Branch policy
 
-## 8. Expected Deliverables
+- `main`: project documentation and official project overview.
+- `dev`: source code and technical implementation.
+- `rapport`: LaTeX report.
 
-- Complete documented source code.
-- AI model and associated dataset or data generator.
-- Real-time task model.
-- Synchronization mechanisms and concurrency experiments.
-- RM, DM and EDF implementation or simulation.
-- Intelligent scheduling and decision-making module.
-- Distributed communication implementation.
-- Experimental results and performance measurements.
-- Complete technical report in PDF and LaTeX source.
-- Final end-to-end demonstration.
+### Recommended commit convention
 
-## 9. Quality and Collaboration Rules
+```text
+feat: add flight monitoring module
+feat: implement AI prediction interface
+fix: prevent concurrent gate allocation
+test: add synchronization tests
+perf: measure EDF scheduling response time
+docs: update module interface documentation
+refactor: improve event processing
+```
 
-1. Every module must have a clearly defined interface.
-2. Avoid modifying another member's module without coordination.
-3. Commit messages must describe the actual changes.
-4. Each module must include appropriate tests.
-5. Measured results must be reproducible.
-6. No module is considered complete until it is integrated and validated.
-7. Each member must understand the overall architecture, not only their own module.
+### Integration rules
 
-## 10. Academic Context
+1. Each member develops their assigned module.
+2. Changes must be committed to `dev`.
+3. Coordinate modifications to shared interfaces.
+4. Test changes before integrating them.
+5. Avoid committing generated binaries and temporary files.
+6. Keep the development branch buildable whenever possible.
 
-**Institution:** Institut National des Sciences Appliquées et de Technologie (INSAT)  
-**Course:** Systèmes Temps-Réel  
-**Academic level:** RT4  
-**Project:** AI Smart Airport  
-**Academic year:** 2026–2027
+## 10. Definition of Done
+
+A module is considered complete when:
+
+- Its implementation is available.
+- Its interface is documented.
+- Its tests pass.
+- Its behavior is demonstrated.
+- Its performance measurements are recorded where applicable.
+- Its report section is prepared.
+- It works with the integrated application.
+
+**Important:** Every member remains responsible for integrating and validating their own contribution. Integration must not become the sole responsibility of the project lead.
 
 ---
 
-_AI Smart Airport — Intelligent decisions, real-time execution._
+_Development branch — AI Smart Airport, INSAT Real-Time Systems Project._
