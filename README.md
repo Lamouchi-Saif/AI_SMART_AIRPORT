@@ -76,73 +76,64 @@ Gate allocation and reassignment operations must therefore be synchronized.
 
 AI predictions can assist the decision process, but the final assignment must always pass deterministic availability and compatibility checks.
 
-## 3. Proposed Module Organization
+## 3. Validated Distributed Software Architecture
 
-The following is the proposed logical structure. Final directory names and technology choices should be agreed upon during architecture design.
+The architecture consists of three logical deployment nodes.
 
-```text
-dev/
-│
-├── README.md
-│
-├── src/
-│   ├── core/
-│   │   ├── main.c
-│   │   ├── airport_state.c
-│   │   ├── event_manager.c
-│   │   └── scenario_simulator.c
-│   │
-│   ├── ai/
-│   │   ├── dataset/
-│   │   ├── models/
-│   │   ├── training/
-│   │   └── inference/
-│   │
-│   ├── realtime/
-│   │   ├── task_model.c
-│   │   ├── gate_monitor.c
-│   │   ├── flight_monitor.c
-│   │   └── task_execution.c
-│   │
-│   ├── synchronization/
-│   │   ├── resource_manager.c
-│   │   ├── semaphores.c
-│   │   └── monitors.c
-│   │
-│   ├── scheduler/
-│   │   ├── rm.c
-│   │   ├── dm.c
-│   │   ├── edf.c
-│   │   └── intelligent_scheduler.c
-│   │
-│   ├── decision/
-│   │   └── decision_engine.c
-│   │
-│   └── distributed/
-│       ├── node_manager.c
-│       ├── message_protocol.c
-│       └── communication.c
-│
-├── data/
-│   ├── raw/
-│   ├── processed/
-│   └── generated/
-│
-├── tests/
-│   ├── unit/
-│   ├── integration/
-│   ├── concurrency/
-│   ├── scheduling/
-│   └── performance/
-│
-├── docs/
-│   ├── architecture/
-│   └── interfaces/
-│
-└── scripts/
-```
+### 3.1 Airport Core — C
 
-_This is a logical proposal, not a requirement to use a particular programming language or framework._
+Responsibilities:
+
+- Event Manager
+- Airport State Manager
+- Resource Manager
+
+This node handles airport events, maintains operational state
+and protects shared gate resources.
+
+### 3.2 AI Service — Python
+
+Responsibilities:
+
+- AI Predictor
+- Dataset processing
+- Model training and evaluation
+- Prediction inference
+
+The service estimates gate occupancy duration and future
+availability.
+
+It must return predictions within a defined response-time budget.
+
+It cannot directly reserve or release gates.
+
+### 3.3 Decision & Scheduling — C
+
+Responsibilities:
+
+- Decision Engine
+- Real-Time Task Scheduler
+
+The Decision Engine evaluates candidate gates using airport
+state, operational constraints and AI predictions.
+
+The Real-Time Task Scheduler manages the execution of
+real-time tasks.
+
+### 3.4 Functional Component Mapping
+
+| Functional Component      | Deployment Node          | Technology      |
+| ------------------------- | ------------------------ | --------------- |
+| Airport Event Sources     | Airport Core / Simulator | C               |
+| Event Manager             | Airport Core             | C               |
+| Airport State Manager     | Airport Core             | C               |
+| AI Predictor              | AI Service               | Python          |
+| Decision Engine           | Decision & Scheduling    | C               |
+| Resource Manager          | Airport Core             | C               |
+| Notification & Monitoring | Cross-node / Monitoring  | To be specified |
+
+The final placement of supporting simulation and monitoring
+processes will be documented during implementation design.
 
 ## 4. Module Ownership
 
@@ -284,7 +275,33 @@ Messages must contain at least:
 
 The message format must be documented and shared by all communicating nodes.
 
-## 6. Expected Event-Processing Workflow
+## 6. Inter-Node Communication Contract (Pending Design)
+
+The three nodes must exchange structured messages.
+
+The common message envelope is expected to contain:
+
+- message_id
+- event_id, when applicable
+- message_type
+- source_node
+- timestamp
+- payload
+
+The following details remain to be specified:
+
+- Communication protocol.
+- Serialization format.
+- Timeout and retry policies.
+- Message ordering requirements.
+- Error handling.
+- AI service response-time budget.
+- Deterministic fallback behavior.
+
+These details must be agreed upon before distributed
+communication implementation.
+
+## 7. Expected Event-Processing Workflow
 
 The expected logical workflow is:
 
@@ -466,6 +483,10 @@ A module is considered complete when:
 - Its performance measurements are recorded where applicable.
 - Its report section is prepared.
 - It works with the integrated application.
+- The module respects the validated three-node architecture.
+- Its interfaces are documented and agreed upon.
+- Its integration does not bypass Resource Manager validation.
+- Its failure behavior and timing constraints are tested where applicable.
 
 Every member remains responsible for integrating and validating their own contribution. Integration must not become the sole responsibility of the project lead.
 
