@@ -114,6 +114,29 @@ Content:
 - Gate assignment and reassignment process.
 - Resource allocation constraints.
 
+#### Validated Software Architecture
+
+The proposed software architecture is organized into seven
+functional components distributed across three logical nodes.
+
+The Airport Core, implemented in C, is responsible for event
+management, airport state management and resource management.
+
+The AI Service, implemented in Python, performs occupancy-duration
+and future-availability prediction.
+
+The Decision & Scheduling node, implemented in C, evaluates
+gate-allocation alternatives and manages real-time task scheduling.
+
+The AI model provides probabilistic estimates. It does not
+directly allocate or reserve airport resources.
+
+The Resource Manager performs the final resource validation
+and synchronized reservation.
+
+This separation preserves the distinction between
+AI-assisted decision-making and deterministic resource control.
+
 ### Chapter 3 — Artificial Intelligence
 
 **Responsible: Member 2**
@@ -329,6 +352,10 @@ This is a starting template. The final document configuration, cover page and bi
 8. Avoid duplicating explanations between chapters.
 9. Clearly distinguish design proposals from implemented features.
 10. Clearly distinguish estimated parameters from measured results.
+11. Clearly identify the validation status of architectural
+    and implementation decisions.
+12. Distinguish proposed designs, validated designs and
+    experimentally implemented features.
 
 ## 7. Report Quality Control
 
