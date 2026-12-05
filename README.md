@@ -50,7 +50,7 @@ rapport/
 
 ### Chapter 1 — Introduction
 
-**Responsible: Member 1**
+**Responsible: Member 1 - Lamouchi Seif**
 
 Content:
 
@@ -62,7 +62,7 @@ Content:
 
 ### Chapter 2 — Requirements and System Architecture
 
-**Responsible: Member 1**
+**Responsible: Member 1 - Lamouchi Seif**
 
 Content:
 
@@ -175,7 +175,7 @@ Content:
 - Results analysis.
 - Identified limitations.
 
-Member 1 coordinates the integration of this chapter.
+Member 1 - Lamouchi Seif coordinates the integration of this chapter.
 
 ### Chapter 10 — Conclusion and Future Improvements
 
@@ -191,15 +191,15 @@ Content:
 
 ## 4. Writing Workload Distribution
 
-| Member   | Chapters | Writing responsibility                      |
-| -------- | -------- | ------------------------------------------- |
-| Member 1 | 1, 2     | Introduction, requirements and architecture |
-| Member 2 | 3        | AI methodology and evaluation               |
-| Member 3 | 4        | Real-time modeling and POSIX                |
-| Member 4 | 5        | Synchronization                             |
-| Member 5 | 6        | Scheduling algorithms                       |
-| Member 6 | 7        | Intelligent decision-making                 |
-| Member 7 | 8        | Distributed architecture                    |
+| Member                   | Chapters | Writing responsibility                      |
+| ------------------------ | -------- | ------------------------------------------- |
+| Member 1 - Lamouchi Seif | 1, 2     | Introduction, requirements and architecture |
+| Member 2                 | 3        | AI methodology and evaluation               |
+| Member 3                 | 4        | Real-time modeling and POSIX                |
+| Member 4                 | 5        | Synchronization                             |
+| Member 5                 | 6        | Scheduling algorithms                       |
+| Member 6                 | 7        | Intelligent decision-making                 |
+| Member 7                 | 8        | Distributed architecture                    |
 
 Chapters 9 and 10 are shared contributions.
 
