@@ -1,0 +1,233 @@
+\chapter{Prise de décision intelligente pour l'affectation des portes}
+\label{chap:intelligent-decision}
+
+\section{Introduction}
+
+La gestion intelligente des portes d'embarquement vise à affecter chaque vol à une porte compatible, tout en tenant compte de la disponibilité des ressources et de l'évolution de l'exploitation aéroportuaire. Une décision d'affectation ne peut donc pas se limiter à choisir une porte libre à un instant donné : elle doit considérer les vols déjà associés aux portes, leurs horaires, les heures d'arrivée estimées et les périodes d'occupation prévues.
+
+Dans l'architecture de \textit{AI Smart Airport}, le moteur de décision analyse l'état de l'aéroport et propose une action. Il peut s'appuyer sur des estimations produites par le module d'intelligence artificielle, mais ces estimations ne constituent jamais une réservation. La validation finale et la mise à jour cohérente de l'état partagé relèvent du mécanisme de synchronisation et de gestion des ressources.
+
+Ce chapitre présente le modèle métier actualisé des portes et des vols, le rôle du moteur de décision développé dans le cadre de ce travail, ainsi que les interfaces prévues avec les modules d'intelligence artificielle et de synchronisation. Les éléments qui ne sont pas encore intégrés sont explicitement distingués des fonctionnalités effectivement testées.
+
+\section{Modèle actualisé de l'aéroport}
+
+\subsection{Modèle d'une porte}
+
+Une porte (\textit{Gate}) est une ressource de l'aéroport susceptible d'être affectée à un vol pendant une période déterminée. Le modèle métier retient les informations suivantes :
+
+\begin{itemize}
+    \item \textbf{Identifiant :} code unique de la porte, par exemple G12, G15 ou G18.
+    \item \textbf{Disponibilité :} indique si la porte peut être considérée comme disponible ou indisponible.
+    \item \textbf{Vol courant :} identifiant du vol actuellement associé à la porte, lorsqu'une affectation existe.
+    \item \textbf{Intervalle d'occupation estimé :} période pendant laquelle la porte est prévue d'être utilisée.
+    \item \textbf{Compatibilité :} indique si les caractéristiques de la porte permettent d'accueillir le vol considéré.
+\end{itemize}
+
+La disponibilité instantanée ne suffit pas à déterminer si une porte convient à un nouveau vol. Il faut également examiner son intervalle d'occupation et vérifier qu'il n'entre pas en conflit avec la période envisagée pour le vol candidat. Une porte incompatible doit être écartée, même si elle est libre.
+
+\subsection{Modèle d'un vol}
+
+Un vol (\textit{Flight}) est décrit par les informations nécessaires à son suivi et à son affectation :
+
+\begin{itemize}
+    \item \textbf{Identifiant :} code unique du vol.
+    \item \textbf{Heure d'arrivée programmée :} horaire prévu dans le programme de vol.
+    \item \textbf{Heure de départ programmée :} horaire prévu de départ.
+    \item \textbf{Heure d'arrivée estimée :} estimation actualisée de l'arrivée effective.
+    \item \textbf{Porte actuelle :} porte associée au vol, si une affectation existe.
+    \item \textbf{État d'affectation :} indique si le vol est affecté, en attente ou dans un autre état défini par le système.
+\end{itemize}
+
+Ces informations permettent de confronter la demande du vol à l'état des portes. En particulier, l'heure d'arrivée estimée peut différer de l'horaire programmé et conduire à réexaminer une affectation existante.
+
+\subsection{Relations entre les vols et les portes}
+
+Une porte peut être associée à un vol courant et à un intervalle d'occupation. Un vol peut être affecté à une porte compatible, ou rester en attente si aucune ressource adaptée n'est disponible. Le système doit préserver la cohérence entre les deux côtés de cette relation : une affectation ne doit pas apparaître comme valide pour un vol tout en étant absente ou contradictoire dans l'état de la porte.
+
+Le modèle métier complet du projet comprend donc davantage d'informations que les structures simplifiées utilisées dans le prototype du moteur de décision. Cette distinction est importante : les structures du prototype constituent une représentation d'entrée pour l'algorithme de choix, et non une implémentation exhaustive de toutes les données métier de l'aéroport.
+
+\section{Architecture de la décision}
+
+Le processus global peut être décomposé en quatre étapes :
+
+\begin{enumerate}
+    \item \textbf{Lecture de l'état :} le système récupère les informations disponibles sur le vol et les portes.
+    \item \textbf{Évaluation :} le moteur de décision élimine les portes non compatibles ou indisponibles, puis compare les candidates restantes.
+    \item \textbf{Proposition :} le moteur retourne une action parmi \texttt{ASSIGN}, \texttt{REASSIGN}, \texttt{WAIT} ou \texttt{REJECT}.
+    \item \textbf{Validation et réservation :} le gestionnaire des ressources et le mécanisme de synchronisation doivent revérifier l'état partagé et appliquer l'affectation de façon cohérente.
+\end{enumerate}
+
+Le module IA peut intervenir pendant l'étape d'évaluation en fournissant une prédiction, par exemple une durée d'occupation estimée ou une information relative à la disponibilité future d'une porte. Cette prédiction est une aide à la décision : elle ne modifie pas directement l'état des portes et ne réserve aucune ressource.
+
+\subsection{Séparation des responsabilités}
+
+\begin{itemize}
+    \item \textbf{Moteur de décision :} évalue les possibilités et propose une action d'affectation ou de réaffectation.
+    \item \textbf{Module IA :} produit des estimations accompagnées, lorsque l'interface le prévoit, d'un niveau de confiance et d'un temps d'inférence.
+    \item \textbf{Synchronisation et gestion des ressources :} vérifient que la porte est toujours disponible et compatible au moment de la réservation, puis protègent la mise à jour de l'état partagé.
+\end{itemize}
+
+Cette séparation évite de confondre une recommandation algorithmique avec une réservation effective. Elle est également nécessaire lorsque plusieurs demandes de vols sont traitées simultanément : deux décisions calculées séparément ne doivent pas conduire à attribuer la même ressource à deux vols sur des périodes incompatibles.
+
+\section{Moteur de décision développé}
+
+\subsection{Structures de données du prototype}
+
+Le moteur de décision développé en C utilise des structures simplifiées pour représenter les éléments nécessaires à l'évaluation :
+
+\begin{itemize}
+    \item \texttt{FlightRequest} : identifiant du vol, identifiant de sa porte actuelle, délai avant échéance et indicateur de vol critique.
+    \item \texttt{GateData} : identifiant de la porte, état de disponibilité, indicateur de compatibilité et durée d'occupation estimée.
+    \item \texttt{GatePrediction} : identifiant de la porte, durée d'occupation prédite, confiance de la prédiction et temps d'inférence.
+    \item \texttt{GateDecision} : action proposée, priorité, porte sélectionnée, score de décision, temps d'inférence cumulé, indicateur d'utilisation de l'IA et motif de la décision.
+\end{itemize}
+
+Les structures \texttt{GateData} et \texttt{FlightRequest} ne représentent pas à elles seules l'intégralité du modèle métier présenté précédemment. Par exemple, le prototype actuel utilise une durée d'occupation en minutes pour comparer les portes ; il ne réalise pas encore une vérification complète de chevauchement entre intervalles temporels issus des horaires d'arrivée et de départ.
+
+\subsection{Filtrage des portes candidates}
+
+Avant de calculer un score, le moteur vérifie les conditions d'éligibilité. Une porte est écartée si elle est indisponible ou incompatible avec le vol. Le moteur ne doit pas proposer une porte indisponible, même si une prédiction IA lui attribue un score favorable.
+
+Les portes restantes sont évaluées et comparées. Dans la version actuelle, le critère de sélection est fondé sur la durée d'occupation estimée ou prédite : le moteur privilégie la candidate présentant le score d'occupation le plus faible parmi les portes admissibles.
+
+\subsection{Décision avec estimation fixe}
+
+La fonction \texttt{evaluate\_gate\_fixed} applique une évaluation déterministe à partir des durées d'occupation fournies. Elle constitue une référence de comparaison et permet de prendre une décision même lorsque les prédictions IA ne sont pas disponibles.
+
+Cette approche est simple et reproductible. Elle ne dépend pas d'un service d'inférence externe et sert de solution de repli pour garantir que le moteur puisse continuer à évaluer une demande.
+
+\subsection{Décision assistée par IA}
+
+La fonction \texttt{evaluate\_gate\_ai} accepte des prédictions associées aux portes candidates. Chaque prédiction contient une durée d'occupation, un niveau de confiance et un temps d'inférence.
+
+Le seuil de confiance défini dans le prototype est :
+
+\[
+    C_{\min} = 0.60
+\]
+
+Une prédiction est prise en compte si sa confiance atteint ce seuil et si ses valeurs sont valides. Une prédiction absente, invalide ou insuffisamment fiable conduit à utiliser l'estimation fixe correspondante. Ce mécanisme de repli évite qu'une sortie IA peu fiable empêche toute prise de décision.
+
+Dans la version actuelle, la prédiction utilisée par le moteur représente une durée d'occupation. Si le contrat final du module IA fournit plutôt une estimation de disponibilité future ou une fenêtre temporelle, l'adaptateur entre les deux modules devra convertir cette sortie ou faire évoluer le critère de comparaison. Il ne faut pas assimiler automatiquement une durée d'occupation à une prédiction complète de disponibilité future.
+
+\subsection{Critère de sélection}
+
+Pour les portes admissibles, le prototype compare un score associé à la durée d'occupation. La sélection revient à choisir la porte candidate ayant le score le plus faible :
+
+\[
+    g^{*} = \underset{g \in G_{\mathrm{admissibles}}}{\operatorname{argmin}}
+    \; S(g)
+\]
+
+où \(G_{\mathrm{admissibles}}\) désigne l'ensemble des portes disponibles et compatibles, et \(S(g)\) le score calculé à partir de l'estimation fixe ou de la prédiction IA acceptée.
+
+Ce critère est volontairement limité à la version testée. Il ne constitue pas encore un calcul complet d'optimisation des créneaux d'occupation, des conflits d'intervalles ou de l'ensemble des contraintes opérationnelles de l'aéroport.
+
+\section{Priorités et actions retournées}
+
+\subsection{Priorité opérationnelle}
+
+Le prototype détermine une priorité à partir du caractère critique du vol et du délai restant avant son échéance. Les règles implémentées sont résumées dans le tableau suivant.
+
+\begin{center}
+\begin{tabular}{|l|l|}
+\hline
+\textbf{Condition} & \textbf{Priorité attribuée} \\
+\hline
+Vol critique ou délai inférieur ou égal à 5 minutes & Critique \\
+\hline
+Délai inférieur ou égal à 15 minutes & Haute \\
+\hline
+Délai inférieur ou égal à 30 minutes & Moyenne \\
+\hline
+Autres cas & Faible \\
+\hline
+\end{tabular}
+\end{center}
+
+Ces règles sont celles du moteur de décision testé. Elles constituent une classification de priorité et ne remplacent pas un ordonnanceur temps réel ni les garanties de réservation fournies par le mécanisme de synchronisation.
+
+\subsection{Actions possibles}
+
+Le moteur retourne l'une des actions suivantes :
+
+\begin{itemize}
+    \item \texttt{ASSIGN} : une porte admissible est proposée pour un vol qui n'a pas encore de porte courante.
+    \item \texttt{REASSIGN} : une autre porte admissible est proposée lorsqu'une porte courante est indiquée.
+    \item \texttt{WAIT} : une porte compatible existe, mais aucune porte n'est disponible au moment de l'évaluation.
+    \item \texttt{REJECT} : aucune porte compatible n'est identifiée.
+\end{itemize}
+
+Le résultat représente une proposition du moteur. Pour les actions \texttt{ASSIGN} et \texttt{REASSIGN}, la réservation ne devient effective qu'après validation par le gestionnaire des ressources.
+
+\section{Exemple illustratif}
+
+Considérons un vol TU701 et trois portes candidates G12, G15 et G18. Le moteur commence par vérifier leur disponibilité et leur compatibilité avec le vol. Toute porte indisponible ou incompatible est exclue avant la comparaison des scores.
+
+Supposons que G12 soit indisponible, que G15 soit disponible et compatible, et que G18 soit disponible mais incompatible. Seule G15 reste admissible ; le moteur peut donc la proposer. Si le vol possède déjà une porte courante, l'action retournée est \texttt{REASSIGN}, sinon elle est \texttt{ASSIGN}.
+
+Cet exemple illustre le filtrage et la proposition du moteur. Il ne signifie pas que la porte G15 est effectivement réservée : le gestionnaire des ressources doit encore vérifier que son état n'a pas changé depuis l'évaluation et effectuer la mise à jour protégée.
+
+\section{Compilation et validation du moteur}
+
+Le moteur a été compilé avec GCC en activant les avertissements et en les traitant comme des erreurs :
+
+\begin{verbatim}
+gcc -std=c11 -Wall -Wextra -Werror \
+    src/decision/decision_engine.c \
+    tests/test_decision_engine.c \
+    -o /tmp/test_decision_engine
+\end{verbatim}
+
+La compilation a réussi. Les tests unitaires exécutés sur le prototype couvrent notamment la réaffectation intelligente, la comparaison entre estimation fixe et estimation IA, le repli lorsque la confiance est faible ou qu'une prédiction manque, la protection des portes indisponibles, le rejet des portes incompatibles, la priorité critique, l'attente lorsqu'aucune porte n'est disponible et la validation des entrées.
+
+\begin{center}
+\begin{tabular}{|l|c|}
+\hline
+\textbf{Élément de validation} & \textbf{Résultat} \\
+\hline
+Compilation avec \texttt{-Wall -Wextra -Werror} & Réussie \\
+\hline
+Tests unitaires exécutés & 11 \\
+\hline
+Tests réussis & 11/11 \\
+\hline
+Échec observé & Aucun \\
+\hline
+\end{tabular}
+\end{center}
+
+Les prédictions utilisées dans ces tests sont des valeurs contrôlées fournies aux fonctions de test. Ces résultats valident le comportement du moteur face à différentes entrées ; ils ne démontrent pas, à eux seuls, l'intégration à un modèle IA entraîné en conditions réelles.
+
+\section{Intégration avec les autres modules du projet}
+
+\subsection{Interface avec le module d'intelligence artificielle}
+
+L'intégration avec le module IA doit préciser le format des requêtes et des réponses, les unités utilisées pour les durées, la signification du niveau de confiance et la mesure du temps d'inférence. Le moteur devra adapter ses entrées au contrat réellement exposé par le module IA.
+
+Si le module IA prédit une durée d'occupation, cette valeur pourra alimenter le critère actuellement utilisé par le prototype. S'il prédit une disponibilité future ou un intervalle temporel, le critère devra être adapté pour exploiter correctement cette information. Dans tous les cas, la prédiction reste informative : le module IA ne doit ni réserver ni libérer une porte.
+
+\subsection{Interface avec la synchronisation et la gestion des ressources}
+
+Entre le calcul d'une décision et son application, l'état de l'aéroport peut évoluer. Une porte considérée disponible lors de l'évaluation peut être réservée entre-temps par un autre traitement. Le gestionnaire des ressources doit donc effectuer une nouvelle vérification au moment de l'affectation.
+
+La réservation doit être protégée afin d'éviter les affectations concurrentes incompatibles et les incohérences entre l'état du vol et celui de la porte. Le mécanisme de synchronisation est responsable de la validation de l'état courant et de la mise à jour cohérente des données partagées. Le moteur de décision ne remplace pas ce mécanisme et ne garantit pas, à lui seul, l'absence de conflit concurrent.
+
+\subsection{État d'avancement et limites d'intégration}
+
+Les résultats présentés dans ce chapitre correspondent à l'implémentation et aux tests du moteur de décision décrits dans ce travail. Ils doivent être distingués des intégrations réalisées par les autres membres du projet.
+
+\begin{itemize}
+    \item \textbf{Moteur de décision :} le prototype C, ses règles de priorité, ses actions, son seuil de confiance et ses tests unitaires sont implémentés et validés.
+    \item \textbf{Module IA :} le raccordement final doit suivre l'interface et les sorties effectivement livrées par le module IA. Les tests actuels du moteur utilisent des prédictions contrôlées et ne doivent pas être présentés comme des résultats d'un modèle entraîné intégré.
+    \item \textbf{Synchronisation et gestion des ressources :} la validation atomique et la réservation effective doivent être assurées par le module correspondant. Elles ne sont pas réalisées par le moteur de décision présenté ici.
+    \item \textbf{Modèle temporel complet :} l'exploitation de tous les horaires et la vérification exhaustive des chevauchements d'intervalles constituent une extension à intégrer selon les structures et interfaces finales du projet.
+\end{itemize}
+
+Ces points devront être actualisés lorsque les interfaces et les implémentations des modules concernés seront stabilisées. Le rapport final devra alors décrire les échanges réellement réalisés et présenter uniquement les expériences effectivement exécutées.
+
+\section{Conclusion}
+
+Le moteur développé apporte une première brique de décision intelligente pour la gestion des portes. Il filtre les portes selon leur disponibilité et leur compatibilité, compare les candidates à partir d'estimations fixes ou de prédictions acceptées, attribue une priorité au vol et retourne une action explicite. Le seuil de confiance et le mécanisme de repli permettent de conserver un comportement déterministe lorsque les prédictions IA sont absentes ou peu fiables.
+
+L'architecture globale du projet repose toutefois sur une séparation essentielle : le moteur propose, le module IA estime, et le gestionnaire des ressources valide puis réserve. La prise en compte complète du modèle temporel des vols et des portes, ainsi que l'intégration effective des modules IA et de synchronisation, doivent être documentées à partir de leurs versions finales. Cette séparation garantit que les résultats présentés restent fidèles à ce qui a réellement été implémenté et testé.
