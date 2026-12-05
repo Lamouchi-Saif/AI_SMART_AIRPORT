@@ -122,19 +122,19 @@ This repository is organized into three branches:
 
 **Team size: 7 members (subject to professor approval).**
 
-| Member                  | Responsibility                                         | Technical workload |
-| ----------------------- | ------------------------------------------------------ | -----------------: |
-| Member 1 — Project Lead | Architecture, event management and integration         |                15% |
-| Member 2                | Artificial Intelligence and dataset                    |                15% |
-| Member 3                | POSIX threads and real-time task modeling              |                14% |
-| Member 4                | Synchronization and resource management                |                14% |
-| Member 5                | RM, DM and EDF scheduling                              |                15% |
-| Member 6                | AI-assisted decision-making and intelligent scheduling |                14% |
-| Member 7                | Distributed architecture and communication             |                13% |
+| Member                                 | Responsibility                                         | Technical workload |
+| -------------------------------------- | ------------------------------------------------------ | -----------------: |
+| Member 1 - Lamouchi Seif— Project Lead | Architecture, event management and integration         |                15% |
+| Member 2                               | Artificial Intelligence and dataset                    |                15% |
+| Member 3                               | POSIX threads and real-time task modeling              |                14% |
+| Member 4                               | Synchronization and resource management                |                14% |
+| Member 5                               | RM, DM and EDF scheduling                              |                15% |
+| Member 6                               | AI-assisted decision-making and intelligent scheduling |                14% |
+| Member 7                               | Distributed architecture and communication             |                13% |
 
 ### Individual responsibilities
 
-**Member 1 — Architecture and Integration**
+**Member 1 - Lamouchi Seif— Architecture and Integration**
 
 - Define the global architecture and interfaces.
 - Design airport entities and event structures.
@@ -189,19 +189,19 @@ This repository is organized into three branches:
 
 Every member is responsible for writing the report section associated with their technical contribution.
 
-| Member   | Report contribution                                      |
-| -------- | -------------------------------------------------------- |
-| Member 1 | Introduction, requirements, architecture and integration |
-| Member 2 | AI methodology, dataset and evaluation                   |
-| Member 3 | Real-time task modeling and POSIX threads                |
-| Member 4 | Synchronization and resource management                  |
-| Member 5 | RM, DM, EDF and performance comparison                   |
-| Member 6 | AI-based decision-making and intelligent scheduling      |
-| Member 7 | Distributed architecture and communication               |
+| Member                   | Report contribution                                      |
+| ------------------------ | -------------------------------------------------------- |
+| Member 1 - Lamouchi Seif | Introduction, requirements, architecture and integration |
+| Member 2                 | AI methodology, dataset and evaluation                   |
+| Member 3                 | Real-time task modeling and POSIX threads                |
+| Member 4                 | Synchronization and resource management                  |
+| Member 5                 | RM, DM, EDF and performance comparison                   |
+| Member 6                 | AI-based decision-making and intelligent scheduling      |
+| Member 7                 | Distributed architecture and communication               |
 
 All members must provide technical explanations, implementation evidence, diagrams where relevant and experimental results.
 
-The final report integration and review are shared responsibilities, with Member 1 coordinating the compilation.
+The final report integration and review are shared responsibilities, with Member 1 - Lamouchi Seifcoordinating the compilation.
 
 ## 8. Expected Deliverables
 
