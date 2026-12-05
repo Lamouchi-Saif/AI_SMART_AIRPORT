@@ -1,0 +1,23 @@
+{
+  "basis": "Repository interfaces inspected 2026-12-05; Projet-STR.pdf",
+  "scope": "Member 1 only",
+  "files": [
+    "Makefile",
+    "README_M1.md",
+    "docs/member1_deliverables.md",
+    "docs/member1_integration_contract.md",
+    "src/common/airport_types.h",
+    "src/events/event_manager.c",
+    "src/events/event_manager.h",
+    "src/events/event_types.h",
+    "src/integration/decision_adapter.c",
+    "src/integration/decision_adapter.h",
+    "src/simulator/airport_simulator.c",
+    "src/simulator/airport_simulator.h",
+    "src/state/airport_state.c",
+    "src/state/airport_state.h",
+    "tests/test_airport_state.c",
+    "tests/test_core_integration.c"
+  ],
+  "note": "Proposed deliverables; not pushed to GitHub."
+}
