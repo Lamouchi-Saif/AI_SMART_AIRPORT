@@ -1,4 +1,6 @@
 #include "airport_state.h"
+#include "../events/event_manager.h"
+#include <stdio.h>
 #include <string.h>
 
 static int bounded_nonempty(const char *s, size_t n)
