@@ -1,0 +1,6 @@
+# Milestone 6: three delays announced at the same instant.
+# TU701 is sent last so that a fixed (FIFO) order serves it last.
+# Run with --queue 90 (security queue of 90 passengers).
+0            FLIGHT_DELAYED 10:08 TU703 - 10 -
+0            FLIGHT_DELAYED 10:08 TU702 - 5  -
+0            FLIGHT_DELAYED 10:08 TU701 - 25 -

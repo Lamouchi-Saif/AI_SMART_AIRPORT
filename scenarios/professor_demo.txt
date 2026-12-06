@@ -1,0 +1,4 @@
+# Final demonstration: delay 25 min, G12 unavailable, security queue 150
+0            FLIGHT_DELAYED      10:05  TU701  -    25    -
+400          GATE_UNAVAILABLE    10:06  -      G12  -     -
+800          SECURITY_QUEUE      10:07  -      -    -     150
