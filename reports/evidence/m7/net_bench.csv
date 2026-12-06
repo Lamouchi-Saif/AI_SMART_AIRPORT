@@ -1,0 +1,11 @@
+target,mode,n,mean_us,p50_us,p99_us,max_us,throughput_msg_s
+NodeA-C,sequential,1000,42.1,32.3,232.5,611.8,23249
+NodeB-Python,sequential,1000,19.1,11.8,87.7,653.2,51738
+NodeA-C,burst,10,183.4,183.8,202.3,202.3,48967
+NodeA-C,burst,100,280.4,273.8,387.0,396.9,150467
+NodeA-C,burst,1000,2394.2,2399.7,4427.4,4488.5,208520
+NodeA-C,burst,5000,7250.6,6025.4,15918.6,16164.1,275837
+NodeB-Python,burst,10,314.2,318.9,371.3,371.3,24114
+NodeB-Python,burst,100,981.2,977.9,1662.9,1677.9,53952
+NodeB-Python,burst,1000,11004.2,2658.1,42499.9,42510.7,22208
+NodeB-Python,burst,5000,16688.7,12760.2,53813.6,53892.7,70479

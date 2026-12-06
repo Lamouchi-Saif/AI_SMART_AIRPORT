@@ -1,0 +1,3630 @@
+{
+ "sync": {
+  "gates": [
+   {
+    "experiment": "gates",
+    "mode": "unsafe",
+    "flights": "2",
+    "window_us": "0",
+    "trials": "5000",
+    "conflict_trials": "1",
+    "conflict_rate": "0.00020",
+    "mean_trial_us": "25.0"
+   },
+   {
+    "experiment": "gates",
+    "mode": "mutex",
+    "flights": "2",
+    "window_us": "0",
+    "trials": "5000",
+    "conflict_trials": "0",
+    "conflict_rate": "0.00000",
+    "mean_trial_us": "24.6"
+   },
+   {
+    "experiment": "gates",
+    "mode": "semaphore",
+    "flights": "2",
+    "window_us": "0",
+    "trials": "5000",
+    "conflict_trials": "0",
+    "conflict_rate": "0.00000",
+    "mean_trial_us": "23.5"
+   },
+   {
+    "experiment": "gates",
+    "mode": "monitor",
+    "flights": "2",
+    "window_us": "0",
+    "trials": "5000",
+    "conflict_trials": "0",
+    "conflict_rate": "0.00000",
+    "mean_trial_us": "24.0"
+   },
+   {
+    "experiment": "gates",
+    "mode": "unsafe",
+    "flights": "2",
+    "window_us": "20",
+    "trials": "5000",
+    "conflict_trials": "4987",
+    "conflict_rate": "0.99740",
+    "mean_trial_us": "44.0"
+   },
+   {
+    "experiment": "gates",
+    "mode": "mutex",
+    "flights": "2",
+    "window_us": "20",
+    "trials": "5000",
+    "conflict_trials": "0",
+    "conflict_rate": "0.00000",
+    "mean_trial_us": "65.7"
+   },
+   {
+    "experiment": "gates",
+    "mode": "semaphore",
+    "flights": "2",
+    "window_us": "20",
+    "trials": "5000",
+    "conflict_trials": "0",
+    "conflict_rate": "0.00000",
+    "mean_trial_us": "64.2"
+   },
+   {
+    "experiment": "gates",
+    "mode": "monitor",
+    "flights": "2",
+    "window_us": "20",
+    "trials": "5000",
+    "conflict_trials": "0",
+    "conflict_rate": "0.00000",
+    "mean_trial_us": "47.2"
+   },
+   {
+    "experiment": "gates",
+    "mode": "unsafe",
+    "flights": "2",
+    "window_us": "100",
+    "trials": "5000",
+    "conflict_trials": "5000",
+    "conflict_rate": "1.00000",
+    "mean_trial_us": "125.3"
+   },
+   {
+    "experiment": "gates",
+    "mode": "mutex",
+    "flights": "2",
+    "window_us": "100",
+    "trials": "5000",
+    "conflict_trials": "0",
+    "conflict_rate": "0.00000",
+    "mean_trial_us": "229.4"
+   },
+   {
+    "experiment": "gates",
+    "mode": "semaphore",
+    "flights": "2",
+    "window_us": "100",
+    "trials": "5000",
+    "conflict_trials": "0",
+    "conflict_rate": "0.00000",
+    "mean_trial_us": "228.6"
+   },
+   {
+    "experiment": "gates",
+    "mode": "monitor",
+    "flights": "2",
+    "window_us": "100",
+    "trials": "5000",
+    "conflict_trials": "0",
+    "conflict_rate": "0.00000",
+    "mean_trial_us": "126.9"
+   },
+   {
+    "experiment": "gates",
+    "mode": "unsafe",
+    "flights": "4",
+    "window_us": "0",
+    "trials": "5000",
+    "conflict_trials": "497",
+    "conflict_rate": "0.09940",
+    "mean_trial_us": "41.9"
+   },
+   {
+    "experiment": "gates",
+    "mode": "mutex",
+    "flights": "4",
+    "window_us": "0",
+    "trials": "5000",
+    "conflict_trials": "0",
+    "conflict_rate": "0.00000",
+    "mean_trial_us": "41.9"
+   },
+   {
+    "experiment": "gates",
+    "mode": "semaphore",
+    "flights": "4",
+    "window_us": "0",
+    "trials": "5000",
+    "conflict_trials": "0",
+    "conflict_rate": "0.00000",
+    "mean_trial_us": "41.0"
+   },
+   {
+    "experiment": "gates",
+    "mode": "monitor",
+    "flights": "4",
+    "window_us": "0",
+    "trials": "5000",
+    "conflict_trials": "0",
+    "conflict_rate": "0.00000",
+    "mean_trial_us": "44.1"
+   },
+   {
+    "experiment": "gates",
+    "mode": "unsafe",
+    "flights": "4",
+    "window_us": "20",
+    "trials": "5000",
+    "conflict_trials": "4999",
+    "conflict_rate": "0.99980",
+    "mean_trial_us": "60.3"
+   },
+   {
+    "experiment": "gates",
+    "mode": "mutex",
+    "flights": "4",
+    "window_us": "20",
+    "trials": "5000",
+    "conflict_trials": "0",
+    "conflict_rate": "0.00000",
+    "mean_trial_us": "124.5"
+   },
+   {
+    "experiment": "gates",
+    "mode": "semaphore",
+    "flights": "4",
+    "window_us": "20",
+    "trials": "5000",
+    "conflict_trials": "0",
+    "conflict_rate": "0.00000",
+    "mean_trial_us": "79.1"
+   },
+   {
+    "experiment": "gates",
+    "mode": "monitor",
+    "flights": "4",
+    "window_us": "20",
+    "trials": "5000",
+    "conflict_trials": "0",
+    "conflict_rate": "0.00000",
+    "mean_trial_us": "64.2"
+   },
+   {
+    "experiment": "gates",
+    "mode": "unsafe",
+    "flights": "4",
+    "window_us": "100",
+    "trials": "5000",
+    "conflict_trials": "5000",
+    "conflict_rate": "1.00000",
+    "mean_trial_us": "141.8"
+   },
+   {
+    "experiment": "gates",
+    "mode": "mutex",
+    "flights": "4",
+    "window_us": "100",
+    "trials": "5000",
+    "conflict_trials": "0",
+    "conflict_rate": "0.00000",
+    "mean_trial_us": "504.3"
+   },
+   {
+    "experiment": "gates",
+    "mode": "semaphore",
+    "flights": "4",
+    "window_us": "100",
+    "trials": "5000",
+    "conflict_trials": "0",
+    "conflict_rate": "0.00000",
+    "mean_trial_us": "247.1"
+   },
+   {
+    "experiment": "gates",
+    "mode": "monitor",
+    "flights": "4",
+    "window_us": "100",
+    "trials": "5000",
+    "conflict_trials": "0",
+    "conflict_rate": "0.00000",
+    "mean_trial_us": "149.2"
+   }
+  ],
+  "buses": [
+   {
+    "experiment": "buses",
+    "mode": "unsafe",
+    "flights": "20",
+    "window_us": "0",
+    "trials": "50",
+    "conflict_trials": "50",
+    "conflict_rate": "1.00000",
+    "mean_trial_us": "15"
+   },
+   {
+    "experiment": "buses",
+    "mode": "semaphore",
+    "flights": "20",
+    "window_us": "0",
+    "trials": "50",
+    "conflict_trials": "0",
+    "conflict_rate": "0.00000",
+    "mean_trial_us": "5"
+   }
+  ],
+  "safe_trials": 90000,
+  "safe_conflicts": 0
+ },
+ "sched": {
+  "summary": [
+   {
+    "set": "S1",
+    "policy": "RM",
+    "U": "0.6500",
+    "task": "T1 Evenements critiques",
+    "C_ms": "5.0",
+    "T_ms": "20.0",
+    "D_ms": "20.0",
+    "R_rta_ms": "5.0",
+    "wcrt_sim_ms": "5.0",
+    "jobs": "50",
+    "misses": "0",
+    "preemptions": "10"
+   },
+   {
+    "set": "S1",
+    "policy": "RM",
+    "U": "0.6500",
+    "task": "T2 Files passagers",
+    "C_ms": "10.0",
+    "T_ms": "50.0",
+    "D_ms": "50.0",
+    "R_rta_ms": "15.0",
+    "wcrt_sim_ms": "15.0",
+    "jobs": "20",
+    "misses": "0",
+    "preemptions": "10"
+   },
+   {
+    "set": "S1",
+    "policy": "RM",
+    "U": "0.6500",
+    "task": "T3 Analyse IA",
+    "C_ms": "20.0",
+    "T_ms": "100.0",
+    "D_ms": "100.0",
+    "R_rta_ms": "40.0",
+    "wcrt_sim_ms": "40.0",
+    "jobs": "10",
+    "misses": "0",
+    "preemptions": "10"
+   },
+   {
+    "set": "S1",
+    "policy": "DM",
+    "U": "0.6500",
+    "task": "T1 Evenements critiques",
+    "C_ms": "5.0",
+    "T_ms": "20.0",
+    "D_ms": "20.0",
+    "R_rta_ms": "5.0",
+    "wcrt_sim_ms": "5.0",
+    "jobs": "50",
+    "misses": "0",
+    "preemptions": "10"
+   },
+   {
+    "set": "S1",
+    "policy": "DM",
+    "U": "0.6500",
+    "task": "T2 Files passagers",
+    "C_ms": "10.0",
+    "T_ms": "50.0",
+    "D_ms": "50.0",
+    "R_rta_ms": "15.0",
+    "wcrt_sim_ms": "15.0",
+    "jobs": "20",
+    "misses": "0",
+    "preemptions": "10"
+   },
+   {
+    "set": "S1",
+    "policy": "DM",
+    "U": "0.6500",
+    "task": "T3 Analyse IA",
+    "C_ms": "20.0",
+    "T_ms": "100.0",
+    "D_ms": "100.0",
+    "R_rta_ms": "40.0",
+    "wcrt_sim_ms": "40.0",
+    "jobs": "10",
+    "misses": "0",
+    "preemptions": "10"
+   },
+   {
+    "set": "S1",
+    "policy": "EDF",
+    "U": "0.6500",
+    "task": "T1 Evenements critiques",
+    "C_ms": "5.0",
+    "T_ms": "20.0",
+    "D_ms": "20.0",
+    "R_rta_ms": "-1.0",
+    "wcrt_sim_ms": "5.0",
+    "jobs": "50",
+    "misses": "0",
+    "preemptions": "10"
+   },
+   {
+    "set": "S1",
+    "policy": "EDF",
+    "U": "0.6500",
+    "task": "T2 Files passagers",
+    "C_ms": "10.0",
+    "T_ms": "50.0",
+    "D_ms": "50.0",
+    "R_rta_ms": "-1.0",
+    "wcrt_sim_ms": "15.0",
+    "jobs": "20",
+    "misses": "0",
+    "preemptions": "10"
+   },
+   {
+    "set": "S1",
+    "policy": "EDF",
+    "U": "0.6500",
+    "task": "T3 Analyse IA",
+    "C_ms": "20.0",
+    "T_ms": "100.0",
+    "D_ms": "100.0",
+    "R_rta_ms": "-1.0",
+    "wcrt_sim_ms": "40.0",
+    "jobs": "10",
+    "misses": "0",
+    "preemptions": "10"
+   },
+   {
+    "set": "S2",
+    "policy": "RM",
+    "U": "0.7000",
+    "task": "A Surveillance portes",
+    "C_ms": "5.0",
+    "T_ms": "20.0",
+    "D_ms": "20.0",
+    "R_rta_ms": "5.0",
+    "wcrt_sim_ms": "5.0",
+    "jobs": "50",
+    "misses": "0",
+    "preemptions": "10"
+   },
+   {
+    "set": "S2",
+    "policy": "RM",
+    "U": "0.7000",
+    "task": "B Alerte critique",
+    "C_ms": "4.0",
+    "T_ms": "50.0",
+    "D_ms": "10.0",
+    "R_rta_ms": "-1.0",
+    "wcrt_sim_ms": "19.0",
+    "jobs": "20",
+    "misses": "5",
+    "preemptions": "10"
+   },
+   {
+    "set": "S2",
+    "policy": "RM",
+    "U": "0.7000",
+    "task": "C Files passagers",
+    "C_ms": "10.0",
+    "T_ms": "40.0",
+    "D_ms": "40.0",
+    "R_rta_ms": "15.0",
+    "wcrt_sim_ms": "15.0",
+    "jobs": "25",
+    "misses": "0",
+    "preemptions": "10"
+   },
+   {
+    "set": "S2",
+    "policy": "RM",
+    "U": "0.7000",
+    "task": "D Analyse IA",
+    "C_ms": "12.0",
+    "T_ms": "100.0",
+    "D_ms": "100.0",
+    "R_rta_ms": "36.0",
+    "wcrt_sim_ms": "36.0",
+    "jobs": "10",
+    "misses": "0",
+    "preemptions": "10"
+   },
+   {
+    "set": "S2",
+    "policy": "DM",
+    "U": "0.7000",
+    "task": "A Surveillance portes",
+    "C_ms": "5.0",
+    "T_ms": "20.0",
+    "D_ms": "20.0",
+    "R_rta_ms": "9.0",
+    "wcrt_sim_ms": "9.0",
+    "jobs": "50",
+    "misses": "0",
+    "preemptions": "15"
+   },
+   {
+    "set": "S2",
+    "policy": "DM",
+    "U": "0.7000",
+    "task": "B Alerte critique",
+    "C_ms": "4.0",
+    "T_ms": "50.0",
+    "D_ms": "10.0",
+    "R_rta_ms": "4.0",
+    "wcrt_sim_ms": "4.0",
+    "jobs": "20",
+    "misses": "0",
+    "preemptions": "15"
+   },
+   {
+    "set": "S2",
+    "policy": "DM",
+    "U": "0.7000",
+    "task": "C Files passagers",
+    "C_ms": "10.0",
+    "T_ms": "40.0",
+    "D_ms": "40.0",
+    "R_rta_ms": "19.0",
+    "wcrt_sim_ms": "19.0",
+    "jobs": "25",
+    "misses": "0",
+    "preemptions": "15"
+   },
+   {
+    "set": "S2",
+    "policy": "DM",
+    "U": "0.7000",
+    "task": "D Analyse IA",
+    "C_ms": "12.0",
+    "T_ms": "100.0",
+    "D_ms": "100.0",
+    "R_rta_ms": "36.0",
+    "wcrt_sim_ms": "36.0",
+    "jobs": "10",
+    "misses": "0",
+    "preemptions": "15"
+   },
+   {
+    "set": "S2",
+    "policy": "EDF",
+    "U": "0.7000",
+    "task": "A Surveillance portes",
+    "C_ms": "5.0",
+    "T_ms": "20.0",
+    "D_ms": "20.0",
+    "R_rta_ms": "-1.0",
+    "wcrt_sim_ms": "9.0",
+    "jobs": "50",
+    "misses": "0",
+    "preemptions": "15"
+   },
+   {
+    "set": "S2",
+    "policy": "EDF",
+    "U": "0.7000",
+    "task": "B Alerte critique",
+    "C_ms": "4.0",
+    "T_ms": "50.0",
+    "D_ms": "10.0",
+    "R_rta_ms": "-1.0",
+    "wcrt_sim_ms": "4.0",
+    "jobs": "20",
+    "misses": "0",
+    "preemptions": "15"
+   },
+   {
+    "set": "S2",
+    "policy": "EDF",
+    "U": "0.7000",
+    "task": "C Files passagers",
+    "C_ms": "10.0",
+    "T_ms": "40.0",
+    "D_ms": "40.0",
+    "R_rta_ms": "-1.0",
+    "wcrt_sim_ms": "19.0",
+    "jobs": "25",
+    "misses": "0",
+    "preemptions": "15"
+   },
+   {
+    "set": "S2",
+    "policy": "EDF",
+    "U": "0.7000",
+    "task": "D Analyse IA",
+    "C_ms": "12.0",
+    "T_ms": "100.0",
+    "D_ms": "100.0",
+    "R_rta_ms": "-1.0",
+    "wcrt_sim_ms": "36.0",
+    "jobs": "10",
+    "misses": "0",
+    "preemptions": "15"
+   },
+   {
+    "set": "S3",
+    "policy": "RM",
+    "U": "0.6500",
+    "task": "T1 Evenements critiques",
+    "C_ms": "5.0",
+    "T_ms": "20.0",
+    "D_ms": "20.0",
+    "R_rta_ms": "5.0",
+    "wcrt_sim_ms": "5.0",
+    "jobs": "10",
+    "misses": "0",
+    "preemptions": "3"
+   },
+   {
+    "set": "S3",
+    "policy": "RM",
+    "U": "0.6500",
+    "task": "T2 Files passagers",
+    "C_ms": "10.0",
+    "T_ms": "50.0",
+    "D_ms": "50.0",
+    "R_rta_ms": "15.0",
+    "wcrt_sim_ms": "28.0",
+    "jobs": "4",
+    "misses": "0",
+    "preemptions": "3"
+   },
+   {
+    "set": "S3",
+    "policy": "RM",
+    "U": "0.6500",
+    "task": "T3 Analyse IA",
+    "C_ms": "20.0",
+    "T_ms": "100.0",
+    "D_ms": "100.0",
+    "R_rta_ms": "40.0",
+    "wcrt_sim_ms": "40.0",
+    "jobs": "2",
+    "misses": "0",
+    "preemptions": "3"
+   },
+   {
+    "set": "S3",
+    "policy": "RM",
+    "U": "0.6500",
+    "task": "E1 Porte TU701",
+    "C_ms": "6.0",
+    "T_ms": "0.0",
+    "D_ms": "30.0",
+    "R_rta_ms": "-1.0",
+    "wcrt_sim_ms": "11.0",
+    "jobs": "1",
+    "misses": "0",
+    "preemptions": "3"
+   },
+   {
+    "set": "S3",
+    "policy": "RM",
+    "U": "0.6500",
+    "task": "E2 Porte TU702",
+    "C_ms": "6.0",
+    "T_ms": "0.0",
+    "D_ms": "30.0",
+    "R_rta_ms": "-1.0",
+    "wcrt_sim_ms": "17.0",
+    "jobs": "1",
+    "misses": "0",
+    "preemptions": "3"
+   },
+   {
+    "set": "S3",
+    "policy": "RM",
+    "U": "0.6500",
+    "task": "E3 Porte TU703",
+    "C_ms": "6.0",
+    "T_ms": "0.0",
+    "D_ms": "30.0",
+    "R_rta_ms": "-1.0",
+    "wcrt_sim_ms": "28.0",
+    "jobs": "1",
+    "misses": "0",
+    "preemptions": "3"
+   },
+   {
+    "set": "S3",
+    "policy": "DM",
+    "U": "0.6500",
+    "task": "T1 Evenements critiques",
+    "C_ms": "5.0",
+    "T_ms": "20.0",
+    "D_ms": "20.0",
+    "R_rta_ms": "5.0",
+    "wcrt_sim_ms": "5.0",
+    "jobs": "10",
+    "misses": "0",
+    "preemptions": "3"
+   },
+   {
+    "set": "S3",
+    "policy": "DM",
+    "U": "0.6500",
+    "task": "T2 Files passagers",
+    "C_ms": "10.0",
+    "T_ms": "50.0",
+    "D_ms": "50.0",
+    "R_rta_ms": "15.0",
+    "wcrt_sim_ms": "28.0",
+    "jobs": "4",
+    "misses": "0",
+    "preemptions": "3"
+   },
+   {
+    "set": "S3",
+    "policy": "DM",
+    "U": "0.6500",
+    "task": "T3 Analyse IA",
+    "C_ms": "20.0",
+    "T_ms": "100.0",
+    "D_ms": "100.0",
+    "R_rta_ms": "40.0",
+    "wcrt_sim_ms": "40.0",
+    "jobs": "2",
+    "misses": "0",
+    "preemptions": "3"
+   },
+   {
+    "set": "S3",
+    "policy": "DM",
+    "U": "0.6500",
+    "task": "E1 Porte TU701",
+    "C_ms": "6.0",
+    "T_ms": "0.0",
+    "D_ms": "30.0",
+    "R_rta_ms": "-1.0",
+    "wcrt_sim_ms": "11.0",
+    "jobs": "1",
+    "misses": "0",
+    "preemptions": "3"
+   },
+   {
+    "set": "S3",
+    "policy": "DM",
+    "U": "0.6500",
+    "task": "E2 Porte TU702",
+    "C_ms": "6.0",
+    "T_ms": "0.0",
+    "D_ms": "30.0",
+    "R_rta_ms": "-1.0",
+    "wcrt_sim_ms": "17.0",
+    "jobs": "1",
+    "misses": "0",
+    "preemptions": "3"
+   },
+   {
+    "set": "S3",
+    "policy": "DM",
+    "U": "0.6500",
+    "task": "E3 Porte TU703",
+    "C_ms": "6.0",
+    "T_ms": "0.0",
+    "D_ms": "30.0",
+    "R_rta_ms": "-1.0",
+    "wcrt_sim_ms": "28.0",
+    "jobs": "1",
+    "misses": "0",
+    "preemptions": "3"
+   },
+   {
+    "set": "S3",
+    "policy": "EDF",
+    "U": "0.6500",
+    "task": "T1 Evenements critiques",
+    "C_ms": "5.0",
+    "T_ms": "20.0",
+    "D_ms": "20.0",
+    "R_rta_ms": "-1.0",
+    "wcrt_sim_ms": "8.0",
+    "jobs": "10",
+    "misses": "0",
+    "preemptions": "2"
+   },
+   {
+    "set": "S3",
+    "policy": "EDF",
+    "U": "0.6500",
+    "task": "T2 Files passagers",
+    "C_ms": "10.0",
+    "T_ms": "50.0",
+    "D_ms": "50.0",
+    "R_rta_ms": "-1.0",
+    "wcrt_sim_ms": "28.0",
+    "jobs": "4",
+    "misses": "0",
+    "preemptions": "2"
+   },
+   {
+    "set": "S3",
+    "policy": "EDF",
+    "U": "0.6500",
+    "task": "T3 Analyse IA",
+    "C_ms": "20.0",
+    "T_ms": "100.0",
+    "D_ms": "100.0",
+    "R_rta_ms": "-1.0",
+    "wcrt_sim_ms": "40.0",
+    "jobs": "2",
+    "misses": "0",
+    "preemptions": "2"
+   },
+   {
+    "set": "S3",
+    "policy": "EDF",
+    "U": "0.6500",
+    "task": "E1 Porte TU701",
+    "C_ms": "6.0",
+    "T_ms": "0.0",
+    "D_ms": "30.0",
+    "R_rta_ms": "-1.0",
+    "wcrt_sim_ms": "11.0",
+    "jobs": "1",
+    "misses": "0",
+    "preemptions": "2"
+   },
+   {
+    "set": "S3",
+    "policy": "EDF",
+    "U": "0.6500",
+    "task": "E2 Porte TU702",
+    "C_ms": "6.0",
+    "T_ms": "0.0",
+    "D_ms": "30.0",
+    "R_rta_ms": "-1.0",
+    "wcrt_sim_ms": "17.0",
+    "jobs": "1",
+    "misses": "0",
+    "preemptions": "2"
+   },
+   {
+    "set": "S3",
+    "policy": "EDF",
+    "U": "0.6500",
+    "task": "E3 Porte TU703",
+    "C_ms": "6.0",
+    "T_ms": "0.0",
+    "D_ms": "30.0",
+    "R_rta_ms": "-1.0",
+    "wcrt_sim_ms": "23.0",
+    "jobs": "1",
+    "misses": "0",
+    "preemptions": "2"
+   }
+  ],
+  "load": [
+   {
+    "set": "S1",
+    "scale": "0.80",
+    "U": "0.5200",
+    "policy": "RM",
+    "jobs": "160",
+    "misses": "0",
+    "miss_ratio": "0.0000"
+   },
+   {
+    "set": "S1",
+    "scale": "0.80",
+    "U": "0.5200",
+    "policy": "DM",
+    "jobs": "160",
+    "misses": "0",
+    "miss_ratio": "0.0000"
+   },
+   {
+    "set": "S1",
+    "scale": "0.80",
+    "U": "0.5200",
+    "policy": "EDF",
+    "jobs": "160",
+    "misses": "0",
+    "miss_ratio": "0.0000"
+   },
+   {
+    "set": "S2",
+    "scale": "0.80",
+    "U": "0.5600",
+    "policy": "RM",
+    "jobs": "210",
+    "misses": "10",
+    "miss_ratio": "0.0476"
+   },
+   {
+    "set": "S2",
+    "scale": "0.80",
+    "U": "0.5600",
+    "policy": "DM",
+    "jobs": "210",
+    "misses": "0",
+    "miss_ratio": "0.0000"
+   },
+   {
+    "set": "S2",
+    "scale": "0.80",
+    "U": "0.5600",
+    "policy": "EDF",
+    "jobs": "210",
+    "misses": "0",
+    "miss_ratio": "0.0000"
+   },
+   {
+    "set": "S1",
+    "scale": "0.85",
+    "U": "0.5550",
+    "policy": "RM",
+    "jobs": "160",
+    "misses": "0",
+    "miss_ratio": "0.0000"
+   },
+   {
+    "set": "S1",
+    "scale": "0.85",
+    "U": "0.5550",
+    "policy": "DM",
+    "jobs": "160",
+    "misses": "0",
+    "miss_ratio": "0.0000"
+   },
+   {
+    "set": "S1",
+    "scale": "0.85",
+    "U": "0.5550",
+    "policy": "EDF",
+    "jobs": "160",
+    "misses": "0",
+    "miss_ratio": "0.0000"
+   },
+   {
+    "set": "S2",
+    "scale": "0.85",
+    "U": "0.5975",
+    "policy": "RM",
+    "jobs": "210",
+    "misses": "10",
+    "miss_ratio": "0.0476"
+   },
+   {
+    "set": "S2",
+    "scale": "0.85",
+    "U": "0.5975",
+    "policy": "DM",
+    "jobs": "210",
+    "misses": "0",
+    "miss_ratio": "0.0000"
+   },
+   {
+    "set": "S2",
+    "scale": "0.85",
+    "U": "0.5975",
+    "policy": "EDF",
+    "jobs": "210",
+    "misses": "0",
+    "miss_ratio": "0.0000"
+   },
+   {
+    "set": "S1",
+    "scale": "0.90",
+    "U": "0.5850",
+    "policy": "RM",
+    "jobs": "160",
+    "misses": "0",
+    "miss_ratio": "0.0000"
+   },
+   {
+    "set": "S1",
+    "scale": "0.90",
+    "U": "0.5850",
+    "policy": "DM",
+    "jobs": "160",
+    "misses": "0",
+    "miss_ratio": "0.0000"
+   },
+   {
+    "set": "S1",
+    "scale": "0.90",
+    "U": "0.5850",
+    "policy": "EDF",
+    "jobs": "160",
+    "misses": "0",
+    "miss_ratio": "0.0000"
+   },
+   {
+    "set": "S2",
+    "scale": "0.90",
+    "U": "0.6300",
+    "policy": "RM",
+    "jobs": "210",
+    "misses": "10",
+    "miss_ratio": "0.0476"
+   },
+   {
+    "set": "S2",
+    "scale": "0.90",
+    "U": "0.6300",
+    "policy": "DM",
+    "jobs": "210",
+    "misses": "0",
+    "miss_ratio": "0.0000"
+   },
+   {
+    "set": "S2",
+    "scale": "0.90",
+    "U": "0.6300",
+    "policy": "EDF",
+    "jobs": "210",
+    "misses": "0",
+    "miss_ratio": "0.0000"
+   },
+   {
+    "set": "S1",
+    "scale": "0.95",
+    "U": "0.6200",
+    "policy": "RM",
+    "jobs": "160",
+    "misses": "0",
+    "miss_ratio": "0.0000"
+   },
+   {
+    "set": "S1",
+    "scale": "0.95",
+    "U": "0.6200",
+    "policy": "DM",
+    "jobs": "160",
+    "misses": "0",
+    "miss_ratio": "0.0000"
+   },
+   {
+    "set": "S1",
+    "scale": "0.95",
+    "U": "0.6200",
+    "policy": "EDF",
+    "jobs": "160",
+    "misses": "0",
+    "miss_ratio": "0.0000"
+   },
+   {
+    "set": "S2",
+    "scale": "0.95",
+    "U": "0.6675",
+    "policy": "RM",
+    "jobs": "210",
+    "misses": "10",
+    "miss_ratio": "0.0476"
+   },
+   {
+    "set": "S2",
+    "scale": "0.95",
+    "U": "0.6675",
+    "policy": "DM",
+    "jobs": "210",
+    "misses": "0",
+    "miss_ratio": "0.0000"
+   },
+   {
+    "set": "S2",
+    "scale": "0.95",
+    "U": "0.6675",
+    "policy": "EDF",
+    "jobs": "210",
+    "misses": "0",
+    "miss_ratio": "0.0000"
+   },
+   {
+    "set": "S1",
+    "scale": "1.00",
+    "U": "0.6500",
+    "policy": "RM",
+    "jobs": "160",
+    "misses": "0",
+    "miss_ratio": "0.0000"
+   },
+   {
+    "set": "S1",
+    "scale": "1.00",
+    "U": "0.6500",
+    "policy": "DM",
+    "jobs": "160",
+    "misses": "0",
+    "miss_ratio": "0.0000"
+   },
+   {
+    "set": "S1",
+    "scale": "1.00",
+    "U": "0.6500",
+    "policy": "EDF",
+    "jobs": "160",
+    "misses": "0",
+    "miss_ratio": "0.0000"
+   },
+   {
+    "set": "S2",
+    "scale": "1.00",
+    "U": "0.7000",
+    "policy": "RM",
+    "jobs": "210",
+    "misses": "10",
+    "miss_ratio": "0.0476"
+   },
+   {
+    "set": "S2",
+    "scale": "1.00",
+    "U": "0.7000",
+    "policy": "DM",
+    "jobs": "210",
+    "misses": "0",
+    "miss_ratio": "0.0000"
+   },
+   {
+    "set": "S2",
+    "scale": "1.00",
+    "U": "0.7000",
+    "policy": "EDF",
+    "jobs": "210",
+    "misses": "0",
+    "miss_ratio": "0.0000"
+   },
+   {
+    "set": "S1",
+    "scale": "1.05",
+    "U": "0.6850",
+    "policy": "RM",
+    "jobs": "160",
+    "misses": "0",
+    "miss_ratio": "0.0000"
+   },
+   {
+    "set": "S1",
+    "scale": "1.05",
+    "U": "0.6850",
+    "policy": "DM",
+    "jobs": "160",
+    "misses": "0",
+    "miss_ratio": "0.0000"
+   },
+   {
+    "set": "S1",
+    "scale": "1.05",
+    "U": "0.6850",
+    "policy": "EDF",
+    "jobs": "160",
+    "misses": "0",
+    "miss_ratio": "0.0000"
+   },
+   {
+    "set": "S2",
+    "scale": "1.05",
+    "U": "0.7375",
+    "policy": "RM",
+    "jobs": "210",
+    "misses": "10",
+    "miss_ratio": "0.0476"
+   },
+   {
+    "set": "S2",
+    "scale": "1.05",
+    "U": "0.7375",
+    "policy": "DM",
+    "jobs": "210",
+    "misses": "0",
+    "miss_ratio": "0.0000"
+   },
+   {
+    "set": "S2",
+    "scale": "1.05",
+    "U": "0.7375",
+    "policy": "EDF",
+    "jobs": "210",
+    "misses": "0",
+    "miss_ratio": "0.0000"
+   },
+   {
+    "set": "S1",
+    "scale": "1.10",
+    "U": "0.7150",
+    "policy": "RM",
+    "jobs": "160",
+    "misses": "0",
+    "miss_ratio": "0.0000"
+   },
+   {
+    "set": "S1",
+    "scale": "1.10",
+    "U": "0.7150",
+    "policy": "DM",
+    "jobs": "160",
+    "misses": "0",
+    "miss_ratio": "0.0000"
+   },
+   {
+    "set": "S1",
+    "scale": "1.10",
+    "U": "0.7150",
+    "policy": "EDF",
+    "jobs": "160",
+    "misses": "0",
+    "miss_ratio": "0.0000"
+   },
+   {
+    "set": "S2",
+    "scale": "1.10",
+    "U": "0.7700",
+    "policy": "RM",
+    "jobs": "210",
+    "misses": "20",
+    "miss_ratio": "0.0952"
+   },
+   {
+    "set": "S2",
+    "scale": "1.10",
+    "U": "0.7700",
+    "policy": "DM",
+    "jobs": "210",
+    "misses": "0",
+    "miss_ratio": "0.0000"
+   },
+   {
+    "set": "S2",
+    "scale": "1.10",
+    "U": "0.7700",
+    "policy": "EDF",
+    "jobs": "210",
+    "misses": "0",
+    "miss_ratio": "0.0000"
+   },
+   {
+    "set": "S1",
+    "scale": "1.15",
+    "U": "0.7500",
+    "policy": "RM",
+    "jobs": "160",
+    "misses": "0",
+    "miss_ratio": "0.0000"
+   },
+   {
+    "set": "S1",
+    "scale": "1.15",
+    "U": "0.7500",
+    "policy": "DM",
+    "jobs": "160",
+    "misses": "0",
+    "miss_ratio": "0.0000"
+   },
+   {
+    "set": "S1",
+    "scale": "1.15",
+    "U": "0.7500",
+    "policy": "EDF",
+    "jobs": "160",
+    "misses": "0",
+    "miss_ratio": "0.0000"
+   },
+   {
+    "set": "S2",
+    "scale": "1.15",
+    "U": "0.8075",
+    "policy": "RM",
+    "jobs": "210",
+    "misses": "30",
+    "miss_ratio": "0.1429"
+   },
+   {
+    "set": "S2",
+    "scale": "1.15",
+    "U": "0.8075",
+    "policy": "DM",
+    "jobs": "210",
+    "misses": "0",
+    "miss_ratio": "0.0000"
+   },
+   {
+    "set": "S2",
+    "scale": "1.15",
+    "U": "0.8075",
+    "policy": "EDF",
+    "jobs": "210",
+    "misses": "0",
+    "miss_ratio": "0.0000"
+   },
+   {
+    "set": "S1",
+    "scale": "1.20",
+    "U": "0.7800",
+    "policy": "RM",
+    "jobs": "160",
+    "misses": "0",
+    "miss_ratio": "0.0000"
+   },
+   {
+    "set": "S1",
+    "scale": "1.20",
+    "U": "0.7800",
+    "policy": "DM",
+    "jobs": "160",
+    "misses": "0",
+    "miss_ratio": "0.0000"
+   },
+   {
+    "set": "S1",
+    "scale": "1.20",
+    "U": "0.7800",
+    "policy": "EDF",
+    "jobs": "160",
+    "misses": "0",
+    "miss_ratio": "0.0000"
+   },
+   {
+    "set": "S2",
+    "scale": "1.20",
+    "U": "0.8400",
+    "policy": "RM",
+    "jobs": "210",
+    "misses": "30",
+    "miss_ratio": "0.1429"
+   },
+   {
+    "set": "S2",
+    "scale": "1.20",
+    "U": "0.8400",
+    "policy": "DM",
+    "jobs": "210",
+    "misses": "0",
+    "miss_ratio": "0.0000"
+   },
+   {
+    "set": "S2",
+    "scale": "1.20",
+    "U": "0.8400",
+    "policy": "EDF",
+    "jobs": "210",
+    "misses": "0",
+    "miss_ratio": "0.0000"
+   },
+   {
+    "set": "S1",
+    "scale": "1.25",
+    "U": "0.8150",
+    "policy": "RM",
+    "jobs": "160",
+    "misses": "0",
+    "miss_ratio": "0.0000"
+   },
+   {
+    "set": "S1",
+    "scale": "1.25",
+    "U": "0.8150",
+    "policy": "DM",
+    "jobs": "160",
+    "misses": "0",
+    "miss_ratio": "0.0000"
+   },
+   {
+    "set": "S1",
+    "scale": "1.25",
+    "U": "0.8150",
+    "policy": "EDF",
+    "jobs": "160",
+    "misses": "0",
+    "miss_ratio": "0.0000"
+   },
+   {
+    "set": "S2",
+    "scale": "1.25",
+    "U": "0.8775",
+    "policy": "RM",
+    "jobs": "210",
+    "misses": "30",
+    "miss_ratio": "0.1429"
+   },
+   {
+    "set": "S2",
+    "scale": "1.25",
+    "U": "0.8775",
+    "policy": "DM",
+    "jobs": "210",
+    "misses": "0",
+    "miss_ratio": "0.0000"
+   },
+   {
+    "set": "S2",
+    "scale": "1.25",
+    "U": "0.8775",
+    "policy": "EDF",
+    "jobs": "210",
+    "misses": "0",
+    "miss_ratio": "0.0000"
+   },
+   {
+    "set": "S1",
+    "scale": "1.30",
+    "U": "0.8450",
+    "policy": "RM",
+    "jobs": "160",
+    "misses": "0",
+    "miss_ratio": "0.0000"
+   },
+   {
+    "set": "S1",
+    "scale": "1.30",
+    "U": "0.8450",
+    "policy": "DM",
+    "jobs": "160",
+    "misses": "0",
+    "miss_ratio": "0.0000"
+   },
+   {
+    "set": "S1",
+    "scale": "1.30",
+    "U": "0.8450",
+    "policy": "EDF",
+    "jobs": "160",
+    "misses": "0",
+    "miss_ratio": "0.0000"
+   },
+   {
+    "set": "S2",
+    "scale": "1.30",
+    "U": "0.9100",
+    "policy": "RM",
+    "jobs": "210",
+    "misses": "30",
+    "miss_ratio": "0.1429"
+   },
+   {
+    "set": "S2",
+    "scale": "1.30",
+    "U": "0.9100",
+    "policy": "DM",
+    "jobs": "210",
+    "misses": "0",
+    "miss_ratio": "0.0000"
+   },
+   {
+    "set": "S2",
+    "scale": "1.30",
+    "U": "0.9100",
+    "policy": "EDF",
+    "jobs": "210",
+    "misses": "0",
+    "miss_ratio": "0.0000"
+   },
+   {
+    "set": "S1",
+    "scale": "1.35",
+    "U": "0.8800",
+    "policy": "RM",
+    "jobs": "160",
+    "misses": "0",
+    "miss_ratio": "0.0000"
+   },
+   {
+    "set": "S1",
+    "scale": "1.35",
+    "U": "0.8800",
+    "policy": "DM",
+    "jobs": "160",
+    "misses": "0",
+    "miss_ratio": "0.0000"
+   },
+   {
+    "set": "S1",
+    "scale": "1.35",
+    "U": "0.8800",
+    "policy": "EDF",
+    "jobs": "160",
+    "misses": "0",
+    "miss_ratio": "0.0000"
+   },
+   {
+    "set": "S2",
+    "scale": "1.35",
+    "U": "0.9475",
+    "policy": "RM",
+    "jobs": "210",
+    "misses": "40",
+    "miss_ratio": "0.1905"
+   },
+   {
+    "set": "S2",
+    "scale": "1.35",
+    "U": "0.9475",
+    "policy": "DM",
+    "jobs": "210",
+    "misses": "10",
+    "miss_ratio": "0.0476"
+   },
+   {
+    "set": "S2",
+    "scale": "1.35",
+    "U": "0.9475",
+    "policy": "EDF",
+    "jobs": "210",
+    "misses": "0",
+    "miss_ratio": "0.0000"
+   },
+   {
+    "set": "S1",
+    "scale": "1.40",
+    "U": "0.9100",
+    "policy": "RM",
+    "jobs": "160",
+    "misses": "0",
+    "miss_ratio": "0.0000"
+   },
+   {
+    "set": "S1",
+    "scale": "1.40",
+    "U": "0.9100",
+    "policy": "DM",
+    "jobs": "160",
+    "misses": "0",
+    "miss_ratio": "0.0000"
+   },
+   {
+    "set": "S1",
+    "scale": "1.40",
+    "U": "0.9100",
+    "policy": "EDF",
+    "jobs": "160",
+    "misses": "0",
+    "miss_ratio": "0.0000"
+   },
+   {
+    "set": "S2",
+    "scale": "1.40",
+    "U": "0.9800",
+    "policy": "RM",
+    "jobs": "210",
+    "misses": "40",
+    "miss_ratio": "0.1905"
+   },
+   {
+    "set": "S2",
+    "scale": "1.40",
+    "U": "0.9800",
+    "policy": "DM",
+    "jobs": "210",
+    "misses": "10",
+    "miss_ratio": "0.0476"
+   },
+   {
+    "set": "S2",
+    "scale": "1.40",
+    "U": "0.9800",
+    "policy": "EDF",
+    "jobs": "210",
+    "misses": "0",
+    "miss_ratio": "0.0000"
+   },
+   {
+    "set": "S1",
+    "scale": "1.45",
+    "U": "0.9450",
+    "policy": "RM",
+    "jobs": "160",
+    "misses": "0",
+    "miss_ratio": "0.0000"
+   },
+   {
+    "set": "S1",
+    "scale": "1.45",
+    "U": "0.9450",
+    "policy": "DM",
+    "jobs": "160",
+    "misses": "0",
+    "miss_ratio": "0.0000"
+   },
+   {
+    "set": "S1",
+    "scale": "1.45",
+    "U": "0.9450",
+    "policy": "EDF",
+    "jobs": "160",
+    "misses": "0",
+    "miss_ratio": "0.0000"
+   },
+   {
+    "set": "S2",
+    "scale": "1.45",
+    "U": "1.0175",
+    "policy": "RM",
+    "jobs": "210",
+    "misses": "50",
+    "miss_ratio": "0.2381"
+   },
+   {
+    "set": "S2",
+    "scale": "1.45",
+    "U": "1.0175",
+    "policy": "DM",
+    "jobs": "210",
+    "misses": "20",
+    "miss_ratio": "0.0952"
+   },
+   {
+    "set": "S2",
+    "scale": "1.45",
+    "U": "1.0175",
+    "policy": "EDF",
+    "jobs": "210",
+    "misses": "144",
+    "miss_ratio": "0.6857"
+   },
+   {
+    "set": "S1",
+    "scale": "1.50",
+    "U": "0.9750",
+    "policy": "RM",
+    "jobs": "160",
+    "misses": "0",
+    "miss_ratio": "0.0000"
+   },
+   {
+    "set": "S1",
+    "scale": "1.50",
+    "U": "0.9750",
+    "policy": "DM",
+    "jobs": "160",
+    "misses": "0",
+    "miss_ratio": "0.0000"
+   },
+   {
+    "set": "S1",
+    "scale": "1.50",
+    "U": "0.9750",
+    "policy": "EDF",
+    "jobs": "160",
+    "misses": "0",
+    "miss_ratio": "0.0000"
+   },
+   {
+    "set": "S2",
+    "scale": "1.50",
+    "U": "1.0500",
+    "policy": "RM",
+    "jobs": "210",
+    "misses": "50",
+    "miss_ratio": "0.2381"
+   },
+   {
+    "set": "S2",
+    "scale": "1.50",
+    "U": "1.0500",
+    "policy": "DM",
+    "jobs": "210",
+    "misses": "20",
+    "miss_ratio": "0.0952"
+   },
+   {
+    "set": "S2",
+    "scale": "1.50",
+    "U": "1.0500",
+    "policy": "EDF",
+    "jobs": "210",
+    "misses": "185",
+    "miss_ratio": "0.8810"
+   },
+   {
+    "set": "S1",
+    "scale": "1.55",
+    "U": "1.0100",
+    "policy": "RM",
+    "jobs": "160",
+    "misses": "20",
+    "miss_ratio": "0.1250"
+   },
+   {
+    "set": "S1",
+    "scale": "1.55",
+    "U": "1.0100",
+    "policy": "DM",
+    "jobs": "160",
+    "misses": "20",
+    "miss_ratio": "0.1250"
+   },
+   {
+    "set": "S1",
+    "scale": "1.55",
+    "U": "1.0100",
+    "policy": "EDF",
+    "jobs": "160",
+    "misses": "41",
+    "miss_ratio": "0.2562"
+   },
+   {
+    "set": "S2",
+    "scale": "1.55",
+    "U": "1.0875",
+    "policy": "RM",
+    "jobs": "210",
+    "misses": "50",
+    "miss_ratio": "0.2381"
+   },
+   {
+    "set": "S2",
+    "scale": "1.55",
+    "U": "1.0875",
+    "policy": "DM",
+    "jobs": "210",
+    "misses": "20",
+    "miss_ratio": "0.0952"
+   },
+   {
+    "set": "S2",
+    "scale": "1.55",
+    "U": "1.0875",
+    "policy": "EDF",
+    "jobs": "210",
+    "misses": "196",
+    "miss_ratio": "0.9333"
+   },
+   {
+    "set": "S1",
+    "scale": "1.60",
+    "U": "1.0400",
+    "policy": "RM",
+    "jobs": "160",
+    "misses": "20",
+    "miss_ratio": "0.1250"
+   },
+   {
+    "set": "S1",
+    "scale": "1.60",
+    "U": "1.0400",
+    "policy": "DM",
+    "jobs": "160",
+    "misses": "20",
+    "miss_ratio": "0.1250"
+   },
+   {
+    "set": "S1",
+    "scale": "1.60",
+    "U": "1.0400",
+    "policy": "EDF",
+    "jobs": "160",
+    "misses": "121",
+    "miss_ratio": "0.7562"
+   },
+   {
+    "set": "S2",
+    "scale": "1.60",
+    "U": "1.1200",
+    "policy": "RM",
+    "jobs": "210",
+    "misses": "50",
+    "miss_ratio": "0.2381"
+   },
+   {
+    "set": "S2",
+    "scale": "1.60",
+    "U": "1.1200",
+    "policy": "DM",
+    "jobs": "210",
+    "misses": "20",
+    "miss_ratio": "0.0952"
+   },
+   {
+    "set": "S2",
+    "scale": "1.60",
+    "U": "1.1200",
+    "policy": "EDF",
+    "jobs": "210",
+    "misses": "199",
+    "miss_ratio": "0.9476"
+   },
+   {
+    "set": "S1",
+    "scale": "1.65",
+    "U": "1.0750",
+    "policy": "RM",
+    "jobs": "160",
+    "misses": "20",
+    "miss_ratio": "0.1250"
+   },
+   {
+    "set": "S1",
+    "scale": "1.65",
+    "U": "1.0750",
+    "policy": "DM",
+    "jobs": "160",
+    "misses": "20",
+    "miss_ratio": "0.1250"
+   },
+   {
+    "set": "S1",
+    "scale": "1.65",
+    "U": "1.0750",
+    "policy": "EDF",
+    "jobs": "160",
+    "misses": "139",
+    "miss_ratio": "0.8688"
+   },
+   {
+    "set": "S2",
+    "scale": "1.65",
+    "U": "1.1575",
+    "policy": "RM",
+    "jobs": "210",
+    "misses": "50",
+    "miss_ratio": "0.2381"
+   },
+   {
+    "set": "S2",
+    "scale": "1.65",
+    "U": "1.1575",
+    "policy": "DM",
+    "jobs": "210",
+    "misses": "20",
+    "miss_ratio": "0.0952"
+   },
+   {
+    "set": "S2",
+    "scale": "1.65",
+    "U": "1.1575",
+    "policy": "EDF",
+    "jobs": "210",
+    "misses": "201",
+    "miss_ratio": "0.9571"
+   },
+   {
+    "set": "S1",
+    "scale": "1.70",
+    "U": "1.1050",
+    "policy": "RM",
+    "jobs": "160",
+    "misses": "20",
+    "miss_ratio": "0.1250"
+   },
+   {
+    "set": "S1",
+    "scale": "1.70",
+    "U": "1.1050",
+    "policy": "DM",
+    "jobs": "160",
+    "misses": "20",
+    "miss_ratio": "0.1250"
+   },
+   {
+    "set": "S1",
+    "scale": "1.70",
+    "U": "1.1050",
+    "policy": "EDF",
+    "jobs": "160",
+    "misses": "146",
+    "miss_ratio": "0.9125"
+   },
+   {
+    "set": "S2",
+    "scale": "1.70",
+    "U": "1.1900",
+    "policy": "RM",
+    "jobs": "210",
+    "misses": "60",
+    "miss_ratio": "0.2857"
+   },
+   {
+    "set": "S2",
+    "scale": "1.70",
+    "U": "1.1900",
+    "policy": "DM",
+    "jobs": "210",
+    "misses": "60",
+    "miss_ratio": "0.2857"
+   },
+   {
+    "set": "S2",
+    "scale": "1.70",
+    "U": "1.1900",
+    "policy": "EDF",
+    "jobs": "210",
+    "misses": "204",
+    "miss_ratio": "0.9714"
+   },
+   {
+    "set": "S1",
+    "scale": "1.75",
+    "U": "1.1400",
+    "policy": "RM",
+    "jobs": "160",
+    "misses": "20",
+    "miss_ratio": "0.1250"
+   },
+   {
+    "set": "S1",
+    "scale": "1.75",
+    "U": "1.1400",
+    "policy": "DM",
+    "jobs": "160",
+    "misses": "20",
+    "miss_ratio": "0.1250"
+   },
+   {
+    "set": "S1",
+    "scale": "1.75",
+    "U": "1.1400",
+    "policy": "EDF",
+    "jobs": "160",
+    "misses": "150",
+    "miss_ratio": "0.9375"
+   },
+   {
+    "set": "S2",
+    "scale": "1.75",
+    "U": "1.2275",
+    "policy": "RM",
+    "jobs": "210",
+    "misses": "60",
+    "miss_ratio": "0.2857"
+   },
+   {
+    "set": "S2",
+    "scale": "1.75",
+    "U": "1.2275",
+    "policy": "DM",
+    "jobs": "210",
+    "misses": "70",
+    "miss_ratio": "0.3333"
+   },
+   {
+    "set": "S2",
+    "scale": "1.75",
+    "U": "1.2275",
+    "policy": "EDF",
+    "jobs": "210",
+    "misses": "204",
+    "miss_ratio": "0.9714"
+   },
+   {
+    "set": "S1",
+    "scale": "1.80",
+    "U": "1.1700",
+    "policy": "RM",
+    "jobs": "160",
+    "misses": "20",
+    "miss_ratio": "0.1250"
+   },
+   {
+    "set": "S1",
+    "scale": "1.80",
+    "U": "1.1700",
+    "policy": "DM",
+    "jobs": "160",
+    "misses": "20",
+    "miss_ratio": "0.1250"
+   },
+   {
+    "set": "S1",
+    "scale": "1.80",
+    "U": "1.1700",
+    "policy": "EDF",
+    "jobs": "160",
+    "misses": "152",
+    "miss_ratio": "0.9500"
+   },
+   {
+    "set": "S2",
+    "scale": "1.80",
+    "U": "1.2600",
+    "policy": "RM",
+    "jobs": "210",
+    "misses": "60",
+    "miss_ratio": "0.2857"
+   },
+   {
+    "set": "S2",
+    "scale": "1.80",
+    "U": "1.2600",
+    "policy": "DM",
+    "jobs": "210",
+    "misses": "70",
+    "miss_ratio": "0.3333"
+   },
+   {
+    "set": "S2",
+    "scale": "1.80",
+    "U": "1.2600",
+    "policy": "EDF",
+    "jobs": "210",
+    "misses": "204",
+    "miss_ratio": "0.9714"
+   },
+   {
+    "set": "S1",
+    "scale": "1.85",
+    "U": "1.2050",
+    "policy": "RM",
+    "jobs": "160",
+    "misses": "20",
+    "miss_ratio": "0.1250"
+   },
+   {
+    "set": "S1",
+    "scale": "1.85",
+    "U": "1.2050",
+    "policy": "DM",
+    "jobs": "160",
+    "misses": "20",
+    "miss_ratio": "0.1250"
+   },
+   {
+    "set": "S1",
+    "scale": "1.85",
+    "U": "1.2050",
+    "policy": "EDF",
+    "jobs": "160",
+    "misses": "152",
+    "miss_ratio": "0.9500"
+   },
+   {
+    "set": "S2",
+    "scale": "1.85",
+    "U": "1.2975",
+    "policy": "RM",
+    "jobs": "210",
+    "misses": "60",
+    "miss_ratio": "0.2857"
+   },
+   {
+    "set": "S2",
+    "scale": "1.85",
+    "U": "1.2975",
+    "policy": "DM",
+    "jobs": "210",
+    "misses": "70",
+    "miss_ratio": "0.3333"
+   },
+   {
+    "set": "S2",
+    "scale": "1.85",
+    "U": "1.2975",
+    "policy": "EDF",
+    "jobs": "210",
+    "misses": "205",
+    "miss_ratio": "0.9762"
+   },
+   {
+    "set": "S1",
+    "scale": "1.90",
+    "U": "1.2350",
+    "policy": "RM",
+    "jobs": "160",
+    "misses": "20",
+    "miss_ratio": "0.1250"
+   },
+   {
+    "set": "S1",
+    "scale": "1.90",
+    "U": "1.2350",
+    "policy": "DM",
+    "jobs": "160",
+    "misses": "20",
+    "miss_ratio": "0.1250"
+   },
+   {
+    "set": "S1",
+    "scale": "1.90",
+    "U": "1.2350",
+    "policy": "EDF",
+    "jobs": "160",
+    "misses": "154",
+    "miss_ratio": "0.9625"
+   },
+   {
+    "set": "S2",
+    "scale": "1.90",
+    "U": "1.3300",
+    "policy": "RM",
+    "jobs": "210",
+    "misses": "60",
+    "miss_ratio": "0.2857"
+   },
+   {
+    "set": "S2",
+    "scale": "1.90",
+    "U": "1.3300",
+    "policy": "DM",
+    "jobs": "210",
+    "misses": "70",
+    "miss_ratio": "0.3333"
+   },
+   {
+    "set": "S2",
+    "scale": "1.90",
+    "U": "1.3300",
+    "policy": "EDF",
+    "jobs": "210",
+    "misses": "206",
+    "miss_ratio": "0.9810"
+   }
+  ],
+  "random": [
+   {
+    "U": "0.60",
+    "policy": "RM",
+    "sets": "300",
+    "schedulable": "300",
+    "ratio": "1.0000"
+   },
+   {
+    "U": "0.60",
+    "policy": "DM",
+    "sets": "300",
+    "schedulable": "300",
+    "ratio": "1.0000"
+   },
+   {
+    "U": "0.60",
+    "policy": "EDF",
+    "sets": "300",
+    "schedulable": "300",
+    "ratio": "1.0000"
+   },
+   {
+    "U": "0.65",
+    "policy": "RM",
+    "sets": "300",
+    "schedulable": "300",
+    "ratio": "1.0000"
+   },
+   {
+    "U": "0.65",
+    "policy": "DM",
+    "sets": "300",
+    "schedulable": "300",
+    "ratio": "1.0000"
+   },
+   {
+    "U": "0.65",
+    "policy": "EDF",
+    "sets": "300",
+    "schedulable": "300",
+    "ratio": "1.0000"
+   },
+   {
+    "U": "0.70",
+    "policy": "RM",
+    "sets": "300",
+    "schedulable": "300",
+    "ratio": "1.0000"
+   },
+   {
+    "U": "0.70",
+    "policy": "DM",
+    "sets": "300",
+    "schedulable": "300",
+    "ratio": "1.0000"
+   },
+   {
+    "U": "0.70",
+    "policy": "EDF",
+    "sets": "300",
+    "schedulable": "300",
+    "ratio": "1.0000"
+   },
+   {
+    "U": "0.75",
+    "policy": "RM",
+    "sets": "300",
+    "schedulable": "300",
+    "ratio": "1.0000"
+   },
+   {
+    "U": "0.75",
+    "policy": "DM",
+    "sets": "300",
+    "schedulable": "300",
+    "ratio": "1.0000"
+   },
+   {
+    "U": "0.75",
+    "policy": "EDF",
+    "sets": "300",
+    "schedulable": "300",
+    "ratio": "1.0000"
+   },
+   {
+    "U": "0.80",
+    "policy": "RM",
+    "sets": "300",
+    "schedulable": "300",
+    "ratio": "1.0000"
+   },
+   {
+    "U": "0.80",
+    "policy": "DM",
+    "sets": "300",
+    "schedulable": "300",
+    "ratio": "1.0000"
+   },
+   {
+    "U": "0.80",
+    "policy": "EDF",
+    "sets": "300",
+    "schedulable": "300",
+    "ratio": "1.0000"
+   },
+   {
+    "U": "0.85",
+    "policy": "RM",
+    "sets": "300",
+    "schedulable": "300",
+    "ratio": "1.0000"
+   },
+   {
+    "U": "0.85",
+    "policy": "DM",
+    "sets": "300",
+    "schedulable": "300",
+    "ratio": "1.0000"
+   },
+   {
+    "U": "0.85",
+    "policy": "EDF",
+    "sets": "300",
+    "schedulable": "300",
+    "ratio": "1.0000"
+   },
+   {
+    "U": "0.90",
+    "policy": "RM",
+    "sets": "300",
+    "schedulable": "296",
+    "ratio": "0.9867"
+   },
+   {
+    "U": "0.90",
+    "policy": "DM",
+    "sets": "300",
+    "schedulable": "296",
+    "ratio": "0.9867"
+   },
+   {
+    "U": "0.90",
+    "policy": "EDF",
+    "sets": "300",
+    "schedulable": "300",
+    "ratio": "1.0000"
+   },
+   {
+    "U": "0.95",
+    "policy": "RM",
+    "sets": "300",
+    "schedulable": "244",
+    "ratio": "0.8133"
+   },
+   {
+    "U": "0.95",
+    "policy": "DM",
+    "sets": "300",
+    "schedulable": "244",
+    "ratio": "0.8133"
+   },
+   {
+    "U": "0.95",
+    "policy": "EDF",
+    "sets": "300",
+    "schedulable": "300",
+    "ratio": "1.0000"
+   },
+   {
+    "U": "1.00",
+    "policy": "RM",
+    "sets": "300",
+    "schedulable": "205",
+    "ratio": "0.6833"
+   },
+   {
+    "U": "1.00",
+    "policy": "DM",
+    "sets": "300",
+    "schedulable": "205",
+    "ratio": "0.6833"
+   },
+   {
+    "U": "1.00",
+    "policy": "EDF",
+    "sets": "300",
+    "schedulable": "300",
+    "ratio": "1.0000"
+   }
+  ]
+ },
+ "m6": {
+  "alone_fixed": {
+   "TU703": {
+    "mean_ms": 49.769,
+    "min_ms": 38.584,
+    "max_ms": 66.342,
+    "runs": 5,
+    "mean_rank": 1.2,
+    "risk": 0.6666,
+    "gates": [
+     "G22"
+    ]
+   },
+   "TU702": {
+    "mean_ms": 61.7704,
+    "min_ms": 45.74,
+    "max_ms": 74.498,
+    "runs": 5,
+    "mean_rank": 1.8,
+    "risk": 0.2572,
+    "gates": [
+     "G20"
+    ]
+   },
+   "TU701": {
+    "mean_ms": 86.0724,
+    "min_ms": 78.974,
+    "max_ms": 94.806,
+    "runs": 5,
+    "mean_rank": 3,
+    "risk": 0.9059,
+    "gates": [
+     "G12"
+    ]
+   }
+  },
+  "alone_ai": {
+   "TU703": {
+    "mean_ms": 61.473400000000005,
+    "min_ms": 30.607,
+    "max_ms": 95.072,
+    "runs": 5,
+    "mean_rank": 1.8,
+    "risk": 0.6666,
+    "gates": [
+     "G22"
+    ]
+   },
+   "TU701": {
+    "mean_ms": 65.3368,
+    "min_ms": 50.826,
+    "max_ms": 74.488,
+    "runs": 5,
+    "mean_rank": 2,
+    "risk": 0.9059,
+    "gates": [
+     "G12"
+    ]
+   },
+   "TU702": {
+    "mean_ms": 69.4606,
+    "min_ms": 49.304,
+    "max_ms": 86.365,
+    "runs": 5,
+    "mean_rank": 2.2,
+    "risk": 0.2572,
+    "gates": [
+     "G20"
+    ]
+   }
+  },
+  "load_fixed": {
+   "TU703": {
+    "mean_ms": 290.328,
+    "min_ms": 277.597,
+    "max_ms": 306.672,
+    "runs": 5,
+    "mean_rank": 12.6,
+    "risk": 0.6666,
+    "gates": [
+     "G22"
+    ]
+   },
+   "TU701": {
+    "mean_ms": 330.796,
+    "min_ms": 306.622,
+    "max_ms": 348.872,
+    "runs": 5,
+    "mean_rank": 14.6,
+    "risk": 0.9059,
+    "gates": [
+     "G12"
+    ]
+   },
+   "TU702": {
+    "mean_ms": 326.7846,
+    "min_ms": 313.11,
+    "max_ms": 347.22,
+    "runs": 5,
+    "mean_rank": 14.4,
+    "risk": 0.2572,
+    "gates": [
+     "G20"
+    ]
+   },
+   "background": {
+    "mean_ms": 167.45021666666668,
+    "min_ms": 154.92066666666668,
+    "max_ms": 178.5505,
+    "runs": 5,
+    "mean_rank": null,
+    "risk": null,
+    "gates": []
+   }
+  },
+  "load_ai": {
+   "TU701": {
+    "mean_ms": 126.6314,
+    "min_ms": 122.435,
+    "max_ms": 130.124,
+    "runs": 5,
+    "mean_rank": 5,
+    "risk": 0.9059,
+    "gates": [
+     "G12"
+    ]
+   },
+   "TU703": {
+    "mean_ms": 130.7732,
+    "min_ms": 108.319,
+    "max_ms": 150.41,
+    "runs": 5,
+    "mean_rank": 5.2,
+    "risk": 0.6666,
+    "gates": [
+     "G22"
+    ]
+   },
+   "TU702": {
+    "mean_ms": 167.23420000000002,
+    "min_ms": 162.836,
+    "max_ms": 170.604,
+    "runs": 5,
+    "mean_rank": 7,
+    "risk": 0.2572,
+    "gates": [
+     "G20"
+    ]
+   },
+   "background": {
+    "mean_ms": 199.48041666666666,
+    "min_ms": 193.512,
+    "max_ms": 205.08633333333333,
+    "runs": 5,
+    "mean_rank": null,
+    "risk": null,
+    "gates": []
+   }
+  }
+ },
+ "load": {
+  "8": {
+   "events": 8,
+   "decisions": 24,
+   "mean_ms": 42.417208333333335,
+   "p50_ms": 45.03,
+   "p95_ms": 71.82939999999998,
+   "max_ms": 76.057,
+   "t3_miss": 0,
+   "t3_jobs": 24,
+   "ok": 24,
+   "total": 24
+  },
+  "13": {
+   "events": 13,
+   "decisions": 39,
+   "mean_ms": 51.05664102564103,
+   "p50_ms": 53.794,
+   "p95_ms": 80.5344,
+   "max_ms": 89.357,
+   "t3_miss": 0,
+   "t3_jobs": 39,
+   "ok": 39,
+   "total": 39
+  },
+  "23": {
+   "events": 23,
+   "decisions": 69,
+   "mean_ms": 73.43139130434783,
+   "p50_ms": 72.616,
+   "p95_ms": 122.98939999999996,
+   "max_ms": 128.857,
+   "t3_miss": 0,
+   "t3_jobs": 69,
+   "ok": 69,
+   "total": 69
+  },
+  "43": {
+   "events": 43,
+   "decisions": 129,
+   "mean_ms": 130.6768527131783,
+   "p50_ms": 129.601,
+   "p95_ms": 228.6944,
+   "max_ms": 243.121,
+   "t3_miss": 22,
+   "t3_jobs": 129,
+   "ok": 129,
+   "total": 129
+  }
+ },
+ "scenario_reference": {
+  "decisions": [
+   {
+    "event_id": "S-000001",
+    "flight": "TU701",
+    "action": "KEEP",
+    "gate": "G12",
+    "status": "OK",
+    "used_ai": "1",
+    "risk": "0.3636",
+    "ai_ms": "19.033",
+    "e2e_ms": "20.474"
+   },
+   {
+    "event_id": "S-000002",
+    "flight": "TU701",
+    "action": "REASSIGN",
+    "gate": "G18",
+    "status": "OK",
+    "used_ai": "1",
+    "risk": "0.3636",
+    "ai_ms": "12.572",
+    "e2e_ms": "13.701"
+   },
+   {
+    "event_id": "S-000003",
+    "flight": "TU701",
+    "action": "KEEP",
+    "gate": "G18",
+    "status": "OK",
+    "used_ai": "1",
+    "risk": "0.8716",
+    "ai_ms": "15.219",
+    "e2e_ms": "16.646"
+   }
+  ],
+  "node_a": [
+   {
+    "task": "T0 acquisition evenement",
+    "deadline_ms": "0.0",
+    "count": "3",
+    "misses": "0",
+    "mean_us": "50.2",
+    "p50_us": "24.8",
+    "p99_us": "106.6",
+    "max_us": "106.6"
+   },
+   {
+    "task": "T1 surveillance vols",
+    "deadline_ms": "100.0",
+    "count": "31",
+    "misses": "0",
+    "mean_us": "153.4",
+    "p50_us": "122.6",
+    "p99_us": "263.1",
+    "max_us": "263.1"
+   },
+   {
+    "task": "T2 surveillance portes/files",
+    "deadline_ms": "500.0",
+    "count": "7",
+    "misses": "0",
+    "mean_us": "125.5",
+    "p50_us": "115.2",
+    "p99_us": "207.1",
+    "max_us": "207.1"
+   },
+   {
+    "task": "Reservation (section critique)",
+    "deadline_ms": "0.0",
+    "count": "3",
+    "misses": "0",
+    "mean_us": "4.9",
+    "p50_us": "4.7",
+    "p99_us": "6.0",
+    "max_us": "6.0"
+   },
+   {
+    "task": "Evenement -> decision (bout en bout)",
+    "deadline_ms": "0.0",
+    "count": "3",
+    "misses": "0",
+    "mean_us": "16940.3",
+    "p50_us": "16646.0",
+    "p99_us": "20474.0",
+    "max_us": "20474.0"
+   }
+  ],
+  "node_c": [
+   {
+    "task": "T3 prediction IA",
+    "deadline_ms": "200.0",
+    "count": "3",
+    "misses": "0",
+    "mean_us": "15840.5",
+    "p50_us": "15503.5",
+    "p99_us": "19222.6",
+    "max_us": "19222.6"
+   },
+   {
+    "task": "T4 decision + reservation",
+    "deadline_ms": "100.0",
+    "count": "3",
+    "misses": "0",
+    "mean_us": "437.0",
+    "p50_us": "428.1",
+    "p99_us": "519.5",
+    "max_us": "519.5"
+   },
+   {
+    "task": "Aller-retour Node C <-> Node B",
+    "deadline_ms": "0.0",
+    "count": "3",
+    "misses": "0",
+    "mean_us": "15613.8",
+    "p50_us": "15223.9",
+    "p99_us": "19038.7",
+    "max_us": "19038.7"
+   },
+   {
+    "task": "Attente file T4",
+    "deadline_ms": "0.0",
+    "count": "3",
+    "misses": "0",
+    "mean_us": "87.7",
+    "p50_us": "66.9",
+    "p99_us": "154.0",
+    "max_us": "154.0"
+   },
+   {
+    "task": "fallbacks",
+    "deadline_ms": "0",
+    "count": "0",
+    "misses": "0",
+    "mean_us": "0",
+    "p50_us": "0",
+    "p99_us": "0",
+    "max_us": "0"
+   }
+  ],
+  "jobs": [
+   {
+    "req_id": "A-000001",
+    "flight": "TU701",
+    "reason": "flight delayed",
+    "action": "KEEP",
+    "used_ai": "1",
+    "risk": "0.3636",
+    "ai_ms": "19.033",
+    "queue_wait_ms": "0.154",
+    "t4_response_ms": "0.519",
+    "node_c_total_ms": "19.752",
+    "status": "OK",
+    "gate": "G12"
+   },
+   {
+    "req_id": "A-000002",
+    "flight": "TU701",
+    "reason": "gate unavailable",
+    "action": "REASSIGN",
+    "used_ai": "1",
+    "risk": "0.3636",
+    "ai_ms": "12.572",
+    "queue_wait_ms": "0.067",
+    "t4_response_ms": "0.428",
+    "node_c_total_ms": "13.260",
+    "status": "OK",
+    "gate": "G18"
+   },
+   {
+    "req_id": "A-000003",
+    "flight": "TU701",
+    "reason": "security queue",
+    "action": "KEEP",
+    "used_ai": "1",
+    "risk": "0.8716",
+    "ai_ms": "15.219",
+    "queue_wait_ms": "0.042",
+    "t4_response_ms": "0.363",
+    "node_c_total_ms": "15.874",
+    "status": "OK",
+    "gate": "G18"
+   }
+  ]
+ },
+ "scenario_professor": {
+  "decisions": [
+   {
+    "event_id": "S-000001",
+    "flight": "TU701",
+    "action": "KEEP",
+    "gate": "G12",
+    "status": "OK",
+    "used_ai": "1",
+    "risk": "0.6720",
+    "ai_ms": "19.530",
+    "e2e_ms": "21.016"
+   },
+   {
+    "event_id": "S-000002",
+    "flight": "TU701",
+    "action": "REASSIGN",
+    "gate": "G18",
+    "status": "OK",
+    "used_ai": "1",
+    "risk": "0.6720",
+    "ai_ms": "21.794",
+    "e2e_ms": "22.990"
+   },
+   {
+    "event_id": "S-000003",
+    "flight": "TU701",
+    "action": "KEEP",
+    "gate": "G18",
+    "status": "OK",
+    "used_ai": "1",
+    "risk": "0.9840",
+    "ai_ms": "6.371",
+    "e2e_ms": "6.683"
+   }
+  ],
+  "node_a": [
+   {
+    "task": "T0 acquisition evenement",
+    "deadline_ms": "0.0",
+    "count": "3",
+    "misses": "0",
+    "mean_us": "25.0",
+    "p50_us": "26.4",
+    "p99_us": "31.8",
+    "max_us": "31.8"
+   },
+   {
+    "task": "T1 surveillance vols",
+    "deadline_ms": "100.0",
+    "count": "31",
+    "misses": "0",
+    "mean_us": "100.7",
+    "p50_us": "88.9",
+    "p99_us": "196.8",
+    "max_us": "196.8"
+   },
+   {
+    "task": "T2 surveillance portes/files",
+    "deadline_ms": "500.0",
+    "count": "7",
+    "misses": "0",
+    "mean_us": "134.2",
+    "p50_us": "120.9",
+    "p99_us": "239.2",
+    "max_us": "239.2"
+   },
+   {
+    "task": "Reservation (section critique)",
+    "deadline_ms": "0.0",
+    "count": "3",
+    "misses": "0",
+    "mean_us": "7.5",
+    "p50_us": "5.7",
+    "p99_us": "11.5",
+    "max_us": "11.5"
+   },
+   {
+    "task": "Evenement -> decision (bout en bout)",
+    "deadline_ms": "0.0",
+    "count": "3",
+    "misses": "0",
+    "mean_us": "16896.3",
+    "p50_us": "21016.0",
+    "p99_us": "22990.0",
+    "max_us": "22990.0"
+   }
+  ],
+  "node_c": [
+   {
+    "task": "T3 prediction IA",
+    "deadline_ms": "200.0",
+    "count": "3",
+    "misses": "0",
+    "mean_us": "16102.0",
+    "p50_us": "19765.2",
+    "p99_us": "22100.6",
+    "max_us": "22100.6"
+   },
+   {
+    "task": "T4 decision + reservation",
+    "deadline_ms": "100.0",
+    "count": "3",
+    "misses": "0",
+    "mean_us": "256.4",
+    "p50_us": "280.0",
+    "p99_us": "362.4",
+    "max_us": "362.4"
+   },
+   {
+    "task": "Aller-retour Node C <-> Node B",
+    "deadline_ms": "0.0",
+    "count": "3",
+    "misses": "0",
+    "mean_us": "15907.4",
+    "p50_us": "19537.5",
+    "p99_us": "21803.0",
+    "max_us": "21803.0"
+   },
+   {
+    "task": "Attente file T4",
+    "deadline_ms": "0.0",
+    "count": "3",
+    "misses": "0",
+    "mean_us": "101.4",
+    "p50_us": "145.0",
+    "p99_us": "145.2",
+    "max_us": "145.2"
+   },
+   {
+    "task": "fallbacks",
+    "deadline_ms": "0",
+    "count": "0",
+    "misses": "0",
+    "mean_us": "0",
+    "p50_us": "0",
+    "p99_us": "0",
+    "max_us": "0"
+   }
+  ],
+  "jobs": [
+   {
+    "req_id": "A-000001",
+    "flight": "TU701",
+    "reason": "flight delayed",
+    "action": "KEEP",
+    "used_ai": "1",
+    "risk": "0.6720",
+    "ai_ms": "19.530",
+    "queue_wait_ms": "0.145",
+    "t4_response_ms": "0.280",
+    "node_c_total_ms": "20.051",
+    "status": "OK",
+    "gate": "G12"
+   },
+   {
+    "req_id": "A-000002",
+    "flight": "TU701",
+    "reason": "gate unavailable",
+    "action": "REASSIGN",
+    "used_ai": "1",
+    "risk": "0.6720",
+    "ai_ms": "21.794",
+    "queue_wait_ms": "0.145",
+    "t4_response_ms": "0.362",
+    "node_c_total_ms": "22.474",
+    "status": "OK",
+    "gate": "G18"
+   },
+   {
+    "req_id": "A-000003",
+    "flight": "TU701",
+    "reason": "security queue",
+    "action": "KEEP",
+    "used_ai": "1",
+    "risk": "0.9840",
+    "ai_ms": "6.371",
+    "queue_wait_ms": "0.014",
+    "t4_response_ms": "0.127",
+    "node_c_total_ms": "6.576",
+    "status": "OK",
+    "gate": "G18"
+   }
+  ]
+ },
+ "scenario_professor_noai": {
+  "decisions": [
+   {
+    "event_id": "S-000001",
+    "flight": "TU701",
+    "action": "KEEP",
+    "gate": "G12",
+    "status": "OK",
+    "used_ai": "0",
+    "risk": "-1.0000",
+    "ai_ms": "0.286",
+    "e2e_ms": "2.090"
+   },
+   {
+    "event_id": "S-000002",
+    "flight": "TU701",
+    "action": "REASSIGN",
+    "gate": "G15",
+    "status": "OK",
+    "used_ai": "0",
+    "risk": "-1.0000",
+    "ai_ms": "0.121",
+    "e2e_ms": "0.864"
+   },
+   {
+    "event_id": "S-000003",
+    "flight": "TU701",
+    "action": "KEEP",
+    "gate": "G15",
+    "status": "OK",
+    "used_ai": "0",
+    "risk": "-1.0000",
+    "ai_ms": "0.058",
+    "e2e_ms": "0.415"
+   }
+  ],
+  "node_a": [
+   {
+    "task": "T0 acquisition evenement",
+    "deadline_ms": "0.0",
+    "count": "3",
+    "misses": "0",
+    "mean_us": "18.3",
+    "p50_us": "18.8",
+    "p99_us": "26.8",
+    "max_us": "26.8"
+   },
+   {
+    "task": "T1 surveillance vols",
+    "deadline_ms": "100.0",
+    "count": "31",
+    "misses": "0",
+    "mean_us": "111.0",
+    "p50_us": "102.9",
+    "p99_us": "207.4",
+    "max_us": "207.4"
+   },
+   {
+    "task": "T2 surveillance portes/files",
+    "deadline_ms": "500.0",
+    "count": "7",
+    "misses": "0",
+    "mean_us": "109.3",
+    "p50_us": "80.6",
+    "p99_us": "196.0",
+    "max_us": "196.0"
+   },
+   {
+    "task": "Reservation (section critique)",
+    "deadline_ms": "0.0",
+    "count": "3",
+    "misses": "0",
+    "mean_us": "23.6",
+    "p50_us": "16.6",
+    "p99_us": "42.0",
+    "max_us": "42.0"
+   },
+   {
+    "task": "Evenement -> decision (bout en bout)",
+    "deadline_ms": "0.0",
+    "count": "3",
+    "misses": "0",
+    "mean_us": "1123.0",
+    "p50_us": "864.0",
+    "p99_us": "2090.0",
+    "max_us": "2090.0"
+   }
+  ],
+  "node_c": [
+   {
+    "task": "T3 prediction IA",
+    "deadline_ms": "200.0",
+    "count": "3",
+    "misses": "0",
+    "mean_us": "335.1",
+    "p50_us": "323.2",
+    "p99_us": "573.3",
+    "max_us": "573.3"
+   },
+   {
+    "task": "T4 decision + reservation",
+    "deadline_ms": "100.0",
+    "count": "3",
+    "misses": "0",
+    "mean_us": "499.4",
+    "p50_us": "346.8",
+    "p99_us": "992.7",
+    "max_us": "992.7"
+   },
+   {
+    "task": "Aller-retour Node C <-> Node B",
+    "deadline_ms": "0.0",
+    "count": "0",
+    "misses": "0",
+    "mean_us": "0.0",
+    "p50_us": "0.0",
+    "p99_us": "0.0",
+    "max_us": "0.0"
+   },
+   {
+    "task": "Attente file T4",
+    "deadline_ms": "0.0",
+    "count": "3",
+    "misses": "0",
+    "mean_us": "111.1",
+    "p50_us": "65.0",
+    "p99_us": "254.5",
+    "max_us": "254.5"
+   },
+   {
+    "task": "fallbacks",
+    "deadline_ms": "0",
+    "count": "3",
+    "misses": "0",
+    "mean_us": "0",
+    "p50_us": "0",
+    "p99_us": "0",
+    "max_us": "0"
+   }
+  ],
+  "jobs": [
+   {
+    "req_id": "A-000001",
+    "flight": "TU701",
+    "reason": "flight delayed",
+    "action": "KEEP",
+    "used_ai": "0",
+    "risk": "-1.0000",
+    "ai_ms": "0.286",
+    "queue_wait_ms": "0.255",
+    "t4_response_ms": "0.993",
+    "node_c_total_ms": "1.659",
+    "status": "OK",
+    "gate": "G12"
+   },
+   {
+    "req_id": "A-000002",
+    "flight": "TU701",
+    "reason": "gate unavailable",
+    "action": "REASSIGN",
+    "used_ai": "0",
+    "risk": "-1.0000",
+    "ai_ms": "0.121",
+    "queue_wait_ms": "0.065",
+    "t4_response_ms": "0.347",
+    "node_c_total_ms": "0.688",
+    "status": "OK",
+    "gate": "G15"
+   },
+   {
+    "req_id": "A-000003",
+    "flight": "TU701",
+    "reason": "security queue",
+    "action": "KEEP",
+    "used_ai": "0",
+    "risk": "-1.0000",
+    "ai_ms": "0.058",
+    "queue_wait_ms": "0.014",
+    "t4_response_ms": "0.159",
+    "node_c_total_ms": "0.279",
+    "status": "OK",
+    "gate": "G15"
+   }
+  ]
+ },
+ "scenario_professor_slowai": {
+  "decisions": [
+   {
+    "event_id": "S-000001",
+    "flight": "TU701",
+    "action": "KEEP",
+    "gate": "G12",
+    "status": "OK",
+    "used_ai": "0",
+    "risk": "-1.0000",
+    "ai_ms": "149.445",
+    "e2e_ms": "150.148"
+   },
+   {
+    "event_id": "S-000002",
+    "flight": "TU701",
+    "action": "REASSIGN",
+    "gate": "G15",
+    "status": "OK",
+    "used_ai": "0",
+    "risk": "-1.0000",
+    "ai_ms": "149.403",
+    "e2e_ms": "149.788"
+   },
+   {
+    "event_id": "S-000003",
+    "flight": "TU701",
+    "action": "KEEP",
+    "gate": "G15",
+    "status": "OK",
+    "used_ai": "0",
+    "risk": "-1.0000",
+    "ai_ms": "149.492",
+    "e2e_ms": "150.566"
+   }
+  ],
+  "node_a": [
+   {
+    "task": "T0 acquisition evenement",
+    "deadline_ms": "0.0",
+    "count": "3",
+    "misses": "0",
+    "mean_us": "25.5",
+    "p50_us": "11.8",
+    "p99_us": "59.5",
+    "max_us": "59.5"
+   },
+   {
+    "task": "T1 surveillance vols",
+    "deadline_ms": "100.0",
+    "count": "42",
+    "misses": "0",
+    "mean_us": "146.0",
+    "p50_us": "153.8",
+    "p99_us": "278.0",
+    "max_us": "278.0"
+   },
+   {
+    "task": "T2 surveillance portes/files",
+    "deadline_ms": "500.0",
+    "count": "9",
+    "misses": "0",
+    "mean_us": "95.7",
+    "p50_us": "86.5",
+    "p99_us": "198.3",
+    "max_us": "198.3"
+   },
+   {
+    "task": "Reservation (section critique)",
+    "deadline_ms": "0.0",
+    "count": "3",
+    "misses": "0",
+    "mean_us": "11.6",
+    "p50_us": "8.6",
+    "p99_us": "18.9",
+    "max_us": "18.9"
+   },
+   {
+    "task": "Evenement -> decision (bout en bout)",
+    "deadline_ms": "0.0",
+    "count": "3",
+    "misses": "0",
+    "mean_us": "150167.3",
+    "p50_us": "150148.0",
+    "p99_us": "150566.0",
+    "max_us": "150566.0"
+   }
+  ],
+  "node_c": [
+   {
+    "task": "T3 prediction IA",
+    "deadline_ms": "200.0",
+    "count": "3",
+    "misses": "0",
+    "mean_us": "149562.4",
+    "p50_us": "149579.3",
+    "p99_us": "149645.3",
+    "max_us": "149645.3"
+   },
+   {
+    "task": "T4 decision + reservation",
+    "deadline_ms": "100.0",
+    "count": "3",
+    "misses": "0",
+    "mean_us": "389.5",
+    "p50_us": "161.8",
+    "p99_us": "853.2",
+    "max_us": "853.2"
+   },
+   {
+    "task": "Aller-retour Node C <-> Node B",
+    "deadline_ms": "0.0",
+    "count": "0",
+    "misses": "0",
+    "mean_us": "0.0",
+    "p50_us": "0.0",
+    "p99_us": "0.0",
+    "max_us": "0.0"
+   },
+   {
+    "task": "Attente file T4",
+    "deadline_ms": "0.0",
+    "count": "3",
+    "misses": "0",
+    "mean_us": "64.2",
+    "p50_us": "27.9",
+    "p99_us": "148.5",
+    "max_us": "148.5"
+   },
+   {
+    "task": "fallbacks",
+    "deadline_ms": "0",
+    "count": "3",
+    "misses": "0",
+    "mean_us": "0",
+    "p50_us": "0",
+    "p99_us": "0",
+    "max_us": "0"
+   }
+  ],
+  "jobs": [
+   {
+    "req_id": "A-000001",
+    "flight": "TU701",
+    "reason": "flight delayed",
+    "action": "KEEP",
+    "used_ai": "0",
+    "risk": "-1.0000",
+    "ai_ms": "149.445",
+    "queue_wait_ms": "0.016",
+    "t4_response_ms": "0.154",
+    "node_c_total_ms": "149.740",
+    "status": "OK",
+    "gate": "G12"
+   },
+   {
+    "req_id": "A-000002",
+    "flight": "TU701",
+    "reason": "gate unavailable",
+    "action": "REASSIGN",
+    "used_ai": "0",
+    "risk": "-1.0000",
+    "ai_ms": "149.403",
+    "queue_wait_ms": "0.028",
+    "t4_response_ms": "0.162",
+    "node_c_total_ms": "149.632",
+    "status": "OK",
+    "gate": "G15"
+   },
+   {
+    "req_id": "A-000003",
+    "flight": "TU701",
+    "reason": "security queue",
+    "action": "KEEP",
+    "used_ai": "0",
+    "risk": "-1.0000",
+    "ai_ms": "149.492",
+    "queue_wait_ms": "0.148",
+    "t4_response_ms": "0.853",
+    "node_c_total_ms": "150.553",
+    "status": "OK",
+    "gate": "G15"
+   }
+  ]
+ },
+ "m3": {
+  "alone": {
+   "node_a": [
+    {
+     "task": "T0 acquisition evenement",
+     "deadline_ms": "0.0",
+     "count": "23",
+     "misses": "0",
+     "mean_us": "13.8",
+     "p50_us": "4.9",
+     "p99_us": "156.4",
+     "max_us": "156.4"
+    },
+    {
+     "task": "T1 surveillance vols",
+     "deadline_ms": "100.0",
+     "count": "212",
+     "misses": "0",
+     "mean_us": "146.7",
+     "p50_us": "110.3",
+     "p99_us": "673.1",
+     "max_us": "776.2"
+    },
+    {
+     "task": "T2 surveillance portes/files",
+     "deadline_ms": "500.0",
+     "count": "43",
+     "misses": "0",
+     "mean_us": "80.7",
+     "p50_us": "80.5",
+     "p99_us": "149.3",
+     "max_us": "149.3"
+    },
+    {
+     "task": "Reservation (section critique)",
+     "deadline_ms": "0.0",
+     "count": "23",
+     "misses": "0",
+     "mean_us": "4.8",
+     "p50_us": "4.7",
+     "p99_us": "6.3",
+     "max_us": "6.3"
+    },
+    {
+     "task": "Evenement -> decision (bout en bout)",
+     "deadline_ms": "0.0",
+     "count": "23",
+     "misses": "0",
+     "mean_us": "62479.2",
+     "p50_us": "62395.0",
+     "p99_us": "109339.0",
+     "max_us": "109339.0"
+    }
+   ],
+   "node_c": [
+    {
+     "task": "T3 prediction IA",
+     "deadline_ms": "200.0",
+     "count": "23",
+     "misses": "0",
+     "mean_us": "57924.8",
+     "p50_us": "58086.9",
+     "p99_us": "104383.6",
+     "max_us": "104383.6"
+    },
+    {
+     "task": "T4 decision + reservation",
+     "deadline_ms": "100.0",
+     "count": "23",
+     "misses": "0",
+     "mean_us": "354.6",
+     "p50_us": "42.0",
+     "p99_us": "4298.1",
+     "max_us": "4298.1"
+    },
+    {
+     "task": "Aller-retour Node C <-> Node B",
+     "deadline_ms": "0.0",
+     "count": "23",
+     "misses": "0",
+     "mean_us": "10353.0",
+     "p50_us": "9014.8",
+     "p99_us": "22156.2",
+     "max_us": "22156.2"
+    },
+    {
+     "task": "Attente file T4",
+     "deadline_ms": "0.0",
+     "count": "23",
+     "misses": "0",
+     "mean_us": "192.6",
+     "p50_us": "5.8",
+     "p99_us": "2907.9",
+     "max_us": "2907.9"
+    },
+    {
+     "task": "fallbacks",
+     "deadline_ms": "0",
+     "count": "0",
+     "misses": "0",
+     "mean_us": "0",
+     "p50_us": "0",
+     "p99_us": "0",
+     "max_us": "0"
+    }
+   ]
+  },
+  "cpu_hogs": {
+   "node_a": [
+    {
+     "task": "T0 acquisition evenement",
+     "deadline_ms": "0.0",
+     "count": "23",
+     "misses": "0",
+     "mean_us": "1.6",
+     "p50_us": "0.6",
+     "p99_us": "18.3",
+     "max_us": "18.3"
+    },
+    {
+     "task": "T1 surveillance vols",
+     "deadline_ms": "100.0",
+     "count": "212",
+     "misses": "0",
+     "mean_us": "189.9",
+     "p50_us": "53.9",
+     "p99_us": "2798.2",
+     "max_us": "4751.9"
+    },
+    {
+     "task": "T2 surveillance portes/files",
+     "deadline_ms": "500.0",
+     "count": "43",
+     "misses": "0",
+     "mean_us": "198.4",
+     "p50_us": "45.8",
+     "p99_us": "2859.0",
+     "max_us": "2859.0"
+    },
+    {
+     "task": "Reservation (section critique)",
+     "deadline_ms": "0.0",
+     "count": "23",
+     "misses": "0",
+     "mean_us": "4.9",
+     "p50_us": "4.8",
+     "p99_us": "8.2",
+     "max_us": "8.2"
+    },
+    {
+     "task": "Evenement -> decision (bout en bout)",
+     "deadline_ms": "0.0",
+     "count": "23",
+     "misses": "0",
+     "mean_us": "162570.2",
+     "p50_us": "171346.0",
+     "p99_us": "307047.0",
+     "max_us": "307047.0"
+    }
+   ],
+   "node_c": [
+    {
+     "task": "T3 prediction IA",
+     "deadline_ms": "200.0",
+     "count": "23",
+     "misses": "8",
+     "mean_us": "155210.3",
+     "p50_us": "164313.3",
+     "p99_us": "300080.9",
+     "max_us": "300080.9"
+    },
+    {
+     "task": "T4 decision + reservation",
+     "deadline_ms": "100.0",
+     "count": "23",
+     "misses": "0",
+     "mean_us": "797.5",
+     "p50_us": "55.2",
+     "p99_us": "8645.3",
+     "max_us": "8645.3"
+    },
+    {
+     "task": "Aller-retour Node C <-> Node B",
+     "deadline_ms": "0.0",
+     "count": "23",
+     "misses": "0",
+     "mean_us": "27585.5",
+     "p50_us": "26037.3",
+     "p99_us": "44506.0",
+     "max_us": "44506.0"
+    },
+    {
+     "task": "Attente file T4",
+     "deadline_ms": "0.0",
+     "count": "23",
+     "misses": "0",
+     "mean_us": "636.4",
+     "p50_us": "20.3",
+     "p99_us": "8622.2",
+     "max_us": "8622.2"
+    },
+    {
+     "task": "fallbacks",
+     "deadline_ms": "0",
+     "count": "0",
+     "misses": "0",
+     "mean_us": "0",
+     "p50_us": "0",
+     "p99_us": "0",
+     "max_us": "0"
+    }
+   ]
+  }
+ },
+ "net": [
+  {
+   "target": "NodeA-C",
+   "mode": "sequential",
+   "n": "1000",
+   "mean_us": "42.1",
+   "p50_us": "32.3",
+   "p99_us": "232.5",
+   "max_us": "611.8",
+   "throughput_msg_s": "23249"
+  },
+  {
+   "target": "NodeB-Python",
+   "mode": "sequential",
+   "n": "1000",
+   "mean_us": "19.1",
+   "p50_us": "11.8",
+   "p99_us": "87.7",
+   "max_us": "653.2",
+   "throughput_msg_s": "51738"
+  },
+  {
+   "target": "NodeA-C",
+   "mode": "burst",
+   "n": "10",
+   "mean_us": "183.4",
+   "p50_us": "183.8",
+   "p99_us": "202.3",
+   "max_us": "202.3",
+   "throughput_msg_s": "48967"
+  },
+  {
+   "target": "NodeA-C",
+   "mode": "burst",
+   "n": "100",
+   "mean_us": "280.4",
+   "p50_us": "273.8",
+   "p99_us": "387.0",
+   "max_us": "396.9",
+   "throughput_msg_s": "150467"
+  },
+  {
+   "target": "NodeA-C",
+   "mode": "burst",
+   "n": "1000",
+   "mean_us": "2394.2",
+   "p50_us": "2399.7",
+   "p99_us": "4427.4",
+   "max_us": "4488.5",
+   "throughput_msg_s": "208520"
+  },
+  {
+   "target": "NodeA-C",
+   "mode": "burst",
+   "n": "5000",
+   "mean_us": "7250.6",
+   "p50_us": "6025.4",
+   "p99_us": "15918.6",
+   "max_us": "16164.1",
+   "throughput_msg_s": "275837"
+  },
+  {
+   "target": "NodeB-Python",
+   "mode": "burst",
+   "n": "10",
+   "mean_us": "314.2",
+   "p50_us": "318.9",
+   "p99_us": "371.3",
+   "max_us": "371.3",
+   "throughput_msg_s": "24114"
+  },
+  {
+   "target": "NodeB-Python",
+   "mode": "burst",
+   "n": "100",
+   "mean_us": "981.2",
+   "p50_us": "977.9",
+   "p99_us": "1662.9",
+   "max_us": "1677.9",
+   "throughput_msg_s": "53952"
+  },
+  {
+   "target": "NodeB-Python",
+   "mode": "burst",
+   "n": "1000",
+   "mean_us": "11004.2",
+   "p50_us": "2658.1",
+   "p99_us": "42499.9",
+   "max_us": "42510.7",
+   "throughput_msg_s": "22208"
+  },
+  {
+   "target": "NodeB-Python",
+   "mode": "burst",
+   "n": "5000",
+   "mean_us": "16688.7",
+   "p50_us": "12760.2",
+   "p99_us": "53813.6",
+   "max_us": "53892.7",
+   "throughput_msg_s": "70479"
+  }
+ ],
+ "ai": {
+  "rows": 8000,
+  "seed": 42,
+  "occupancy": {
+   "train": 6400,
+   "test": 1600,
+   "random_forest": {
+    "mae": 3.455581306452927,
+    "rmse": 4.374379039162767,
+    "r2": 0.9242640153444773
+   },
+   "linear_regression": {
+    "mae": 4.188238354913773,
+    "rmse": 5.1894931489751,
+    "r2": 0.8934092941199214
+   },
+   "fixed_turnaround": {
+    "mae": 13.5601875,
+    "rmse": 15.309959789300558,
+    "r2": 0.07227864747080626
+   },
+   "cv_mae_mean": 3.4479251725208693,
+   "cv_mae_std": 0.06144664949037022,
+   "feature_importance": {
+    "aircraft_wide": 0.3988123824576146,
+    "passengers": 0.4183696212114126,
+    "arrival_delay_min": 0.01575904340982826,
+    "hour": 0.028573847848964953,
+    "is_international": 0.034842121528169026,
+    "security_queue": 0.03225681985086081,
+    "ground_crews": 0.04616164840269485,
+    "weather": 0.025224515290455
+   },
+   "latency_ms_single": {
+    "mean": 1.7773752400034937,
+    "p50": 1.7602740001620987,
+    "p99": 1.9924715099932655,
+    "max": 3.724890000285086
+   },
+   "latency_ms_batch3": {
+    "mean": 1.757680943331555,
+    "p50": 1.7449595000016416,
+    "p99": 1.9676760101492619,
+    "max": 2.020680999976321
+   },
+   "confidence": {
+    "mean": 0.7762874608205698,
+    "p10": 0.6926447399677447,
+    "share_ge_0_60": 0.994375,
+    "mae_conf_ge_0_60": 3.4591597503803673,
+    "mae_conf_lt_0_60": 2.822991941057641
+   }
+  },
+  "risk": {
+   "train": 6400,
+   "test": 1600,
+   "positive_rate": 0.321875,
+   "selected": "logistic_regression",
+   "random_forest": {
+    "accuracy": 0.934375,
+    "precision": 0.8713768115942029,
+    "recall": 0.9339805825242719,
+    "f1": 0.901593252108716,
+    "roc_auc": 0.985325041385173
+   },
+   "logistic_regression": {
+    "accuracy": 0.951875,
+    "precision": 0.9294117647058824,
+    "recall": 0.920388349514563,
+    "f1": 0.9248780487804878,
+    "roc_auc": 0.9912111314929981
+   },
+   "confusion_matrix": [
+    [
+     1049,
+     36
+    ],
+    [
+     41,
+     474
+    ]
+   ],
+   "latency_ms_single": {
+    "mean": 0.42005848002039176,
+    "p50": 0.41738200002328085,
+    "p99": 0.5022504098315039,
+    "max": 1.4660339998044947
+   },
+   "latency_ms_single_rf": {
+    "mean": 1.7480168333243757,
+    "p50": 1.731501499989463,
+    "p99": 1.9288648697556705,
+    "max": 2.098424999985582
+   },
+   "scenario": {
+    "TU701_reference (delay 20, queue 120)": 0.8716410363653119,
+    "TU701_professor (delay 25, queue 150)": 0.9840271472479646,
+    "TU701_m6 (delay 25, queue 90)": 0.9058765070928563,
+    "TU702_m6 (delay 5, queue 90)": 0.25718979995367725,
+    "TU703_m6 (delay 10, queue 90)": 0.6665892035505957
+   }
+  }
+ },
+ "environment": [
+  "Linux 7.1.5-arch1-2 x86_64",
+  "16",
+  "gcc (GCC) 16.1.1 20260728",
+  "Python 3.13.14"
+ ]
+}

@@ -1,0 +1,6 @@
+task,deadline_ms,count,misses,mean_us,p50_us,p99_us,max_us
+T3 prediction IA,200.0,43,8,133954.8,131467.6,240042.4,240042.4
+T4 decision + reservation,100.0,43,0,180.4,140.9,489.1,489.1
+Aller-retour Node C <-> Node B,0.0,43,0,11795.7,9595.9,47838.9,47838.9
+Attente file T4,0.0,43,0,56.6,29.4,158.3,158.3
+fallbacks,0,0,0,0,0,0,0

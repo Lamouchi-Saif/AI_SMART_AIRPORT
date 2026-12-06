@@ -1,0 +1,4 @@
+req_id,flight,reason,action,used_ai,risk,ai_ms,queue_wait_ms,t4_response_ms,node_c_total_ms,status,gate
+A-000001,TU701,flight delayed,KEEP,0,-1.0000,149.445,0.016,0.154,149.740,OK,G12
+A-000002,TU701,gate unavailable,REASSIGN,0,-1.0000,149.403,0.028,0.162,149.632,OK,G15
+A-000003,TU701,security queue,KEEP,0,-1.0000,149.492,0.148,0.853,150.553,OK,G15

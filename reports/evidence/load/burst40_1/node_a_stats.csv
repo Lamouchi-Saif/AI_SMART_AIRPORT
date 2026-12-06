@@ -1,0 +1,6 @@
+task,deadline_ms,count,misses,mean_us,p50_us,p99_us,max_us
+T0 acquisition evenement,0.0,43,0,10.7,5.4,137.9,137.9
+T1 surveillance vols,100.0,42,0,149.6,117.5,306.8,306.8
+T2 surveillance portes/files,500.0,9,0,139.4,122.6,277.0,277.0
+Reservation (section critique),0.0,43,0,8.1,7.3,23.1,23.1
+Evenement -> decision (bout en bout),0.0,43,0,135776.5,133113.0,243121.0,243121.0

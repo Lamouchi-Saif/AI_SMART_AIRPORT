@@ -1,0 +1,252 @@
+set,policy,start_ms,end_ms,task
+S1,RM,0.0,5.0,T1 Evenements critiques
+S1,RM,5.0,15.0,T2 Files passagers
+S1,RM,15.0,20.0,T3 Analyse IA
+S1,RM,20.0,25.0,T1 Evenements critiques
+S1,RM,25.0,40.0,T3 Analyse IA
+S1,RM,40.0,45.0,T1 Evenements critiques
+S1,RM,45.0,50.0,idle
+S1,RM,50.0,60.0,T2 Files passagers
+S1,RM,60.0,65.0,T1 Evenements critiques
+S1,RM,65.0,80.0,idle
+S1,RM,80.0,85.0,T1 Evenements critiques
+S1,RM,85.0,100.0,idle
+S1,RM,100.0,105.0,T1 Evenements critiques
+S1,RM,105.0,115.0,T2 Files passagers
+S1,RM,115.0,120.0,T3 Analyse IA
+S1,RM,120.0,125.0,T1 Evenements critiques
+S1,RM,125.0,140.0,T3 Analyse IA
+S1,RM,140.0,145.0,T1 Evenements critiques
+S1,RM,145.0,150.0,idle
+S1,RM,150.0,160.0,T2 Files passagers
+S1,RM,160.0,165.0,T1 Evenements critiques
+S1,RM,165.0,180.0,idle
+S1,RM,180.0,185.0,T1 Evenements critiques
+S1,RM,185.0,200.0,idle
+S1,DM,0.0,5.0,T1 Evenements critiques
+S1,DM,5.0,15.0,T2 Files passagers
+S1,DM,15.0,20.0,T3 Analyse IA
+S1,DM,20.0,25.0,T1 Evenements critiques
+S1,DM,25.0,40.0,T3 Analyse IA
+S1,DM,40.0,45.0,T1 Evenements critiques
+S1,DM,45.0,50.0,idle
+S1,DM,50.0,60.0,T2 Files passagers
+S1,DM,60.0,65.0,T1 Evenements critiques
+S1,DM,65.0,80.0,idle
+S1,DM,80.0,85.0,T1 Evenements critiques
+S1,DM,85.0,100.0,idle
+S1,DM,100.0,105.0,T1 Evenements critiques
+S1,DM,105.0,115.0,T2 Files passagers
+S1,DM,115.0,120.0,T3 Analyse IA
+S1,DM,120.0,125.0,T1 Evenements critiques
+S1,DM,125.0,140.0,T3 Analyse IA
+S1,DM,140.0,145.0,T1 Evenements critiques
+S1,DM,145.0,150.0,idle
+S1,DM,150.0,160.0,T2 Files passagers
+S1,DM,160.0,165.0,T1 Evenements critiques
+S1,DM,165.0,180.0,idle
+S1,DM,180.0,185.0,T1 Evenements critiques
+S1,DM,185.0,200.0,idle
+S1,EDF,0.0,5.0,T1 Evenements critiques
+S1,EDF,5.0,15.0,T2 Files passagers
+S1,EDF,15.0,20.0,T3 Analyse IA
+S1,EDF,20.0,25.0,T1 Evenements critiques
+S1,EDF,25.0,40.0,T3 Analyse IA
+S1,EDF,40.0,45.0,T1 Evenements critiques
+S1,EDF,45.0,50.0,idle
+S1,EDF,50.0,60.0,T2 Files passagers
+S1,EDF,60.0,65.0,T1 Evenements critiques
+S1,EDF,65.0,80.0,idle
+S1,EDF,80.0,85.0,T1 Evenements critiques
+S1,EDF,85.0,100.0,idle
+S1,EDF,100.0,105.0,T1 Evenements critiques
+S1,EDF,105.0,115.0,T2 Files passagers
+S1,EDF,115.0,120.0,T3 Analyse IA
+S1,EDF,120.0,125.0,T1 Evenements critiques
+S1,EDF,125.0,140.0,T3 Analyse IA
+S1,EDF,140.0,145.0,T1 Evenements critiques
+S1,EDF,145.0,150.0,idle
+S1,EDF,150.0,160.0,T2 Files passagers
+S1,EDF,160.0,165.0,T1 Evenements critiques
+S1,EDF,165.0,180.0,idle
+S1,EDF,180.0,185.0,T1 Evenements critiques
+S1,EDF,185.0,200.0,idle
+S2,RM,0.0,5.0,A Surveillance portes
+S2,RM,5.0,15.0,C Files passagers
+S2,RM,15.0,19.0,B Alerte critique
+S2,RM,19.0,20.0,D Analyse IA
+S2,RM,20.0,25.0,A Surveillance portes
+S2,RM,25.0,36.0,D Analyse IA
+S2,RM,36.0,40.0,idle
+S2,RM,40.0,45.0,A Surveillance portes
+S2,RM,45.0,55.0,C Files passagers
+S2,RM,55.0,59.0,B Alerte critique
+S2,RM,59.0,60.0,idle
+S2,RM,60.0,65.0,A Surveillance portes
+S2,RM,65.0,80.0,idle
+S2,RM,80.0,85.0,A Surveillance portes
+S2,RM,85.0,95.0,C Files passagers
+S2,RM,95.0,100.0,idle
+S2,RM,100.0,105.0,A Surveillance portes
+S2,RM,105.0,109.0,B Alerte critique
+S2,RM,109.0,120.0,D Analyse IA
+S2,RM,120.0,125.0,A Surveillance portes
+S2,RM,125.0,135.0,C Files passagers
+S2,RM,135.0,136.0,D Analyse IA
+S2,RM,136.0,140.0,idle
+S2,RM,140.0,145.0,A Surveillance portes
+S2,RM,145.0,150.0,idle
+S2,RM,150.0,154.0,B Alerte critique
+S2,RM,154.0,160.0,idle
+S2,RM,160.0,165.0,A Surveillance portes
+S2,RM,165.0,175.0,C Files passagers
+S2,RM,175.0,180.0,idle
+S2,RM,180.0,185.0,A Surveillance portes
+S2,RM,185.0,200.0,idle
+S2,RM,10.0,10.0,MISS:B Alerte critique
+S2,DM,0.0,4.0,B Alerte critique
+S2,DM,4.0,9.0,A Surveillance portes
+S2,DM,9.0,19.0,C Files passagers
+S2,DM,19.0,20.0,D Analyse IA
+S2,DM,20.0,25.0,A Surveillance portes
+S2,DM,25.0,36.0,D Analyse IA
+S2,DM,36.0,40.0,idle
+S2,DM,40.0,45.0,A Surveillance portes
+S2,DM,45.0,50.0,C Files passagers
+S2,DM,50.0,54.0,B Alerte critique
+S2,DM,54.0,59.0,C Files passagers
+S2,DM,59.0,60.0,idle
+S2,DM,60.0,65.0,A Surveillance portes
+S2,DM,65.0,80.0,idle
+S2,DM,80.0,85.0,A Surveillance portes
+S2,DM,85.0,95.0,C Files passagers
+S2,DM,95.0,100.0,idle
+S2,DM,100.0,104.0,B Alerte critique
+S2,DM,104.0,109.0,A Surveillance portes
+S2,DM,109.0,120.0,D Analyse IA
+S2,DM,120.0,125.0,A Surveillance portes
+S2,DM,125.0,135.0,C Files passagers
+S2,DM,135.0,136.0,D Analyse IA
+S2,DM,136.0,140.0,idle
+S2,DM,140.0,145.0,A Surveillance portes
+S2,DM,145.0,150.0,idle
+S2,DM,150.0,154.0,B Alerte critique
+S2,DM,154.0,160.0,idle
+S2,DM,160.0,165.0,A Surveillance portes
+S2,DM,165.0,175.0,C Files passagers
+S2,DM,175.0,180.0,idle
+S2,DM,180.0,185.0,A Surveillance portes
+S2,DM,185.0,200.0,idle
+S2,EDF,0.0,4.0,B Alerte critique
+S2,EDF,4.0,9.0,A Surveillance portes
+S2,EDF,9.0,19.0,C Files passagers
+S2,EDF,19.0,20.0,D Analyse IA
+S2,EDF,20.0,25.0,A Surveillance portes
+S2,EDF,25.0,36.0,D Analyse IA
+S2,EDF,36.0,40.0,idle
+S2,EDF,40.0,45.0,A Surveillance portes
+S2,EDF,45.0,50.0,C Files passagers
+S2,EDF,50.0,54.0,B Alerte critique
+S2,EDF,54.0,59.0,C Files passagers
+S2,EDF,59.0,60.0,idle
+S2,EDF,60.0,65.0,A Surveillance portes
+S2,EDF,65.0,80.0,idle
+S2,EDF,80.0,85.0,A Surveillance portes
+S2,EDF,85.0,95.0,C Files passagers
+S2,EDF,95.0,100.0,idle
+S2,EDF,100.0,104.0,B Alerte critique
+S2,EDF,104.0,109.0,A Surveillance portes
+S2,EDF,109.0,120.0,D Analyse IA
+S2,EDF,120.0,125.0,A Surveillance portes
+S2,EDF,125.0,135.0,C Files passagers
+S2,EDF,135.0,136.0,D Analyse IA
+S2,EDF,136.0,140.0,idle
+S2,EDF,140.0,145.0,A Surveillance portes
+S2,EDF,145.0,150.0,idle
+S2,EDF,150.0,154.0,B Alerte critique
+S2,EDF,154.0,160.0,idle
+S2,EDF,160.0,165.0,A Surveillance portes
+S2,EDF,165.0,175.0,C Files passagers
+S2,EDF,175.0,180.0,idle
+S2,EDF,180.0,185.0,A Surveillance portes
+S2,EDF,185.0,200.0,idle
+S3,RM,0.0,5.0,T1 Evenements critiques
+S3,RM,5.0,15.0,T2 Files passagers
+S3,RM,15.0,20.0,T3 Analyse IA
+S3,RM,20.0,25.0,T1 Evenements critiques
+S3,RM,25.0,40.0,T3 Analyse IA
+S3,RM,40.0,45.0,T1 Evenements critiques
+S3,RM,45.0,51.0,E1 Porte TU701
+S3,RM,51.0,57.0,E2 Porte TU702
+S3,RM,57.0,60.0,E3 Porte TU703
+S3,RM,60.0,65.0,T1 Evenements critiques
+S3,RM,65.0,68.0,E3 Porte TU703
+S3,RM,68.0,78.0,T2 Files passagers
+S3,RM,78.0,80.0,idle
+S3,RM,80.0,85.0,T1 Evenements critiques
+S3,RM,85.0,100.0,idle
+S3,RM,100.0,105.0,T1 Evenements critiques
+S3,RM,105.0,115.0,T2 Files passagers
+S3,RM,115.0,120.0,T3 Analyse IA
+S3,RM,120.0,125.0,T1 Evenements critiques
+S3,RM,125.0,140.0,T3 Analyse IA
+S3,RM,140.0,145.0,T1 Evenements critiques
+S3,RM,145.0,150.0,idle
+S3,RM,150.0,160.0,T2 Files passagers
+S3,RM,160.0,165.0,T1 Evenements critiques
+S3,RM,165.0,180.0,idle
+S3,RM,180.0,185.0,T1 Evenements critiques
+S3,RM,185.0,200.0,idle
+S3,DM,0.0,5.0,T1 Evenements critiques
+S3,DM,5.0,15.0,T2 Files passagers
+S3,DM,15.0,20.0,T3 Analyse IA
+S3,DM,20.0,25.0,T1 Evenements critiques
+S3,DM,25.0,40.0,T3 Analyse IA
+S3,DM,40.0,45.0,T1 Evenements critiques
+S3,DM,45.0,51.0,E1 Porte TU701
+S3,DM,51.0,57.0,E2 Porte TU702
+S3,DM,57.0,60.0,E3 Porte TU703
+S3,DM,60.0,65.0,T1 Evenements critiques
+S3,DM,65.0,68.0,E3 Porte TU703
+S3,DM,68.0,78.0,T2 Files passagers
+S3,DM,78.0,80.0,idle
+S3,DM,80.0,85.0,T1 Evenements critiques
+S3,DM,85.0,100.0,idle
+S3,DM,100.0,105.0,T1 Evenements critiques
+S3,DM,105.0,115.0,T2 Files passagers
+S3,DM,115.0,120.0,T3 Analyse IA
+S3,DM,120.0,125.0,T1 Evenements critiques
+S3,DM,125.0,140.0,T3 Analyse IA
+S3,DM,140.0,145.0,T1 Evenements critiques
+S3,DM,145.0,150.0,idle
+S3,DM,150.0,160.0,T2 Files passagers
+S3,DM,160.0,165.0,T1 Evenements critiques
+S3,DM,165.0,180.0,idle
+S3,DM,180.0,185.0,T1 Evenements critiques
+S3,DM,185.0,200.0,idle
+S3,EDF,0.0,5.0,T1 Evenements critiques
+S3,EDF,5.0,15.0,T2 Files passagers
+S3,EDF,15.0,20.0,T3 Analyse IA
+S3,EDF,20.0,25.0,T1 Evenements critiques
+S3,EDF,25.0,40.0,T3 Analyse IA
+S3,EDF,40.0,45.0,T1 Evenements critiques
+S3,EDF,45.0,51.0,E1 Porte TU701
+S3,EDF,51.0,57.0,E2 Porte TU702
+S3,EDF,57.0,63.0,E3 Porte TU703
+S3,EDF,63.0,68.0,T1 Evenements critiques
+S3,EDF,68.0,78.0,T2 Files passagers
+S3,EDF,78.0,80.0,idle
+S3,EDF,80.0,85.0,T1 Evenements critiques
+S3,EDF,85.0,100.0,idle
+S3,EDF,100.0,105.0,T1 Evenements critiques
+S3,EDF,105.0,115.0,T2 Files passagers
+S3,EDF,115.0,120.0,T3 Analyse IA
+S3,EDF,120.0,125.0,T1 Evenements critiques
+S3,EDF,125.0,140.0,T3 Analyse IA
+S3,EDF,140.0,145.0,T1 Evenements critiques
+S3,EDF,145.0,150.0,idle
+S3,EDF,150.0,160.0,T2 Files passagers
+S3,EDF,160.0,165.0,T1 Evenements critiques
+S3,EDF,165.0,180.0,idle
+S3,EDF,180.0,185.0,T1 Evenements critiques
+S3,EDF,185.0,200.0,idle

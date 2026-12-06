@@ -1,0 +1,9 @@
+req_id,flight,reason,action,used_ai,risk,ai_ms,queue_wait_ms,t4_response_ms,node_c_total_ms,status,gate
+A-000001,TU800,gate requested,ASSIGN,0,0.3412,44.439,0.058,0.463,45.210,OK,G22
+A-000002,TU801,gate requested,ASSIGN,0,0.0459,47.536,0.102,0.423,48.165,OK,G18
+A-000003,TU802,gate requested,ASSIGN,0,0.0044,17.694,0.156,0.398,62.637,OK,G15
+A-000004,TU803,gate requested,ASSIGN,0,0.0004,16.558,0.128,0.319,64.393,OK,G22
+A-000005,TU804,gate requested,ASSIGN,0,0.0000,9.484,0.133,0.302,71.792,OK,G18
+A-000006,TU701,flight delayed,KEEP,1,0.6720,10.756,0.127,0.293,74.871,OK,G12
+A-000007,TU701,gate unavailable,REASSIGN,1,0.6720,16.676,0.088,0.274,17.200,OK,G18
+A-000008,TU701,security queue,KEEP,1,0.9840,16.103,0.155,0.336,16.625,OK,G18
