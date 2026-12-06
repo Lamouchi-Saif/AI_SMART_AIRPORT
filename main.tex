@@ -1,198 +1,214 @@
-\documentclass[12pt,a4paper]{report}
+% Rapport de projet -- AI Smart Airport (Systemes Temps Reel, RT4)
+% Compilation : XeLaTeX ou LuaLaTeX uniquement (polices OpenType), par exemple
+%   tectonic -X compile main.tex
+% Sur Overleaf : Menu > Compilateur > XeLaTeX.
+\documentclass[11pt,a4paper]{report}
 
-\usepackage[T1]{fontenc}
-\usepackage[utf8]{inputenc}
+\usepackage{fontspec}
+\setmainfont{texgyretermes}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,
+  ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\IfFontExistsTF{SourceSansPro-Regular.otf}{%
+  \setsansfont{SourceSansPro}[Extension=.otf,UprightFont=*-Regular,BoldFont=*-Semibold,
+    ItalicFont=*-RegularIt,BoldItalicFont=*-SemiboldIt]%
+}{\setsansfont{texgyreheros}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,
+    ItalicFont=*-italic,BoldItalicFont=*-bolditalic,Scale=0.92]}
+\setmonofont{DejaVuSansMono}[Extension=.ttf,UprightFont=*,BoldFont=*-Bold,ItalicFont=*-Oblique,
+  BoldItalicFont=*-BoldOblique,Scale=0.80]
 \usepackage[french]{babel}
-\usepackage{lmodern,microtype}
-\usepackage[a4paper,margin=2.4cm,headheight=15pt]{geometry}
+\usepackage{microtype}
+\usepackage[a4paper,left=2.3cm,right=2.3cm,top=2.3cm,bottom=2.5cm,footskip=1.1cm]{geometry}
 
 \usepackage{
 graphicx,float,booktabs,array,tabularx,caption,subcaption,
 multirow,amsmath,amssymb,siunitx,xcolor,listings,fancyhdr,
-hyperref,pgfplots,enumitem,pdflscape
+pgfplots,enumitem,pdflscape,titlesec,tocloft,colortbl
 }
+\usepackage[most]{tcolorbox}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,fit}
+\usepackage{hyperref}
 
 \newcolumntype{Y}{>{\raggedright\arraybackslash}X}
-
+\newcolumntype{R}{>{\raggedleft\arraybackslash}X}
 \pgfplotsset{compat=1.18}
 \sisetup{locale=FR,per-mode=symbol}
 
-\definecolor{bleu}{RGB}{20,55,95}
+% ---------- Couleurs (charte du compte rendu) ----------
+\definecolor{bleu}{RGB}{31,78,121}        % titres
+\definecolor{bleugarde}{RGB}{47,84,150}   % page de garde
+\definecolor{rougeinsat}{RGB}{139,26,26}
+\definecolor{gristexte}{RGB}{89,89,89}
+\definecolor{grisfilet}{RGB}{200,200,200}
 \definecolor{griscode}{RGB}{246,247,249}
+\definecolor{jaunebord}{RGB}{214,170,60}
+\definecolor{jaunefond}{RGB}{255,251,240}
+\definecolor{codebleu}{RGB}{28,69,135}
 
 \hypersetup{
-    colorlinks=true,
-    linkcolor=bleu,
-    urlcolor=bleu,
-    citecolor=bleu,
-    pdftitle={Rapport de projet - AI SMART AIRPORT},
-    pdfauthor={LAMOUCHI Seif,EL JENZRI Yassine,Jmili Jed,Yahyaoui Baha Eddine,Amdouni Ghaith,Rahmouni Aziz,Khedhiri Oussema},
-    pdfsubject={Système Temps Réel -- RT4},
-    pdfkeywords={AI, SMART, AIRPORT, RT4}
+    colorlinks=true, linkcolor=bleu, urlcolor=bleu, citecolor=bleu,
+    pdftitle={Rapport de projet - AI Smart Airport},
+    pdfauthor={Amdouni Ghaith, Lamouchi Saif, Jenzri Yassine, Jmili Jed, Yahyaoui Baha Eddine, Khediri Oussema, Rahmouni Mohamed Aziz},
+    pdfsubject={Systèmes Temps Réel -- RT4},
+    pdfkeywords={AI Smart Airport, temps réel, POSIX, RM, DM, EDF}
 }
 
-% % --- Table des matières : profondeur chapitres + sections + sous-sections ---
-\setcounter{tocdepth}{2}
+\setcounter{tocdepth}{1}
 \setcounter{secnumdepth}{2}
 
-\pagestyle{fancy}
-\fancyhf{}
-\lhead{STR -- RT4}
-\rhead{Projet -- AI SMART AIRPORT}
-\cfoot{\thepage}
+% ---------- Titres : sans serif bleu, comme le modèle ----------
+\titleformat{\chapter}[hang]{\sffamily\bfseries\LARGE\color{bleu}}{\thechapter\ —}{.45em}{}
+\titlespacing*{\chapter}{0pt}{-22pt}{14pt}
+\titleformat{\section}{\sffamily\bfseries\Large\color{bleu}}{\thesection}{.6em}{}
+\titlespacing*{\section}{0pt}{16pt}{7pt}
+\titleformat{\subsection}{\sffamily\bfseries\large\color{bleu}}{\thesubsection}{.6em}{}
+\titlespacing*{\subsection}{0pt}{12pt}{5pt}
+\titleformat{\subsubsection}{\sffamily\bfseries\normalsize\color{bleu}}{}{0em}{}
 
-\setlength{\parskip}{5pt}
+% ---------- Pied de page centré, sans en-tête ----------
+\newcommand{\piedtexte}{Projet STR — AI Smart Airport | Rapport technique}
+\fancypagestyle{rapport}{%
+  \fancyhf{}\renewcommand{\headrulewidth}{0pt}\renewcommand{\footrulewidth}{0pt}%
+  \fancyfoot[C]{\footnotesize\piedtexte}\fancyfoot[R]{\footnotesize\thepage}}
+\fancypagestyle{plain}{%
+  \fancyhf{}\renewcommand{\headrulewidth}{0pt}\renewcommand{\footrulewidth}{0pt}%
+  \fancyfoot[C]{\footnotesize\piedtexte}\fancyfoot[R]{\footnotesize\thepage}}
+\fancypagestyle{garde}{%
+  \fancyhf{}\renewcommand{\headrulewidth}{0pt}\renewcommand{\footrulewidth}{0pt}%
+  \fancyfoot[C]{\footnotesize\piedtexte}}
+\pagestyle{rapport}
+
+\setlength{\parskip}{6pt}
 \setlength{\parindent}{0pt}
+\renewcommand{\arraystretch}{1.25}
+\frenchsetup{StandardLists=true,SmallCapsFigTabCaptions=false}
+\addto\captionsfrench{\def\tablename{Tableau}}
+\emergencystretch=2.5em
+\setlist{itemsep=2pt,topsep=3pt}
 
-\lstset{
-    basicstyle=\ttfamily\small,
+% ---------- Légendes : « Figure 3.1 — ... » en bleu gras ----------
+\DeclareCaptionLabelSeparator{tiret}{ — }
+\captionsetup{font={small,bf,color=bleugarde},labelsep=tiret,justification=centering,skip=6pt}
+
+% ---------- Table des matières ----------
+\renewcommand{\cfttoctitlefont}{\sffamily\bfseries\LARGE\color{bleu}}
+\renewcommand{\cftchapfont}{\sffamily\bfseries\color{bleu}}
+\renewcommand{\cftchappagefont}{\sffamily\bfseries\color{bleu}}
+\renewcommand{\cftchapleader}{\cftdotfill{\cftdotsep}}
+\setlength{\cftbeforechapskip}{7pt}
+\setlength{\cftbeforetoctitleskip}{-22pt}
+
+% ---------- Code : filet bleu à gauche ----------
+\lstdefinestyle{rapport}{
+    basicstyle=\ttfamily\footnotesize\color{codebleu},
     backgroundcolor=\color{griscode},
-    frame=single,
-    breaklines=true,
-    columns=fullflexible,
-    showstringspaces=false
+    frame=leftline, framerule=2.2pt, rulecolor=\color{bleugarde},
+    framesep=8pt, xleftmargin=12pt, aboveskip=8pt, belowskip=8pt,
+    breaklines=true, columns=fullflexible, keepspaces=true, showstringspaces=false,
+    literate={é}{{\'e}}1 {è}{{\`e}}1 {à}{{\`a}}1 {ê}{{\^e}}1 {→}{{$\rightarrow$}}1 {µ}{{$\mu$}}1 {—}{{---}}1
 }
+\lstset{style=rapport}
 
+% ---------- Encadrés ----------
+% Énoncé / exigence du sujet : filet bleu à gauche, italique.
+\newtcolorbox{enonce}{enhanced,breakable,frame hidden,colback=white,borderline west={2.2pt}{0pt}{bleugarde},
+  left=10pt,right=4pt,top=2pt,bottom=2pt,boxsep=0pt,fontupper=\itshape\small,before skip=8pt,after skip=10pt}
+% Remarque / convention : cadre jaune.
+\newtcolorbox{remarque}{enhanced,breakable,colback=jaunefond,colframe=jaunebord,boxrule=.6pt,arc=1pt,
+  left=8pt,right=8pt,top=6pt,bottom=6pt,before skip=10pt,after skip=10pt}
+
+% ---------- Tableaux de résultats ----------
+\newcommand{\entete}[1]{\textbf{\sffamily\small\color{bleu}#1}}
+\arrayrulecolor{grisfilet}
+
+% Macros déjà utilisées dans les chapitres existants.
 \newcommand{\capture}[3]{
 \begin{figure}[H]
 \centering
-\IfFileExists{#1}{
-    \includegraphics[width=.96\textwidth,height=.58\textheight,keepaspectratio]{#1}
-}{
-    \fbox{
-        \parbox{.88\textwidth}{
-            \centering
-            \vspace{1cm}
-            \textbf{Capture à ajouter :}
-            \texttt{#1}
-            \vspace{1cm}
-        }
-    }
-}
+\IfFileExists{#1}{\includegraphics[width=.96\textwidth,height=.58\textheight,keepaspectratio]{#1}}{
+    \fbox{\parbox{.88\textwidth}{\centering\vspace{1cm}\textbf{Capture à ajouter :} \texttt{#1}\vspace{1cm}}}}
 \caption{#2}
 \label{#3}
 \end{figure}
 }
 \newcommand{\todo}[1]{\textit{[À compléter après réalisation et mesure : #1]}}
+\newcommand{\us}{\,\textmu s}
+\newcommand{\ms}{\,ms}
 
 \begin{document}
 
 % ==================================================
 % PAGE DE GARDE
 % ==================================================
-
-\pagenumbering{gobble}
-
 \begin{titlepage}
+\thispagestyle{garde}
 \centering
+\vspace*{0.6cm}
 
-\noindent
-\begin{minipage}[c]{0.46\textwidth}
-\centering
-\IfFileExists{figures/universite-de-carthage.png}{
-    \includegraphics[height=4cm,keepaspectratio]{figures/universite-de-carthage.png}
-}{
-    \fbox{
-        \parbox[c][2.2cm][c]{0.88\linewidth}{
-            \centering Logo\\Université de Carthage
-        }
-    }
-}
-\end{minipage}
-\hfill
-\begin{minipage}[c]{0.46\textwidth}
-\centering
-\IfFileExists{figures/logo-insat.jpg}{
-    \includegraphics[height=3.5cm,keepaspectratio]{figures/logo-insat.jpg}
-}{
-    \fbox{
-        \parbox[c][2.2cm][c]{0.88\linewidth}{
-            \centering Logo\\INSAT
-        }
-    }
-}
-\end{minipage}
+\noindent\hspace*{.07\textwidth}%
+\begin{minipage}[c]{0.34\textwidth}\centering
+\includegraphics[height=2.9cm,keepaspectratio]{figures/logo-insat-bandeau.png}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.34\textwidth}\centering
+\includegraphics[height=2.5cm,keepaspectratio]{figures/logo-universite-carthage.png}
+\end{minipage}\hspace*{.07\textwidth}
 
-\par\vspace{.35cm}
-
-{\large Ministère de l'Enseignement Supérieur et de la Recherche Scientifique\par}
+\vspace{.1cm}
+{\LARGE\bfseries\color{rougeinsat} Institut National des Sciences Appliquées et de\\[2pt] Technologie (INSAT)\par}
+\vspace{.5cm}
+{\Large Université de Carthage\par}
 \vspace{.35cm}
+{\large RT4 — Groupe 2\par}
 
-{\large Université de Carthage\par}
+\vspace{.8cm}
+{\color{bleugarde}\rule{\textwidth}{1.6pt}}
+\vspace{.3cm}
+
+{\Large\color{gristexte} RAPPORT DE PROJET — SYSTÈMES TEMPS RÉEL\par}
+\vspace{.45cm}
+{\fontsize{30}{36}\selectfont\bfseries\color{bleugarde} AI Smart Airport\par}
 \vspace{.2cm}
+{\fontsize{24}{30}\selectfont\bfseries\color{bleugarde} Smart Gate Management\par}
+\vspace{.4cm}
+{\Large\color{gristexte} Gestion intelligente et temps réel des portes d'embarquement\par}
+\vspace{.25cm}
+{\color{bleugarde}\rule{\textwidth}{1.6pt}}
 
-{\large Institut National des Sciences Appliquées et de Technologie (INSAT)\par}
+\vspace{.8cm}
+{\large\bfseries Réalisé par (groupe RT4-2) :\par}
+\vspace{.5cm}
+{\large Amdouni Ghaith \;•\; Lamouchi Saif \;•\; Jenzri Yassine \;•\; Jmili Jed\par}
+\vspace{.2cm}
+{\large Yahyaoui Baha Eddine \;•\; Khediri Oussema \;•\; Rahmouni Mohamed Aziz\par}
+\vspace{.7cm}
+{\large Enseignante : Mme Olfa Mosbahi\par}
 
 \vspace{.7cm}
-{\color{bleu}\rule{\textwidth}{1.3pt}}
-\vspace{.2cm}
+{\color{grisfilet}\rule{\textwidth}{.5pt}}
+\vspace{.1cm}
 
-{\Huge\bfseries Rapport AI SMART AIRPORT\par}
-\vspace{.2cm}
-
-{\LARGE Système Temps Réel\par}
-\vspace{.2cm}
-
-{\color{bleu}\rule{\textwidth}{1.3pt}}
-\vspace{.65cm}
-
-{\Large\textbf{Réalisé par}\par}
-\vspace{.25cm}
-
-
-{\Large Lamouchi Seif\par}
-\vspace{.08cm}
-
-{\Large EL JENZRI Yassine\par}
-\vspace{.08cm}
-
-{\Large Jmili Jed\par}
-\vspace{.08cm}
-
-{\Large Yahyaoui Baha Eddine\par}
-\vspace{.08cm}
-
-{\Large Amdouni Ghaith\par}
-\vspace{.08cm}
-
-{\Large Rahmouni Aziz\par}
-\vspace{.08cm}
-
-{\Large Khedhiri Oussema\par}
-\vspace{.08cm}
-
+{\large Année universitaire 2026 - 2027\par}
 \vfill
-
-\begin{tabular}{rl}
-\textbf{Matière :} & Système Temps Reel \\
-\textbf{Niveau :} & Cycle ingénieur -- RT4\\
-\textbf{Responsable du cours et TP :} & Mme. Mosbahi Olfa \\
-\textbf{Année universitaire :} & 2026--2027
-\end{tabular}
-
-\vspace{.45cm}
-
 \end{titlepage}
 
 % ==================================================
 % TABLE DES MATIERES
 % ==================================================
-
 \pagenumbering{roman}
-\setcounter{page}{1}
+\setcounter{page}{2}
 \tableofcontents
 \clearpage
 \pagenumbering{arabic}
 
 \input{chapters/01_introduction}
 \input{chapters/02_analyse_architecture}
-% \input{chapters/03_artificial_intelligence}
-% \input{chapters/04_realtime_tasks_posix}
-% \input{chapters/05_synchronization}
-% \input{chapters/06_scheduling_algorithms}
+\input{chapters/03_artificial_intelligence}
+\input{chapters/04_realtime_tasks_posix}
+\input{chapters/05_synchronization}
+\input{chapters/06_scheduling_algorithms}
 \input{chapters/07_intelligent_decision}
-% \input{chapters/08_distributed_architecture}
-% \input{chapters/09_integration_experiments}
-% \input{chapters/10_conclusion}
+\input{chapters/07b_intelligent_scheduling_results}
+\input{chapters/08_distributed_architecture}
+\input{chapters/09_integration_experiments}
+\input{chapters/10_conclusion}
 
 \end{document}

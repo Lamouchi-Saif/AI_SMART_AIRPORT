@@ -1,0 +1,42 @@
+\chapter{Conclusion}
+\label{chap:conclusion}
+
+Ce projet a abouti à un prototype complet de gestion intelligente des portes d'embarquement. Il reçoit des événements aéroportuaires, met à jour un état partagé, consulte un service d'intelligence artificielle, décide d'une affectation et la réserve de façon cohérente, le tout réparti sur trois nœuds.
+
+\section{Bilan}
+
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{4.3cm}Y@{}}
+\toprule
+\entete{Volet} & \entete{Résultat principal} \\
+\midrule
+Intelligence artificielle & Durée d'occupation prédite à 3,5 min près contre 13,6 min pour l'estimation du planning ; risque de correspondance classé avec une AUC de 0,99. \\
+Threads POSIX & Six tâches périodiques, sporadiques et apériodiques ; aucune échéance manquée par les tâches critiques, même sur un cœur partagé avec trois processus de calcul. \\
+Synchronisation & Près de 100 \% de doubles affectations sans protection ; aucune sur \num{90000} essais avec mutex, sémaphores ou moniteur. \\
+RM, DM, EDF & Valeurs calculées à la main retrouvées par simulation ; RM manque une alerte à échéance courte que DM et EDF respectent ; EDF s'effondre en surcharge. \\
+Ordonnancement intelligent & Sous charge, la décision du vol le plus risqué arrive en 127 ms au lieu de 331 ms, sans améliorer le nombre total d'échéances tenues. \\
+Distribution & Messages JSON horodatés sur TCP ; un seul nœud écrit l'état ; repli déterministe si l'IA est absente ou lente. \\
+Intégration & De l'événement à la décision réservée en 7 à 23 ms ; aucune perte jusqu'à 43 événements simultanés. \\
+\bottomrule
+\end{tabularx}
+\caption{Résultats principaux du projet.}
+\end{table}
+
+\section{Enseignements}
+
+Le premier enseignement concerne la place de l'intelligence artificielle. Dans la démonstration, la prédiction change réellement la décision : elle écarte une porte que le planning donnait libre. Elle occupe aussi 95 \% du temps de réponse et peut être absente. Le système la traite donc comme une aide bornée dans le temps, jamais comme une condition de fonctionnement.
+
+Le deuxième concerne la synchronisation. La cohérence ne repose pas sur la décision mais sur une validation refaite dans la section critique, au moment de l'écriture. C'est ce qui permet au nœud de décision de travailler sur une copie de l'état sans risque de double affectation.
+
+Le troisième concerne l'ordonnancement. Une priorité, qu'elle soit fixe ou calculée par un modèle, choisit qui attend ; elle ne crée pas de capacité. Les garanties viennent de l'analyse des tâches et du dimensionnement, comme le montrent les dépassements observés en surcharge.
+
+\section{Perspectives}
+
+\begin{itemize}
+    \item Entraîner les modèles sur des données d'exploitation réelles et mesurer leur précision dans ces conditions.
+    \item Exécuter les tâches critiques avec une politique temps réel du noyau (\texttt{SCHED\_FIFO} ou \texttt{SCHED\_DEADLINE}) et mesurer les temps de réponse au pire cas.
+    \item Répartir les nœuds sur plusieurs machines et étudier l'effet de la latence et des pannes du réseau.
+    \item Faire raisonner le moteur de décision sur les intervalles d'occupation prédits plutôt que sur des durées restantes.
+    \item Rendre l'état du nœud A redondant pour tolérer sa défaillance.
+\end{itemize}

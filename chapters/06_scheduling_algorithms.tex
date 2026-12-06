@@ -1,0 +1,161 @@
+\chapter{Ordonnancement temps réel : RM, DM et EDF}
+\label{chap:ordonnancement}
+
+\begin{enonce}
+Milestone 5 — Étudier l'exécution des tâches avec RM, DM et EDF sur un exemple analysable à la main puis reproduit dans le programme, vérifier les deadlines et observer l'effet de la charge.
+\end{enonce}
+
+\section{Méthode}
+
+L'étude est réalisée avec un simulateur écrit pour le projet (\texttt{src/sched/sched\_sim.c}). Il ordonnance des tâches sur un processeur, de façon préemptive, par pas de 0,1 ms. À chaque pas, il choisit le travail prêt le plus prioritaire :
+
+\begin{itemize}
+    \item \textbf{RM} (\textit{Rate Monotonic}) : priorité fixe, la période la plus courte d'abord ;
+    \item \textbf{DM} (\textit{Deadline Monotonic}) : priorité fixe, l'échéance relative la plus courte d'abord ;
+    \item \textbf{EDF} (\textit{Earliest Deadline First}) : priorité dynamique, l'échéance absolue la plus proche d'abord.
+\end{itemize}
+
+Pour RM et DM, le simulateur calcule aussi le temps de réponse au pire cas par l'analyse classique :
+\[
+R_i^{(k+1)} = C_i + \sum_{j \in hp(i)} \left\lceil \frac{R_i^{(k)}}{T_j} \right\rceil C_j
+\]
+où $hp(i)$ est l'ensemble des tâches plus prioritaires que $\tau_i$. La tâche est ordonnançable si la suite converge vers $R_i \le D_i$. Les valeurs calculées à la main sont comparées aux valeurs simulées ; un test automatique vérifie cette égalité.
+
+\section{Jeu S1 : l'exemple du sujet}
+
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{.92\textwidth}{@{}Yrrrr@{}}
+\toprule
+\entete{Tâche} & \entete{$C$ (ms)} & \entete{$T$ (ms)} & \entete{$D$ (ms)} & \entete{$U_i = C/T$} \\
+\midrule
+T1 — événements critiques & 5 & 20 & 20 & 0,25 \\
+T2 — files de passagers & 10 & 50 & 50 & 0,20 \\
+T3 — analyse IA périodique & 20 & 100 & 100 & 0,20 \\
+\bottomrule
+\end{tabularx}
+\caption{Jeu S1. Utilisation totale $U = 0{,}65$ ; hyperpériode 100 ms.}
+\end{table}
+
+\subsection{Analyse à la main}
+
+La borne de Liu et Layland pour trois tâches vaut $3(2^{1/3}-1) = 0{,}780$. Comme $U = 0{,}65 \le 0{,}780$, le jeu est ordonnançable par RM. Le calcul des temps de réponse le confirme :
+
+\begin{itemize}
+    \item $R_1 = 5$ ms ;
+    \item $R_2 = 10 + \lceil 15/20 \rceil \times 5 = 15$ ms ;
+    \item $R_3$ : $20 \rightarrow 35 \rightarrow 40 \rightarrow 40$, soit $R_3 = 20 + \lceil 40/20 \rceil \times 5 + \lceil 40/50 \rceil \times 10 = 40$ ms.
+\end{itemize}
+
+Les échéances étant égales aux périodes, DM donne les mêmes priorités que RM. Pour EDF, la condition $U \le 1$ suffit.
+
+\subsection{Simulation}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/scheduling/gantt_s1.png}
+\caption{Jeu S1 : diagrammes temporels sur une hyperpériode avec RM, DM et EDF.}
+\label{fig:gantt-s1}
+\end{figure}
+
+La simulation sur une seconde (80 travaux) ne montre aucune échéance manquée. Les temps de réponse maximaux simulés sont 5, 15 et 40 ms, identiques aux valeurs calculées. T3 est préemptée une fois par T1 (figure~\ref{fig:gantt-s1}). Sur ce jeu, les trois politiques produisent le même diagramme.
+
+\section{Jeu S2 : une alerte à échéance courte}
+
+Le jeu S1 ne permet pas de distinguer les politiques. Le jeu S2 ajoute une alerte critique rare mais urgente : sa période est longue (50 ms) et son échéance courte (10 ms).
+
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\textwidth}{@{}Yrrrrrrr@{}}
+\toprule
+ & & & & \multicolumn{2}{c}{\entete{RM}} & \multicolumn{2}{c}{\entete{DM}} \\
+\entete{Tâche} & \entete{$C$} & \entete{$T$} & \entete{$D$} & \entete{$R$ calculé} & \entete{$R$ simulé} & \entete{$R$ calculé} & \entete{$R$ simulé} \\
+\midrule
+A — surveillance des portes & 5 & 20 & 20 & 5 & 5 & 9 & 9 \\
+B — alerte critique & 4 & 50 & \textbf{10} & \textbf{19 > D} & \textbf{19} & 4 & 4 \\
+C — files de passagers & 10 & 40 & 40 & 15 & 15 & 19 & 19 \\
+D — analyse IA & 12 & 100 & 100 & 36 & 36 & 36 & 36 \\
+\bottomrule
+\end{tabularx}
+\caption{Jeu S2 (durées en ms). $U = 0{,}70$ ; hyperpériode 200 ms.}
+\label{tab:s2}
+\end{table}
+
+Avec RM, la priorité suit la période : A, puis C, puis B, puis D. L'alerte B attend A et C :
+\[
+R_B = 4 + \left\lceil \tfrac{19}{20} \right\rceil \times 5 + \left\lceil \tfrac{19}{40} \right\rceil \times 10 = 19 \text{ ms} > D_B = 10 \text{ ms}
+\]
+Avec DM, la priorité suit l'échéance : B passe en tête et $R_B = 4$ ms. Les autres tâches sont retardées de 4 ms au plus et restent dans leurs échéances.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/scheduling/gantt_s2.png}
+\caption{Jeu S2 : RM manque l'échéance de l'alerte B à t = 10 ms ; DM et EDF la respectent.}
+\label{fig:gantt-s2}
+\end{figure}
+
+La simulation sur une seconde confirme l'analyse : RM manque 5 échéances de B sur 20, alors que DM et EDF n'en manquent aucune. L'utilisation de S2 (0,70) est pourtant inférieure à la borne de Liu et Layland pour quatre tâches (0,757). Cette borne ne s'applique que si $D = T$ ; dès qu'une échéance est plus courte que la période, RM n'est plus la bonne affectation de priorités.
+
+\section{Jeu S3 : rafale de demandes de porte}
+
+Le jeu S3 reprend S1 et ajoute, à $t = 40$ ms, trois demandes de porte simultanées (TU701, TU702, TU703). Chacune demande 6 ms de calcul avec une échéance de 30 ms.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/scheduling/gantt_s3.png}
+\caption{Jeu S3 : trois demandes de porte arrivent en même temps à t = 40 ms.}
+\label{fig:gantt-s3}
+\end{figure}
+
+Aucune échéance n'est manquée. Avec RM et DM, les trois demandes sont terminées 11, 17 et 28 ms après leur arrivée ; la dernière est interrompue par T1. Le temps de réponse maximal de T2 passe de 15 à 28 ms, car T2 cède le processeur aux demandes. Avec EDF, la troisième demande se termine en 23 ms : son échéance absolue (70 ms) précède celle du travail de T1 activé à 60 ms (80 ms), qui attend donc 3 ms.
+
+\section{Effet de la charge}
+
+\subsection{Augmentation des temps d'exécution}
+
+Tous les temps d'exécution de S1 et S2 sont multipliés par un même facteur, de 0,8 à 1,9, et chaque configuration est simulée pendant deux secondes.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/scheduling/load_sweep.png}
+\caption{Part des travaux en dépassement d'échéance lorsque la charge augmente.}
+\label{fig:charge}
+\end{figure}
+
+\begin{itemize}
+    \item \textbf{Jeu S1.} Aucune politique ne manque d'échéance tant que $U \le 1$. Au-delà, RM et DM sacrifient uniquement la tâche la moins prioritaire : T3 manque toutes ses échéances (12,5 \% des travaux) pendant que T1 et T2 continuent de respecter les leurs. EDF se dégrade brutalement : 25,6 \% de dépassements à $U = 1{,}01$ et 86,9 \% à $U = 1{,}075$. Chaque travail en retard retarde les suivants (effet domino).
+    \item \textbf{Jeu S2.} RM manque des échéances à toutes les charges. DM tient jusqu'à $U \approx 0{,}91$, puis commence à manquer des échéances. EDF tient jusqu'à $U = 1$ puis s'effondre.
+\end{itemize}
+
+\subsection{Jeux de tâches aléatoires}
+
+Pour généraliser, 300 jeux de trois tâches à échéance égale à la période sont tirés au hasard pour chaque niveau d'utilisation, avec des périodes choisies parmi 10, 20, 25, 50 et 100 ms. Chaque jeu est simulé sur deux hyperpériodes.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=.72\textwidth]{figures/scheduling/random_sets.png}
+\caption{Part des jeux aléatoires sans échéance manquée, selon l'utilisation.}
+\label{fig:aleatoire}
+\end{figure}
+
+EDF ordonnance tous les jeux jusqu'à $U = 1$, ce qui correspond à son optimalité sur un processeur. RM ordonnance tous les jeux jusqu'à $U = 0{,}85$, au-delà de la borne de Liu et Layland qui n'est que suffisante, puis 98,7 \% à 0,90, 81,3 \% à 0,95 et 68,3 \% à 1,00.
+
+\section{Synthèse}
+
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.2cm}YYY@{}}
+\toprule
+ & \entete{RM} & \entete{DM} & \entete{EDF} \\
+\midrule
+Priorité & fixe, selon $T$ & fixe, selon $D$ & dynamique, échéance absolue \\
+S1 ($D = T$) & 0 dépassement & 0 dépassement & 0 dépassement \\
+S2 ($D < T$) & 5 dépassements sur 20 pour l'alerte & 0 dépassement & 0 dépassement \\
+Jeux aléatoires ordonnançables à $U = 1$ & 68,3 \% & 68,3 \% (identique à RM car $D = T$) & 100 \% \\
+Surcharge ($U > 1$) & seule la tâche la moins prioritaire dépasse & seule la tâche la moins prioritaire dépasse & presque tous les travaux dépassent \\
+\bottomrule
+\end{tabularx}
+\caption{Comparaison des trois politiques sur les jeux étudiés.}
+\end{table}
+
+Pour le système aéroportuaire, ces résultats conduisent à deux choix. Les priorités fixes sont affectées selon l'échéance (DM), car les alertes ont une échéance plus courte que leur période. En surcharge, un comportement prévisible est préférable : avec des priorités fixes, c'est la tâche la moins critique qui dépasse, alors qu'EDF, bien qu'optimal jusqu'à $U = 1$, ne permet plus de choisir quelle tâche est sacrifiée.

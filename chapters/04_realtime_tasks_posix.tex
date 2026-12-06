@@ -1,0 +1,118 @@
+\chapter{Modélisation temps réel et threads POSIX}
+\label{chap:posix}
+
+\begin{enonce}
+Milestone 3 — Représenter les fonctions du système par des threads POSIX. Pour chaque tâche, préciser son rôle, son temps d'exécution estimé, sa période lorsqu'elle est périodique et sa deadline. Distinguer les traitements critiques des traitements non critiques et mesurer les temps d'exécution.
+\end{enonce}
+
+\section{Modèle de tâches}
+
+Le système est découpé en six tâches réparties sur les nœuds A (Airport Core) et C (Decision \& Scheduling). Le tableau~\ref{tab:taches} donne leurs paramètres. Les temps d'exécution $C$ sont ceux mesurés sur la machine de test (section~\ref{sec:posix-mesures}).
+
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}p{4.1cm}lrrrl@{}}
+\toprule
+\entete{Tâche} & \entete{Rôle} & \entete{Type} & \entete{$T$} & \entete{$D$} & \entete{$C$ mesuré} & \entete{Criticité} \\
+\midrule
+T0 (A) & Acquisition, validation et application d'un événement & apériodique & — & — & 0,01–0,05 ms & haute \\
+T1 (A) & Surveillance des vols : vols dont la porte est devenue invalide & périodique & 100 ms & 100 ms & 0,10–0,15 ms & haute \\
+T2 (A) & Surveillance des portes et des files : taux d'occupation & périodique & 500 ms & 500 ms & 0,08–0,13 ms & moyenne \\
+T3 (C) & Prédiction IA : appel du nœud B avec budget de temps & sporadique & — & 200 ms & 6–22 ms & faible \\
+T4 (C) & Décision et demande de réservation & sporadique & — & 100 ms & 0,13–0,52 ms & haute \\
+RES (A) & Réservation synchronisée de la porte (section critique) & sporadique & — & — & 5–12 µs & haute \\
+\bottomrule
+\end{tabularx}
+\caption{Tâches temps réel du système. (A) et (C) désignent le nœud qui exécute la tâche.}
+\label{tab:taches}
+\end{table}
+
+\begin{itemize}
+    \item Les tâches \textbf{périodiques} T1 et T2 se réveillent à intervalle fixe, qu'il y ait des événements ou non.
+    \item Les tâches \textbf{sporadiques} T3, T4 et RES sont déclenchées par un événement important (retard, porte indisponible, demande de porte). Leur échéance est comptée à partir de leur activation : la réception de la demande pour T3, la disponibilité de la prédiction pour T4.
+    \item La tâche \textbf{apériodique} T0 traite les événements à leur arrivée, sans loi d'arrivée connue.
+\end{itemize}
+
+\subsection{Traitements critiques et non critiques}
+
+La cohérence de l'état des portes et la production d'une décision sont critiques : T0, T1, T4 et RES doivent s'exécuter rapidement quoi qu'il arrive. La prédiction IA (T3) améliore la décision mais n'est pas indispensable. Elle a donc l'échéance la plus longue et un budget de temps de 150 ms : passé ce délai, T4 décide avec l'estimation fixe (chapitre~\ref{chap:distribue}). Ainsi, une IA lente ou absente retarde au plus la décision de 150 ms et ne bloque jamais le système.
+
+\section{Implémentation avec les threads POSIX}
+
+Chaque tâche est un thread créé par \texttt{pthread\_create}. Le nœud A crée T1, T2, le thread de réservation et un thread T0 par source d'événements connectée. Le nœud C crée deux threads T3 (deux prédictions peuvent être en cours en même temps) et un thread T4.
+
+Les tâches périodiques utilisent un réveil \emph{absolu} sur l'horloge monotone. La prochaine activation est calculée à partir de la précédente et non de l'heure de fin du traitement, ce qui évite toute dérive.
+
+\begin{lstlisting}[language=C]
+static void *flight_monitor(void *arg)          /* T1 : T = D = 100 ms */
+{
+    int64_t period = 100 * 1000000LL, next = rt_now_ns();
+    try_fifo("T1 flight monitor", 80);          /* SCHED_FIFO si autorisé */
+    while (atomic_load(&RUNNING)) {
+        int64_t release = next;
+        pthread_mutex_lock(&RM.lock);           /* lecture protégée de l'état */
+        /* ... parcours des vols et de leur porte ... */
+        pthread_mutex_unlock(&RM.lock);
+        rt_stats_add(&ST_T1, rt_now_ns() - release);   /* temps de réponse */
+        next += period;
+        rt_sleep_until_ns(next);                /* clock_nanosleep(TIMER_ABSTIME) */
+    }
+    return NULL;
+}
+\end{lstlisting}
+
+Le temps de réponse d'une activation est la différence entre la fin du traitement et l'instant de réveil théorique. Il inclut donc le retard de réveil dû au système d'exploitation. Toutes les durées sont mesurées avec \texttt{CLOCK\_MONOTONIC}, insensible aux changements d'heure.
+
+\begin{remarque}
+\textbf{Politique d'ordonnancement du noyau.} Le code demande \texttt{SCHED\_FIFO} pour T1 (priorité 80) et T2 (priorité 70). Sans le privilège \texttt{CAP\_SYS\_NICE}, Linux refuse cette demande et les threads restent en \texttt{SCHED\_OTHER}. Toutes les mesures de ce rapport ont été prises dans cette configuration non privilégiée : elles ne constituent pas une garantie temps réel dur.
+\end{remarque}
+
+\section{Déroulement concurrent d'un événement}
+
+À 10 h 05, l'événement « TU701 retardé » arrive sur le nœud A. T0 le valide, met à jour l'état sous verrou et envoie une demande de décision au nœud C. Un thread T3 interroge le nœud B pendant que T1 et T2 continuent leurs réveils périodiques. Dès que la prédiction est disponible, T4 calcule la décision et demande la réservation, que le nœud A exécute dans sa section critique. La trace ci-dessous est extraite des journaux du scénario de démonstration.
+
+\begin{lstlisting}
+[core]     10:05 S-000001 FLIGHT_DELAYED TU701 (delay)
+[core]     A-000001 -> Node C: DECISION_REQUEST TU701 (flight delayed, ETA 10:45, ...)
+[decision] T3 TU701: AI risk=0.672 predictions=...;G15:46:0.850;G18:35:0.782;... (19.53 ms)
+[decision] T4 TU701: KEEP G12 (...) candidates=G12,G18,G15 -> OK G12 | T4 response 0.28 ms
+[core]     DECISION S-000001 TU701 -> G12 OK [10:45-11:45] ai=1 risk=0.67 | event->decision 21.02 ms
+\end{lstlisting}
+
+\section{Mesures}
+\label{sec:posix-mesures}
+
+Les trois nœuds sont exécutés pendant 20 secondes sur un seul cœur (\texttt{taskset -c 0}), avec une rafale de 20 demandes de porte suivie du scénario de démonstration, soit 23 activations de T3 et T4. L'expérience est répétée en ajoutant trois processus de calcul intensif sur le même cœur.
+
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\textwidth}{@{}Yrrrrr@{}}
+\toprule
+\entete{Tâche} & \entete{Activations} & \entete{Moyenne} & \entete{99\textsuperscript{e} centile} & \entete{Maximum} & \entete{Échéances manquées} \\
+\midrule
+\multicolumn{6}{@{}l}{\textit{Nœuds seuls sur le cœur}} \\
+T1 surveillance des vols ($D$ = 100 ms) & 212 & 0,15 ms & 0,67 ms & 0,78 ms & 0 \\
+T2 surveillance des portes ($D$ = 500 ms) & 43 & 0,08 ms & 0,15 ms & 0,15 ms & 0 \\
+T3 prédiction IA ($D$ = 200 ms) & 23 & 57,9 ms & 104,4 ms & 104,4 ms & 0 \\
+T4 décision ($D$ = 100 ms) & 23 & 0,35 ms & 4,30 ms & 4,30 ms & 0 \\
+\midrule
+\multicolumn{6}{@{}l}{\textit{Avec trois processus de calcul sur le même cœur}} \\
+T1 surveillance des vols & 212 & 0,19 ms & 2,80 ms & 4,75 ms & 0 \\
+T2 surveillance des portes & 43 & 0,20 ms & 2,86 ms & 2,86 ms & 0 \\
+T3 prédiction IA & 23 & 155,2 ms & 300,1 ms & 300,1 ms & \textbf{8} \\
+T4 décision & 23 & 0,80 ms & 8,65 ms & 8,65 ms & 0 \\
+\bottomrule
+\end{tabularx}
+\caption{Temps de réponse mesurés sur 20 s, nœuds épinglés sur un seul cœur.}
+\label{tab:posix-mesures}
+\end{table}
+
+Trois constats ressortent du tableau~\ref{tab:posix-mesures} :
+
+\begin{itemize}
+    \item Les tâches critiques T1, T2 et T4 respectent toutes leurs échéances, même en concurrence avec trois processus de calcul. Leur temps de réponse maximal passe toutefois de 0,78 ms à 4,75 ms pour T1 : sans priorité temps réel, le réveil dépend de l'ordonnanceur équitable de Linux.
+    \item T3 est la seule tâche qui manque des échéances (8 sur 23) lorsque le processeur est partagé. Les 20 demandes simultanées attendent leur tour devant deux threads de prédiction, et chaque prédiction est ralentie par la charge.
+    \item Ce comportement correspond à la criticité choisie : la tâche qui dépasse est la moins critique, et son retard n'empêche pas T4 de respecter sa propre échéance.
+\end{itemize}
+
+La section critique de réservation dure en moyenne 4,8 µs (maximum 8,2 µs) dans ces deux expériences. Elle est donc négligeable devant les échéances.

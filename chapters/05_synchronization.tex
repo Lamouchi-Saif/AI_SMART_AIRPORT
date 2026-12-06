@@ -1,0 +1,126 @@
+\chapter{Synchronisation et accès concurrents}
+\label{chap:synchro}
+
+\begin{enonce}
+Milestone 4 — Identifier les situations dans lesquelles plusieurs threads accèdent à une même ressource, utiliser des sémaphores ou des moniteurs pour empêcher les conflits, et montrer expérimentalement le problème sans synchronisation puis le comportement correct avec synchronisation.
+\end{enonce}
+
+\section{Ressources partagées}
+
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{4.2cm}>{\raggedright\arraybackslash}p{4.6cm}Y@{}}
+\toprule
+\entete{Ressource} & \entete{Threads concernés} & \entete{Protection} \\
+\midrule
+État de l'aéroport (portes, vols, occupations) & T0, T1, T2, réservation & Moniteur \textit{Resource Manager} : un mutex et une variable de condition \\
+Files de demandes du nœud C & réception, T3, T4 & Moniteurs : mutex et variable de condition par file \\
+Parc de cinq bus & groupes de passagers & Sémaphore compteur POSIX (\texttt{sem\_t}) initialisé à 5 \\
+Liaisons réseau en écriture & threads émetteurs & Mutex d'émission par liaison \\
+\bottomrule
+\end{tabularx}
+\caption{Ressources partagées et mécanismes de protection.}
+\end{table}
+
+Le gestionnaire d'état développé pour le milestone 1 n'est volontairement pas protégé en interne. Toute lecture ou écriture passe donc par le \textit{Resource Manager}, qui est la seule autorité de réservation.
+
+\section{Le moniteur de réservation}
+
+Le risque principal est la séquence « vérifier puis agir » : deux threads lisent qu'une porte est libre, puis l'attribuent tous les deux. Le moniteur rend cette séquence atomique. Dans une seule section critique, il revérifie l'état de la porte, la compatibilité avec le vol et l'absence de chevauchement des intervalles d'occupation, puis écrit la réservation.
+
+\begin{lstlisting}[language=C]
+RmStatus rm_reserve_first(ResourceManager *rm, const char *flight_id,
+                          const char *const candidates[], int n,
+                          time_t start, time_t end, char *out_gate)
+{
+    RmStatus st = RM_NO_GATE;
+    pthread_mutex_lock(&rm->lock);
+    for (int i = 0; i < n; i++) {
+        st = reserve_locked(rm, flight_id, candidates[i], start, end);
+        if (st == RM_OK) {                      /* statut, compatibilité, chevauchement */
+            snprintf(out_gate, GATE_ID_SIZE, "%s", candidates[i]);
+            pthread_cond_broadcast(&rm->changed);
+            break;
+        }
+    }
+    pthread_mutex_unlock(&rm->lock);
+    return st == RM_OK ? RM_OK : RM_NO_GATE;
+}
+\end{lstlisting}
+
+Le nœud de décision ne propose qu'une liste ordonnée de portes candidates. Si la première n'est plus valide au moment de la réservation, le moniteur passe à la suivante. Lors d'une réaffectation, l'ancienne porte est libérée dans la même section critique ; si la nouvelle réservation est refusée, l'ancienne est rétablie.
+
+\textbf{Absence d'interblocage.} Chaque moniteur possède un seul verrou et aucun thread ne prend un second verrou pendant qu'il en détient un. L'attente circulaire est donc impossible. Aucun envoi réseau n'est effectué sous le verrou de l'état.
+
+\section{Expérience : deux vols, une porte}
+
+Le programme \texttt{race\_demo} reproduit l'exemple du sujet. G12 est indisponible, G15 et G18 sont libres. TU701 et TU702 demandent une porte au même instant : les threads sont libérés ensemble par une barrière (\texttt{pthread\_barrier}). Chaque demande cherche la première porte libre, effectue un calcul de durée réglable (la « fenêtre critique »), puis écrit son choix. Quatre variantes sont comparées :
+
+\begin{itemize}
+    \item \textbf{sans synchronisation} ;
+    \item \textbf{mutex} autour de la recherche et de l'écriture ;
+    \item \textbf{sémaphores} : un sémaphore compteur représente le nombre de portes libres, un sémaphore binaire protège la section critique ;
+    \item \textbf{moniteur} : le \textit{Resource Manager} du projet, avec le calcul effectué hors verrou et la validation refaite sous verrou.
+\end{itemize}
+
+Chaque configuration est répétée 5 000 fois. Un essai est en conflit si deux vols obtiennent la même porte.
+
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\textwidth}{@{}Yrrrr@{}}
+\toprule
+\entete{Configuration} & \entete{Sans synchro.} & \entete{Mutex} & \entete{Sémaphores} & \entete{Moniteur} \\
+\midrule
+2 vols, fenêtre 0 µs & 1 (0,02 \%) & 0 & 0 & 0 \\
+2 vols, fenêtre 20 µs & 4 987 (99,74 \%) & 0 & 0 & 0 \\
+2 vols, fenêtre 100 µs & 5 000 (100 \%) & 0 & 0 & 0 \\
+4 vols, fenêtre 0 µs & 497 (9,94 \%) & 0 & 0 & 0 \\
+4 vols, fenêtre 20 µs & 4 999 (99,98 \%) & 0 & 0 & 0 \\
+4 vols, fenêtre 100 µs & 5 000 (100 \%) & 0 & 0 & 0 \\
+\bottomrule
+\end{tabularx}
+\caption{Nombre d'essais en conflit sur 5 000 essais par configuration.}
+\label{tab:synchro-resultats}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/synchronization/sync_results.png}
+\caption{Taux de conflit sans synchronisation et coût temporel de chaque mécanisme.}
+\label{fig:synchro}
+\end{figure}
+
+\subsection{Interprétation}
+
+Sans synchronisation, le conflit est presque systématique dès que la fenêtre entre la lecture et l'écriture atteint 20 µs : les deux threads lisent « G15 libre » avant que l'un d'eux n'ait écrit. Avec une fenêtre nulle, le conflit devient rare à deux vols (1 essai sur 5 000) mais apparaît déjà dans 9,94 \% des essais à quatre vols. Un test qui passe « presque toujours » ne prouve donc rien.
+
+Avec les trois mécanismes de synchronisation, aucun conflit n'est observé sur les \num{90000} essais. Dans la trace du moniteur, TU701 obtient G15 et TU702 obtient G18, comme dans l'exemple du sujet.
+
+Le coût dépend de la taille de la section critique (figure~\ref{fig:synchro}, à droite, quatre vols et fenêtre de 100 µs) :
+
+\begin{itemize}
+    \item le \textbf{mutex} englobe tout le calcul : les quatre demandes s'exécutent l'une après l'autre (504 µs contre 142 µs sans protection) ;
+    \item les \textbf{sémaphores} ne laissent entrer que deux demandes, car il n'y a que deux portes libres ; les deux autres abandonnent immédiatement (247 µs) ;
+    \item le \textbf{moniteur} garde le calcul hors verrou et ne protège que la validation et l'écriture : son coût (149 µs) est presque celui de la version non protégée.
+\end{itemize}
+
+La règle retenue pour le projet est donc de garder la section critique courte et de toujours revalider sous verrou ce qui a été calculé hors verrou.
+
+\section{Expérience : cinq bus pour vingt groupes}
+
+Vingt groupes de passagers demandent un bus alors que cinq bus existent. La version naïve teste un compteur puis l'incrémente ; la version correcte utilise un sémaphore compteur initialisé à 5 (\texttt{sem\_wait} avant le transfert, \texttt{sem\_post} après).
+
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{.9\textwidth}{@{}Yrr@{}}
+\toprule
+\entete{Variante (50 exécutions)} & \entete{Bus utilisés simultanément (maximum)} & \entete{Exécutions dépassant 5 bus} \\
+\midrule
+Compteur sans protection & 15 & 50 sur 50 \\
+Sémaphore compteur & 5 & 0 sur 50 \\
+\bottomrule
+\end{tabularx}
+\caption{Parc de cinq bus sollicité par vingt groupes.}
+\end{table}
+
+Sans protection, jusqu'à 15 bus sont « utilisés » en même temps alors qu'il n'en existe que cinq. Le sémaphore borne exactement la ressource. Le \textit{Resource Manager} expose cette opération avec un délai d'attente maximal (\texttt{sem\_timedwait}), afin qu'un thread ne reste jamais bloqué indéfiniment.
