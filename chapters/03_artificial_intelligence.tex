@@ -1,0 +1,166 @@
+\chapter{Données et modèles d'intelligence artificielle}
+\label{chap:ia}
+
+\begin{enonce}
+Milestone 2 — Définir les variables d'entrée et la variable à prédire, préparer les données, entraîner et tester le modèle, mesurer ses performances et le temps nécessaire pour produire une prédiction. Le modèle doit pouvoir être appelé automatiquement par le programme.
+\end{enonce}
+
+\section{Questions posées aux modèles}
+
+Le système a besoin de deux estimations que l'état instantané de l'aéroport ne fournit pas :
+
+\begin{itemize}
+    \item \textbf{Durée réelle d'occupation d'une porte.} Le planning indique une durée théorique de rotation, mais un vol peut libérer sa porte plus tard que prévu. Un modèle de \emph{régression} estime la durée réelle d'occupation ; on en déduit le temps restant avant libération de chaque porte candidate.
+    \item \textbf{Risque de correspondance manquée.} Un modèle de \emph{classification} estime la probabilité que le groupe de passagers en correspondance d'un vol manque son vol suivant. Cette probabilité sert à classer les situations par urgence (chapitre~\ref{chap:intelligent-decision}).
+\end{itemize}
+
+Les deux modèles sont servis par le nœud B (service IA, Python). Ils ne réservent jamais de porte : ils renvoient des estimations que le nœud de décision utilise ou ignore.
+
+\section{Générateur de données}
+
+Aucune donnée réelle d'exploitation n'étant disponible, les données sont générées par le script \texttt{generate\_dataset.py} du dossier \texttt{ai/}. Le générateur produit \num{8000} rotations simulées, avec une graine aléatoire fixe (42) pour que les résultats soient reproductibles. Le tableau~\ref{tab:ia-variables} décrit les variables.
+
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\textwidth}{@{}lYl@{}}
+\toprule
+\entete{Variable} & \entete{Signification} & \entete{Domaine} \\
+\midrule
+\texttt{aircraft\_wide} & Gros-porteur (1) ou moyen-porteur (0) & 30 \% de gros-porteurs \\
+\texttt{passengers} & Nombre de passagers & 110–190 ou 220–320 \\
+\texttt{arrival\_delay\_min} & Retard à l'arrivée & 0–120 min \\
+\texttt{hour} & Heure d'arrivée & 5–23 h \\
+\texttt{is\_international} & Vol international & 60 \% \\
+\texttt{security\_queue} & Personnes dans la file de sécurité & 0–200 \\
+\texttt{ground\_crews} & Équipes au sol disponibles & 1–5 \\
+\texttt{weather} & Sévérité météo (0 = dégagé, 1 = orage) & 0–1 \\
+\texttt{connection\_window\_min} & Temps prévu entre l'arrivée programmée et le vol suivant & 25–120 min \\
+\texttt{gate\_distance\_m} & Distance jusqu'à la porte du vol suivant & 100–1200 m \\
+\texttt{connecting\_passengers} & Passagers en correspondance & 0–60 \\
+\midrule
+\texttt{occupancy\_min} & \textbf{Cible 1} : durée réelle d'occupation de la porte & 30–150 min \\
+\texttt{missed\_connection} & \textbf{Cible 2} : correspondance manquée (1) ou réussie (0) & 32,2 \% de cas positifs \\
+\bottomrule
+\end{tabularx}
+\caption{Variables du jeu de données généré.}
+\label{tab:ia-variables}
+\end{table}
+
+\subsection{Règles de génération}
+
+La durée d'occupation part de la rotation planifiée (45 min pour un moyen-porteur, 75 min pour un gros-porteur), puis ajoute l'effet du nombre de passagers, du caractère international, des heures de pointe, de la file de sécurité, de la météo et du manque d'équipes au sol. Un retard à l'arrivée réduit légèrement la durée, car les équipes accélèrent la rotation. Un bruit gaussien d'écart-type 3,5 min est ajouté.
+
+Pour la correspondance, on calcule la marge dont disposent les passagers :
+\[
+\text{marge} = \text{fenêtre} - \text{retard} - 8 - \frac{\text{distance}}{60} - \frac{\text{file}}{8} - 0{,}05 \times \text{passagers} - 10
+\]
+Les constantes représentent le temps de débarquement (8 min), la vitesse de marche (60 m/min), le débit du contrôle de sécurité (8 personnes/min) et la fermeture de la porte 10 min avant le départ. La correspondance est manquée si la marge, perturbée par un bruit d'écart-type 6 min, est négative.
+
+\begin{remarque}
+\textbf{Limite assumée.} Les données sont synthétiques : les modèles apprennent les règles du générateur, et non le comportement d'un aéroport réel. Les scores ci-dessous mesurent donc la capacité des modèles à retrouver ces règles malgré le bruit. La chaîne (génération, entraînement, export, service) resterait la même avec des données réelles.
+\end{remarque}
+
+\section{Protocole d'entraînement}
+
+Le script \texttt{ai/train.py} sépare les données en 80 \% d'apprentissage (\num{6400} lignes) et 20 \% de test (\num{1600} lignes), avec stratification pour la classification. Chaque modèle retenu est comparé à une référence plus simple.
+
+\begin{lstlisting}[language=Python]
+rf = RandomForestRegressor(n_estimators=60, max_depth=12, min_samples_leaf=3,
+                           random_state=42).fit(X_train, y_train)
+risk = make_pipeline(StandardScaler(),
+                     LogisticRegression(max_iter=2000)).fit(Xr_train, yr_train)
+\end{lstlisting}
+
+\section{Résultats : durée d'occupation}
+
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{.86\textwidth}{@{}Yrrr@{}}
+\toprule
+\entete{Modèle} & \entete{MAE (min)} & \entete{RMSE (min)} & \entete{R²} \\
+\midrule
+Estimation fixe du planning (45 / 75 min) & 13,56 & 15,31 & 0,072 \\
+Régression linéaire & 4,19 & 5,19 & 0,893 \\
+\textbf{Random Forest (retenu)} & \textbf{3,46} & \textbf{4,37} & \textbf{0,924} \\
+\bottomrule
+\end{tabularx}
+\caption{Prédiction de la durée d'occupation sur les 1 600 lignes de test.}
+\label{tab:ia-occupation}
+\end{table}
+
+Le Random Forest divise par quatre l'erreur de l'estimation fixe (3,46 min contre 13,56 min). La validation croisée à cinq plis sur l'ensemble d'apprentissage donne une MAE de $3{,}45 \pm 0{,}06$ min, très proche de la valeur de test : le modèle ne sur-apprend pas. L'erreur résiduelle est du même ordre que le bruit injecté (3,5 min), que l'on ne peut pas prédire.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/ai/occupancy_model.png}
+\caption{Occupation prédite contre occupation réelle, et importance des variables.}
+\label{fig:ia-occupation}
+\end{figure}
+
+Sur la figure~\ref{fig:ia-occupation}, l'estimation fixe ne prend que deux valeurs (45 et 75 min) alors que les prédictions du modèle suivent la diagonale. Le type d'avion et le nombre de passagers expliquent environ 82 \% de l'importance totale.
+
+\subsection{Niveau de confiance}
+
+Le moteur de décision attend une confiance entre 0 et 1 pour chaque prédiction (seuil $C_{\min} = 0{,}60$). Elle est calculée à partir de la dispersion des 60 arbres : $c = 1 - 4\,\sigma / \mu$, bornée à $[0, 1]$. Sur l'ensemble de test, 99,4 \% des prédictions dépassent le seuil (confiance moyenne 0,78). Cette mesure reste indicative : sur ces données, les rares prédictions sous le seuil ne sont pas moins précises que les autres. Le seuil sert donc surtout de garde-fou contre une valeur aberrante.
+
+\section{Résultats : risque de correspondance manquée}
+
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\textwidth}{@{}Yrrrrr@{}}
+\toprule
+\entete{Modèle} & \entete{Accuracy} & \entete{Précision} & \entete{Rappel} & \entete{F1} & \entete{AUC} \\
+\midrule
+Random Forest & 93,4 \% & 87,1 \% & 93,4 \% & 90,2 \% & 0,985 \\
+\textbf{Régression logistique (retenue)} & \textbf{95,2 \%} & \textbf{92,9 \%} & \textbf{92,0 \%} & \textbf{92,5 \%} & \textbf{0,991} \\
+\bottomrule
+\end{tabularx}
+\caption{Classification du risque de correspondance manquée (1 600 lignes de test, classe positive = manquée).}
+\label{tab:ia-risque}
+\end{table}
+
+La régression logistique est retenue : elle est à la fois plus précise et quatre fois plus rapide que le Random Forest. Ce résultat est logique, car la cible dépend presque linéairement des variables. Sur 1 600 cas de test, le modèle commet 36 fausses alertes et laisse passer 41 correspondances manquées sur 515.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=.9\textwidth]{figures/ai/risk_model.png}
+\caption{Matrice de confusion du modèle retenu et courbes ROC.}
+\label{fig:ia-risque}
+\end{figure}
+
+Appliqué au scénario de référence (TU701 retardé de 20 min, file de 120 personnes, 35 passagers en correspondance, porte suivante à 450 m, vol suivant à 11 h 15), le modèle estime le risque à \textbf{0,87}. Avec le scénario de démonstration finale (retard de 25 min, file de 150 personnes), le risque monte à \textbf{0,98}.
+
+\section{Temps d'inférence}
+
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\textwidth}{@{}Yrrr@{}}
+\toprule
+\entete{Mesure (300 appels après échauffement)} & \entete{Moyenne} & \entete{99\textsuperscript{e} centile} & \entete{Maximum} \\
+\midrule
+Random Forest occupation, 1 ligne & 1,78 ms & 1,99 ms & 3,73 ms \\
+Régression logistique risque, 1 ligne & 0,42 ms & 0,50 ms & 1,47 ms \\
+Random Forest risque, 1 ligne (non retenu) & 1,75 ms & 1,93 ms & 2,10 ms \\
+\midrule
+Requête complète vue du nœud C (réseau + service) & \multicolumn{3}{r}{6 à 22 ms dans les scénarios du chapitre~\ref{chap:integration}} \\
+\bottomrule
+\end{tabularx}
+\caption{Temps d'inférence mesurés.}
+\label{tab:ia-latence}
+\end{table}
+
+La requête complète est plus lente que l'appel isolé du modèle : le service interroge chaque arbre séparément pour calculer la confiance, construit les tableaux de variables et sérialise la réponse en JSON. Ce temps reste très inférieur au budget de 150 ms accordé à l'IA et à l'échéance de 200 ms de la tâche de prédiction.
+
+\section{Service d'inférence}
+
+Le service \texttt{ai/ai\_service.py} charge les deux modèles au démarrage, exécute cinq prédictions d'échauffement, puis écoute sur le port TCP 5002. Pour une requête \texttt{PREDICT}, il reçoit le vol concerné et, pour chaque porte candidate, les caractéristiques du vol qui l'occupe. Il renvoie le temps restant avant libération de chaque porte, la confiance associée, le risque de correspondance et le temps d'inférence.
+
+\begin{lstlisting}
+→ {"id":"C-000002","type":"PREDICT","origin":"decision-node","ts_us":...,"flight":"TU701",
+   "gates":"G12:-;G15:1:290:0:51:1:9;G18:0:150:0:26:0:9;G20:-;G22:-", "security_queue":40, ...}
+← {"id":"B-000002","type":"PREDICTION","origin":"ai-service","reply_to":"C-000002",
+   "predictions":"G12:-1:0.000;G15:45:0.850;G18:34:0.782;G20:-1:0.000;G22:-1:0.000",
+   "risk":0.672,"inference_ms":...}
+\end{lstlisting}
+
+Une porte sans occupant reçoit la valeur $-1$ : le service n'a rien à prédire et le nœud de décision conserve sa propre estimation.

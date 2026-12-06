@@ -1,0 +1,166 @@
+\chapter{Intégration complète et scénarios de charge}
+\label{chap:integration}
+
+\begin{enonce}
+Milestone 8 et validation finale — Réunir toutes les parties dans une démonstration unique : événement, traitement concurrent, prédiction IA, synchronisation, ordonnancement, communication et décision. Afficher la chronologie, mesurer le temps entre l'événement initial et la décision finale, et tester des situations de surcharge.
+\end{enonce}
+
+\section{Environnement d'essai}
+
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{.9\textwidth}{@{}lY@{}}
+\toprule
+\entete{Élément} & \entete{Valeur} \\
+\midrule
+Processeur & Intel Core i7-12650H, 16 processeurs logiques \\
+Système & Linux 7.1.5 (x86-64), sans privilège temps réel \\
+Compilateur C & GCC 16.1.1, options \texttt{-std=c11 -O2 -Wall -Wextra -Wpedantic -Werror} \\
+Python & 3.13, scikit-learn 1.9.1 \\
+Déploiement & quatre processus sur la même machine, liaisons TCP locales \\
+\bottomrule
+\end{tabularx}
+\caption{Environnement des mesures.}
+\end{table}
+
+Toutes les mesures sont produites par \texttt{make experiments} et enregistrées dans \texttt{reports/evidence/} sur la branche de développement. Cinq programmes de test (\texttt{make test}) vérifient le gestionnaire d'événements, l'état, le moteur de décision, le gestionnaire de ressources et le simulateur d'ordonnancement.
+
+\begin{remarque}
+\textbf{Portée des mesures.} Les valeurs dépendent de la machine et ont été obtenues sans priorité temps réel. Elles décrivent le comportement observé du prototype ; elles ne sont pas des bornes garanties.
+\end{remarque}
+
+\section{Situation initiale}
+
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\textwidth}{@{}lY@{}}
+\toprule
+\entete{Porte} & \entete{Situation à 10 h 00} \\
+\midrule
+G12 & réservée pour TU701 de 10 h 20 à 11 h 20 \\
+G15 & occupée par TU650 (gros-porteur international, 290 passagers) jusqu'à 10 h 30 selon le planning \\
+G18 & occupée par TU655 (moyen-porteur, 150 passagers) jusqu'à 10 h 40 selon le planning \\
+G20, G22 & portes réservées aux moyen-porteurs, incompatibles avec TU701 \\
+\bottomrule
+\end{tabularx}
+\caption{État initial des portes dans le scénario.}
+\end{table}
+
+TU701 est un gros-porteur de 240 passagers, dont 35 ont une correspondance à 11 h 15, à 450 m de la porte d'arrivée. Le contexte opérationnel est défavorable (deux équipes au sol, météo dégradée).
+
+\section{Démonstration finale}
+
+Le scénario est celui de la démonstration décrite dans le sujet : retard de 25 minutes sur TU701, indisponibilité de G12, puis file de sécurité portée à 150 personnes.
+
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}p{3.1cm}YYr@{}}
+\toprule
+\entete{Heure} & \entete{Événement reçu} & \entete{Traitement} & \entete{Décision réservée} & \entete{Délai} \\
+\midrule
+10 h 05 & TU701 retardé de 25 min & Arrivée estimée 10 h 45. Risque de correspondance estimé à 0,67. La porte actuelle reste utilisable. & G12 conservée, intervalle déplacé à 10 h 45 – 11 h 45 & 21,0 ms \\
+10 h 06 & G12 indisponible & TU701 identifié comme vol touché. Prédiction : G15 libre dans 45 min, G18 dans 34 min. & Réaffectation vers \textbf{G18} & 23,0 ms \\
+10 h 07 & File de sécurité : 150 personnes & Risque réestimé à \textbf{0,98} : le vol est marqué critique. La porte reste valide. & G18 conservée & 6,7 ms \\
+\bottomrule
+\end{tabularx}
+\caption{Chronologie de la démonstration finale. Le délai est mesuré entre l'émission de l'événement et le résultat de la réservation.}
+\label{tab:chronologie}
+\end{table}
+
+\subsection{Pourquoi G18 et non G15}
+
+À 10 h 06, le planning indique que G15 se libère dans 24 minutes et G18 dans 34 minutes. L'estimation fixe choisit donc G15 ; c'est d'ailleurs la décision prise lorsque le service IA est arrêté (tableau~\ref{tab:repli}).
+
+Le modèle prédit au contraire que TU650, gros-porteur chargé traité par peu d'équipes, occupera G15 encore 45 minutes, soit jusqu'à 10 h 51 environ, alors que TU701 arrive à 10 h 45. G18 devrait être libre vers 10 h 40. Le moteur de décision retient donc G18 et le \textit{Resource Manager} valide cette réservation. La prédiction de l'IA modifie ici réellement la décision du système, tout en restant une estimation : c'est la validation déterministe qui autorise la réservation.
+
+\subsection{Décomposition du temps de réponse}
+
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{.92\textwidth}{@{}Yr@{}}
+\toprule
+\entete{Étape (événement « G12 indisponible »)} & \entete{Durée} \\
+\midrule
+T0 : validation et mise à jour de l'état (nœud A) & environ 0,03 ms \\
+T3 : aller-retour de prédiction avec le nœud B & 21,79 ms \\
+Attente dans la file de T4 & 0,15 ms \\
+T4 : décision et aller-retour de réservation & 0,36 ms \\
+\quad dont section critique de réservation (nœud A) & 0,006 à 0,012 ms \\
+\midrule
+Total mesuré entre l'événement et la décision & 22,99 ms \\
+\bottomrule
+\end{tabularx}
+\caption{Décomposition du délai pour la réaffectation de TU701.}
+\label{tab:decomposition}
+\end{table}
+
+La prédiction représente environ 95 \% du délai. Les traitements temps réel proprement dits (événement, décision, réservation) prennent moins d'une milliseconde. Toutes les échéances sont respectées : 31 activations de T1 et 7 de T2 sans dépassement, T3 au plus à 22,1 ms pour 200 ms, T4 au plus à 0,36 ms pour 100 ms.
+
+\subsection{Scénario de référence}
+
+Avec le scénario de référence du sujet (retard de 20 minutes, file de 120 personnes), le déroulement est identique : G12 est conservée après le retard (20,5 ms), TU701 est réaffecté à G18 après la panne de G12 (13,7 ms), et le risque passe de 0,36 à 0,87 lorsque la file de sécurité s'allonge (16,6 ms).
+
+\section{Montée en charge}
+
+Pour observer la surcharge, une rafale de demandes de porte est envoyée d'un seul coup, suivie des trois événements du scénario. Quatre tailles sont testées, chacune répétée trois fois.
+
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\textwidth}{@{}Yrrrr@{}}
+\toprule
+\entete{Événements envoyés} & \entete{8} & \entete{13} & \entete{23} & \entete{43} \\
+\midrule
+Décisions produites et réservées (3 exécutions) & 24 sur 24 & 39 sur 39 & 69 sur 69 & 129 sur 129 \\
+Délai moyen événement → décision & 42 ms & 51 ms & 73 ms & 131 ms \\
+95\textsuperscript{e} centile & 72 ms & 81 ms & 123 ms & 229 ms \\
+Maximum & 76 ms & 89 ms & 129 ms & 243 ms \\
+Échéances T3 manquées (200 ms) & 0 & 0 & 0 & 22 sur 129 \\
+Échéances T1, T2 et T4 manquées & 0 & 0 & 0 & 0 \\
+Replis sur l'estimation fixe & 0 & 0 & 0 & 0 \\
+\bottomrule
+\end{tabularx}
+\caption{Comportement du système selon le nombre d'événements.}
+\label{tab:charge}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=.74\textwidth]{figures/integration/load_latency.png}
+\caption{Délai entre l'événement et la décision selon le nombre d'événements.}
+\label{fig:charge-e2e}
+\end{figure}
+
+\textbf{Que se passe-t-il si le nombre d'événements double ?} Entre 23 et 43 événements, le délai moyen est multiplié par 1,8 (de 73 à 131 ms) et le maximum par 1,9 (de 129 à 243 ms). Le système ne perd aucun événement et chaque demande reçoit une décision réservée. La dégradation porte sur la tâche la moins critique : à 43 événements, 17 \% des prédictions dépassent l'échéance de 200 ms, car les demandes attendent leur tour devant les deux threads de prédiction. Les tâches périodiques et la décision respectent toujours leurs échéances.
+
+Dans ces essais, le moteur de décision propose souvent la même porte à plusieurs vols de la rafale, puisqu'il travaille sur une copie de l'état. Le \textit{Resource Manager} refuse alors la porte déjà prise et réserve la candidate suivante : par exemple, TU800 obtient G22, puis TU801, pour qui G22 était aussi le premier choix, obtient G18. La cohérence ne dépend donc pas de la qualité de la décision.
+
+\section{Réponses aux questions de la démonstration}
+
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{4.4cm}Y@{}}
+\toprule
+\entete{Question} & \entete{Réponse} \\
+\midrule
+Quelle tâche était critique ? & T4 (décision) et la réservation synchronisée, ainsi que la surveillance périodique T1. La prédiction T3 ne l'est pas. \\
+Quelle était sa deadline ? & 100 ms pour T4 après disponibilité de la prédiction ; mesuré : 0,13 à 0,36 ms. \\
+Pourquoi cette tâche avant une autre ? & Une panne de porte a une priorité de classe supérieure ; à classe égale, la demande au risque IA le plus élevé passe d'abord (chapitre~\ref{sec:m6}). \\
+Quelle ressource était protégée ? & L'état des portes, par le moniteur du \textit{Resource Manager} (mutex et variable de condition) ; le parc de bus, par un sémaphore compteur. \\
+Quel a été le temps de réponse ? & 6,7 à 23,0 ms entre l'événement et la décision réservée. \\
+Et si le nombre d'événements double ? & Délai moyen multiplié par 1,8 ; aucune perte ni incohérence ; seule T3 dépasse son échéance. \\
+\bottomrule
+\end{tabularx}
+\caption{Questions du sujet et réponses appuyées sur les mesures.}
+\end{table}
+
+\section{Limites du prototype}
+
+\begin{itemize}
+    \item \textbf{Données synthétiques.} Les modèles apprennent les règles du générateur. Leur précision sur un aéroport réel n'est pas établie.
+    \item \textbf{Pas de garantie temps réel dur.} Les threads s'exécutent sous l'ordonnanceur standard de Linux. Les échéances sont vérifiées par la mesure, pas garanties.
+    \item \textbf{Une seule machine.} Les nœuds communiquent par TCP mais sur l'interface locale : la latence et les pannes d'un réseau réel ne sont pas représentées, et les horodatages supposent une horloge commune.
+    \item \textbf{Décision non préemptive.} T4 traite une demande à la fois ; une demande urgente attend la fin de la décision en cours.
+    \item \textbf{Modèle de porte simplifié dans le moteur.} Le moteur compare des durées restantes et non des intervalles ; la vérification complète des chevauchements est faite par le \textit{Resource Manager}.
+    \item \textbf{Panne du nœud A non traitée.} Le nœud A détient seul l'état ; sa défaillance arrête le système.
+    \item \textbf{Charge de décision simulée.} Dans la comparaison du chapitre~\ref{sec:m6}, les 20 ms par décision sont une charge artificielle.
+\end{itemize}

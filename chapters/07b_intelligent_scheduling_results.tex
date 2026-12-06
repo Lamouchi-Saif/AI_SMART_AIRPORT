@@ -1,0 +1,67 @@
+\chapter{Ordonnancement intelligent : intégration et mesures}
+\label{sec:m6}
+
+\begin{enonce}
+Milestone 6 — Comparer une exécution avec priorités fixes et une exécution dans laquelle les informations IA influencent la décision. Mesurer l'effet sur les temps de réponse, sans confondre « priorité intelligente » et garantie de deadline.
+\end{enonce}
+
+Le chapitre précédent décrit le moteur de décision seul, testé avec des prédictions fournies à la main. Ce chapitre présente son intégration dans le système complet : le moteur reçoit désormais les prédictions du modèle entraîné (chapitre~\ref{chap:ia}) et ses propositions sont validées et réservées par le \textit{Resource Manager} (chapitre~\ref{chap:synchro}).
+
+\section{Principe retenu}
+
+Le moteur de décision est intégré au nœud C, dans la tâche T4. Lorsque plusieurs demandes attendent, T4 doit choisir laquelle traiter en premier. Deux politiques sont implémentées :
+
+\begin{itemize}
+    \item \textbf{Priorité fixe.} Chaque type d'événement a une priorité statique (une panne de porte passe avant le reste). À priorité égale, les demandes sont traitées dans l'ordre d'arrivée.
+    \item \textbf{Priorité assistée par IA.} Les mêmes classes sont conservées, mais à l'intérieur d'une classe la demande dont le risque de correspondance manquée est le plus élevé passe en premier. Un risque d'au moins 0,80 marque en plus le vol comme critique pour le moteur de décision.
+\end{itemize}
+
+L'IA intervient donc à deux endroits : dans le \emph{choix de la porte} (durées d'occupation prédites) et dans l'\emph{ordre de traitement} (risque). T4 n'est pas préemptive : une décision commencée est terminée avant de passer à la suivante.
+
+\section{Protocole}
+
+Trois retards sont annoncés au même instant, avec une file de sécurité de 90 personnes : TU703 (+10 min), TU702 (+5 min) puis TU701 (+25 min). TU701 est envoyé en dernier, ce qui est le cas le plus défavorable pour l'ordre d'arrivée. Le modèle estime les risques à 0,91 pour TU701, 0,67 pour TU703 et 0,26 pour TU702, proches des 87 \%, 65 \% et 20 \% de l'exemple du sujet.
+
+Le calcul de décision ne dure que 0,2 ms environ. Pour représenter les traitements associés à une décision (calcul du chemin des passagers, notifications), une charge de calcul de 20 ms est ajoutée à chaque décision dans cette expérience. L'expérience est faite sans autre charge, puis derrière une rafale de 12 demandes de porte. Chaque cas est répété cinq fois.
+
+\section{Résultats}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/decision/m6_fixed_vs_ai.png}
+\caption{Délai entre l'événement et la décision, moyenne de cinq exécutions (barres d'erreur : minimum et maximum).}
+\label{fig:m6}
+\end{figure}
+
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\textwidth}{@{}Yrrrr@{}}
+\toprule
+ & \multicolumn{2}{c}{\entete{Trois retards seuls}} & \multicolumn{2}{c}{\entete{Derrière 12 demandes}} \\
+\entete{Vol (risque estimé)} & \entete{Fixe} & \entete{IA} & \entete{Fixe} & \entete{IA} \\
+\midrule
+TU701 (0,91) & 86,1 ms & 65,3 ms & 330,8 ms & \textbf{126,6 ms} \\
+TU703 (0,67) & 49,8 ms & 61,5 ms & 290,3 ms & 130,8 ms \\
+TU702 (0,26) & 61,8 ms & 69,5 ms & 326,8 ms & 167,2 ms \\
+Autres demandes (moyenne) & — & — & 167,5 ms & 199,5 ms \\
+\midrule
+Rang moyen de traitement de TU701 & 3\textsuperscript{e} & 2\textsuperscript{e} & 14,6\textsuperscript{e} sur 15 & 5\textsuperscript{e} sur 15 \\
+Échéances T4 manquées (100 ms) & 0 sur 15 & 0 sur 15 & 43 sur 75 & 40 sur 75 \\
+\bottomrule
+\end{tabularx}
+\caption{Priorité fixe contre priorité assistée par IA.}
+\label{tab:m6}
+\end{table}
+
+\begin{itemize}
+    \item \textbf{Sous charge, l'effet est net.} Le délai de décision de TU701 passe de 330,8 ms à 126,6 ms (−62 \%). Avec l'ordre d'arrivée, TU701 attend derrière presque toutes les autres demandes ; avec l'IA, il est traité en cinquième position.
+    \item \textbf{TU701 n'est pas traité en premier.} T4 commence à traiter les premières demandes pendant que les prédictions des suivantes sont encore en cours, et elle ne s'interrompt pas. Certaines demandes de la rafale ont en outre un risque comparable (0,91 pour TU807).
+    \item \textbf{Le gain a un coût.} Les demandes peu risquées attendent plus longtemps : 199,5 ms en moyenne au lieu de 167,5 ms (+19 \%). La priorité redistribue l'attente, elle ne la supprime pas.
+    \item \textbf{Sans charge, l'effet est faible.} Avec trois demandes seulement, TU701 gagne environ 21 ms et les deux autres vols en perdent une dizaine.
+\end{itemize}
+
+\section{Priorité intelligente et garantie de deadline}
+
+La dernière ligne du tableau~\ref{tab:m6} montre la limite de l'approche. Sous charge, l'échéance de 100 ms de T4 est manquée pour plus de la moitié des décisions avec les deux politiques (43 et 40 sur 75). L'IA change \emph{quelles} décisions arrivent tôt, pas \emph{combien} peuvent être servies à temps : cela dépend de la capacité de traitement et de l'analyse d'ordonnançabilité du chapitre~\ref{chap:ordonnancement}.
+
+Pendant toutes les exécutions de cette expérience, les tâches périodiques T1 et T2 n'ont manqué aucune échéance (temps de réponse maximal 0,43 ms). La priorité issue de l'IA n'agit que sur l'ordre des décisions à l'intérieur de T4 ; elle ne modifie pas les paramètres des tâches temps réel. Une prédiction est une probabilité : si le modèle se trompe, une demande est mal classée, mais aucune contrainte de cohérence ou d'échéance périodique n'est mise en cause.

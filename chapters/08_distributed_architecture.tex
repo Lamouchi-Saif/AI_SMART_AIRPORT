@@ -1,0 +1,157 @@
+\chapter{Architecture distribuée et communication}
+\label{chap:distribue}
+
+\begin{enonce}
+Milestone 7 — Distribuer le système sur plusieurs processus, processeurs ou machines. Les nœuds échangent des messages comportant un identifiant, un type d'événement et un horodatage, et conservent un état cohérent. Mesurer le temps de communication et l'effet d'une augmentation du nombre de messages.
+\end{enonce}
+
+\section{Déploiement réalisé}
+
+L'architecture à trois nœuds logiques du chapitre~\ref{chap:architecture} est réalisée par trois processus distincts qui communiquent par sockets TCP. Un quatrième processus joue le rôle des sources d'événements. Dans les expériences, les quatre processus s'exécutent sur la même machine (adresse de bouclage) ; il suffit de changer les adresses pour les répartir sur plusieurs machines.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+    node distance=1.4cm and 2.2cm, font=\sffamily\small,
+    noeud/.style={draw=bleugarde, line width=.9pt, rounded corners=2pt, fill=white, align=center, minimum width=4.3cm, minimum height=1.9cm},
+    src/.style={draw=gristexte, rounded corners=2pt, align=center, minimum width=3.2cm, minimum height=1.1cm},
+    fl/.style={-{Stealth[length=2.2mm]}, line width=.7pt, color=gristexte},
+    et/.style={font=\sffamily\scriptsize, color=black, align=center}]
+\node[src] (S) {Sources d'événements\\\scriptsize\texttt{event\_source}};
+\node[noeud, right=of S] (A) {\textbf{Nœud A — Airport Core} (C)\\\scriptsize Event Manager, State Manager,\\\scriptsize Resource Manager\\\scriptsize T0, T1, T2, réservation · port 5001};
+\node[noeud, below=1.9cm of A] (C) {\textbf{Nœud C — Decision \& Scheduling} (C)\\\scriptsize Decision Engine, files de demandes\\\scriptsize T3, T4 · port 5003};
+\node[noeud, left=of C, minimum width=3.6cm] (B) {\textbf{Nœud B — AI Service}\\(Python)\\\scriptsize deux modèles · port 5002};
+\draw[fl] (S) -- node[et, above]{EVENT} (A);
+\draw[fl] ([xshift=-9mm]A.south) -- node[et, left]{DECISION\_REQUEST} ([xshift=-9mm]C.north);
+\draw[fl] ([xshift=9mm]C.north) -- node[et, right]{RESERVE} ([xshift=9mm]A.south);
+\draw[fl] ([xshift=22mm]A.south) -- node[et, right, xshift=1mm, yshift=-5mm]{RESERVE\_RESULT} ([xshift=22mm]C.north);
+\draw[fl] ([yshift=2mm]C.west) -- node[et, above]{PREDICT} ([yshift=2mm]B.east);
+\draw[fl] ([yshift=-2mm]B.east) -- node[et, below]{PREDICTION} ([yshift=-2mm]C.west);
+\end{tikzpicture}
+\caption{Processus déployés et messages échangés.}
+\label{fig:deploiement}
+\end{figure}
+
+\subsection{Traitement local et traitement différé}
+
+Les nœuds A et C forment la partie \textit{Edge} : ils portent les décisions qui doivent être rendues en quelques millisecondes et ne dépendent d'aucun service externe pour fonctionner. L'inférence du nœud B est un service consulté avec un budget de temps. L'entraînement des modèles (plusieurs secondes de calcul sur \num{8000} lignes) est un traitement hors ligne, qui joue le rôle du \textit{Cloud} : il ne se trouve sur aucun chemin soumis à échéance et son résultat est simplement un fichier de modèle chargé au démarrage du nœud B. Cette séparation découle des contraintes de temps : seul ce qui a une échéance courte reste local.
+
+\section{Format des messages}
+
+Chaque message est un objet JSON sur une ligne. Les structures C ne sont jamais envoyées en binaire, ce qui évite les problèmes d'alignement et d'ordre des octets. Tous les messages portent la même enveloppe :
+
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{.9\textwidth}{@{}lY@{}}
+\toprule
+\entete{Champ} & \entete{Contenu} \\
+\midrule
+\texttt{id} & Identifiant unique, préfixé par le nœud émetteur (\texttt{S-}, \texttt{A-}, \texttt{B-}, \texttt{C-}) \\
+\texttt{type} & Type du message (tableau~\ref{tab:messages}) \\
+\texttt{origin} & Nœud d'origine \\
+\texttt{ts\_us} & Horodatage d'émission en microsecondes \\
+\texttt{reply\_to} & Identifiant de la demande à laquelle le message répond \\
+\bottomrule
+\end{tabularx}
+\caption{Enveloppe commune à tous les messages.}
+\end{table}
+
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\textwidth}{@{}llY@{}}
+\toprule
+\entete{Type} & \entete{Trajet} & \entete{Informations transportées} \\
+\midrule
+\texttt{EVENT} & source → A & événement, heure simulée, vol ou porte, retard, longueur de file \\
+\texttt{DECISION\_REQUEST} & A → C & vol, porte actuelle, intervalle demandé, état de chaque porte, données pour l'IA, horodatage de l'événement d'origine \\
+\texttt{PREDICT} & C → B & vol, occupants des portes candidates, contexte opérationnel \\
+\texttt{PREDICTION} & B → C & temps restant et confiance par porte, risque, temps d'inférence \\
+\texttt{RESERVE} & C → A & vol, action, liste ordonnée de portes candidates, intervalle \\
+\texttt{RESERVE\_RESULT} & A → C & statut de la réservation et porte obtenue \\
+\texttt{PING} / \texttt{PONG} & mesure & enveloppe seule \\
+\bottomrule
+\end{tabularx}
+\caption{Types de messages.}
+\label{tab:messages}
+\end{table}
+
+\begin{lstlisting}
+{"id":"S-000002","type":"EVENT","origin":"event-source","ts_us":...,
+ "event":"GATE_UNAVAILABLE","sim_time":1800000360,"flight":"","gate":"G12","delay":0,"queue":0}
+\end{lstlisting}
+
+\section{Cohérence de l'état}
+
+\begin{itemize}
+    \item \textbf{Un seul nœud écrit l'état.} Le nœud A est le seul à modifier les portes et les vols. Le nœud C travaille sur une copie reçue dans la demande de décision, qui peut être périmée au moment où la décision arrive.
+    \item \textbf{Validation à la réservation.} Pour cette raison, le nœud C envoie une liste ordonnée de candidates et le nœud A revalide chaque porte dans sa section critique (chapitre~\ref{chap:synchro}). Dans les expériences, il arrive que la porte préférée du moteur soit refusée pour chevauchement d'intervalles et que la suivante soit réservée.
+    \item \textbf{Corrélation des réponses.} Chaque réponse cite la demande d'origine dans \texttt{reply\_to}. Une réponse IA qui arrive après son budget de temps est ignorée et la connexion correspondante est fermée, de sorte qu'une prédiction tardive ne peut pas être attribuée à une autre demande.
+    \item \textbf{Mesure de bout en bout.} L'horodatage de l'événement d'origine accompagne la demande jusqu'au résultat de la réservation, ce qui permet de mesurer le délai entre l'événement et la décision finale.
+\end{itemize}
+
+\section{Mesures de communication}
+
+Le programme \texttt{net\_bench} envoie des messages \texttt{PING} aux nœuds A et B pendant que le système fonctionne, d'abord un par un, puis par rafales de taille croissante.
+
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\textwidth}{@{}Yrrrr@{}}
+\toprule
+\entete{Aller-retour (1 000 messages, un par un)} & \entete{Moyenne} & \entete{Médiane} & \entete{99\textsuperscript{e} centile} & \entete{Maximum} \\
+\midrule
+Nœud A (C) & 42 µs & 32 µs & 233 µs & 612 µs \\
+Nœud B (Python) & 19 µs & 12 µs & 88 µs & 653 µs \\
+\bottomrule
+\end{tabularx}
+\caption{Temps d'aller-retour d'un message isolé sur la liaison locale.}
+\label{tab:net-seq}
+\end{table}
+
+Un aller-retour isolé coûte quelques dizaines de microsecondes. À cette échelle, la mesure reflète surtout le réveil des threads par le noyau ; l'écart entre les deux nœuds n'est pas significatif.
+
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\textwidth}{@{}Yrrrr@{}}
+\toprule
+ & \multicolumn{2}{c}{\entete{Nœud A (C)}} & \multicolumn{2}{c}{\entete{Nœud B (Python)}} \\
+\entete{Messages envoyés en rafale} & \entete{Latence moyenne} & \entete{Maximum} & \entete{Latence moyenne} & \entete{Maximum} \\
+\midrule
+10 & 0,18 ms & 0,20 ms & 0,31 ms & 0,37 ms \\
+100 & 0,28 ms & 0,40 ms & 0,98 ms & 1,68 ms \\
+1 000 & 2,39 ms & 4,49 ms & 11,00 ms & 42,51 ms \\
+5 000 & 7,25 ms & 16,16 ms & 16,69 ms & 53,89 ms \\
+\bottomrule
+\end{tabularx}
+\caption{Latence par message lorsque les messages sont envoyés en rafale.}
+\label{tab:net-rafale}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=.72\textwidth]{figures/distributed/net_latency.png}
+\caption{Latence moyenne par message selon la taille de la rafale (échelles logarithmiques).}
+\label{fig:net}
+\end{figure}
+
+Lorsque le nombre de messages augmente, chaque message attend que les précédents soient traités : la latence moyenne passe de 0,18 ms à 7,25 ms sur le nœud A et de 0,31 ms à 16,69 ms sur le nœud B. Le nœud A traite environ \num{276000} messages par seconde et le nœud B environ \num{70000}. Ces débits dépassent largement les besoins du scénario ; pour une demande de prédiction réelle, c'est le calcul du modèle (6 à 22 ms) qui domine, et non le transport.
+
+\section{Indisponibilité du service IA}
+
+Le nœud C accorde 150 ms au nœud B pour répondre. Deux pannes ont été provoquées sur le scénario de démonstration.
+
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\textwidth}{@{}Yrrl@{}}
+\toprule
+\entete{Situation} & \entete{Replis sur 3 décisions} & \entete{Événement → décision} & \entete{Porte finale de TU701} \\
+\midrule
+Nœud B disponible & 0 & 6,7 à 23,0 ms & G18 (choix assisté par IA) \\
+Nœud B arrêté & 3 & 0,4 à 2,1 ms & G15 (estimation fixe) \\
+Nœud B ralenti (300 ms injectés) & 3 & 149,8 à 150,6 ms & G15 (estimation fixe) \\
+\bottomrule
+\end{tabularx}
+\caption{Comportement du système selon l'état du service IA.}
+\label{tab:repli}
+\end{table}
+
+Dans les trois cas, une décision valide est produite et réservée. Si le nœud B est arrêté, la connexion est refusée immédiatement et le repli ne coûte rien. S'il est lent, la décision est retardée du budget de 150 ms, mais reste sous l'échéance de 200 ms de T3. Le prix du repli est la qualité de la décision : sans prédiction, le système choisit G15 au lieu de G18 (voir le chapitre~\ref{chap:integration}).
