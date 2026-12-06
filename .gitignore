@@ -7,6 +7,7 @@ test_decision_engine
 
 # Executables
 a.out
+*.exe
 
 # Python
 __pycache__/
@@ -21,3 +22,6 @@ venv/
 # Temporary files
 *.tmp
 *.log
+
+# Build output
+build/

@@ -1,0 +1,5 @@
+# Reference scenario of the subject (milestone 8)
+# offset_ms  event               HH:MM  flight gate delay queue
+0            FLIGHT_DELAYED      10:05  TU701  -    20    -
+400          GATE_UNAVAILABLE    10:06  -      G12  -     -
+800          SECURITY_QUEUE      10:07  -      -    -     120
