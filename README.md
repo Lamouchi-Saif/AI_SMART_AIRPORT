@@ -253,7 +253,7 @@ Une branche de travail est une copie temporaire sur laquelle un membre prépare 
 
 | Branche de travail | Fusionnée dans | État |
 | --- | --- | --- |
-| `feature/ghaith-rt-ai-integration` | `dev` (PR #2) | supprimée après fusion |
+| `feature/ghaith-rt-ai-integration` | `dev` (PR #2) | conservée ; contenu déjà dans `dev` |
 | `rapport-ghaith` | `rapport` (PR #3) | supprimée après fusion |
 | `feat/yassine-decision-engine` | `dev` (PR #1) | contenu déjà dans `dev` ; peut être supprimée par son auteur |
 | `feature/member1-event-manager` | `dev` (via PR #2) | contenu déjà dans `dev` ; peut être supprimée par son auteur |
